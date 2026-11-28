@@ -40,7 +40,8 @@ for s in tts_bench child formants phonemes; do $WORK/venv/bin/python -I tools/vo
 
 ## Next steps
 
-1. Convert Kokoro to Core ML (see `coreml/` when it exists).
+1. ~~Convert Kokoro to Core ML.~~ Done: see [`coreml/`](coreml/README.md). fp32 compute matches PyTorch;
+   82 MB with int8 weights; 0.06× real time on an M3 Pro CPU.
 2. Put it in an `AVSpeechSynthesisProviderAudioUnit` extension, so `VoiceCatalog` lists it.
 3. Port the child transform to Swift with Accelerate (vDSP) as a "Child" voice style.
 4. Replace espeak with a lexicon and an optional per-tile pronunciation.

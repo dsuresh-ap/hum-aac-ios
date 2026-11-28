@@ -1,0 +1,10 @@
+# Never commit bytecode, model weights, converted models or audio from the voice lab.
+__pycache__/
+*.pyc
+*.pth
+*.pt
+*.onnx
+*.bin
+*.mlpackage/
+*.mlmodelc/
+*.wav
