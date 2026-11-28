@@ -14,6 +14,13 @@
 - On the iPhone Duo's outer screen, Done stays at the top of Settings, Share & sync, and Home & folders
   when they scroll. iOS 27.1 used to shrink that bar away there too.
 
+## 1.0.1 (Mac only)
+
+Hum 1.0 plus one fix, built from the `v1.0-build4` tag on the `release/1.0.1` branch.
+
+- On the Mac, closing Hum's window quits the app. Before, Hum kept running with no window and no menu
+  item to open one again (App Review, Guideline 4).
+
 ## Unreleased: pre-ship polish
 
 - **Setup walkthrough:** first run now explains how Hum works (try two tiles, folders, the grown-up
