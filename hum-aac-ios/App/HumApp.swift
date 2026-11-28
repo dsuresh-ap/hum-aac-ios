@@ -12,6 +12,9 @@ import os
 struct HumApp: App {
     @State private var model: AppModel
     @Environment(\.scenePhase) private var scenePhase
+    #if os(macOS)
+    @NSApplicationDelegateAdaptor private var appDelegate: MacAppDelegate
+    #endif
 
     init() {
         // Emoji search words and the praise check in Hum's language (HumConfig's own lists are English).
@@ -94,6 +97,15 @@ struct HumApp: App {
     }
 }
 
+#if os(macOS)
+/// Hum has one window (File → New Window is replaced by the editor's commands), so closing it quits,
+/// as Apple suggests for a single-window app. Otherwise Hum would keep running with no window and no
+/// menu item to bring one back. Boards are saved as they change (BoardStore), so nothing is lost.
+final class MacAppDelegate: NSObject, NSApplicationDelegate {
+    func applicationShouldTerminateAfterLastWindowClosed(_ sender: NSApplication) -> Bool { true }
+}
+
+#endif
 struct RootView: View {
     @Environment(AppModel.self) private var model
     @State private var showFirstRunImporter = false
