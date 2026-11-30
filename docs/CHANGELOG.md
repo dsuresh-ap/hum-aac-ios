@@ -12,6 +12,8 @@
   iPhone.
 - Settings → In the car (iPhone): choose and order the car's boards, or make ready-made "Traffic stop"
   and "After a crash" boards. Car boards don't show the "No tile opens this folder yet" warning.
+- Until boards are chosen for the car, its screen says to choose them in Settings → In the car, instead
+  of showing Home (which is laid out for the phone).
 - Apple granted Hum the CarPlay driving-task entitlement; iPhone builds now carry it (docs/PLAN.md §8d).
 
 ## 1.1.0

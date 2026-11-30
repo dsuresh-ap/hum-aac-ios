@@ -316,8 +316,10 @@ screen (hands in sight) instead of reaching for a phone. Code: `hum-aac-ios/CarP
   order that speak or open a folder. Driving task apps may go two screens deep, so a folder tile on a tab
   opens its folder, and inside a folder, folder tiles only speak. A tile never opens its own board.
 - **Which boards.** A per-device setting (`DeviceSettings.carBoardIDs`, iPhone only, never synced), up
-  to 4, in tab order; Home when none is chosen. "Make “Traffic stop” and “After a crash” boards" adds
-  two 2×4 starter boards (English, like the starter board) with Yes and No in the same spots on both.
+  to 4, in tab order. Until one is chosen, the car shows a message to choose them in Settings → In the
+  car, not Home: Home is laid out for the phone and looks scrambled in the car's 2 × 4 grid. "Make
+  “Traffic stop” and “After a crash” boards" adds two 2×4 starter boards (English, like the starter
+  board) with Yes and No in the same spots on both.
 - **Show, Earlier and Stop.** Every grid has "Show" and "Stop" at the top. Show puts the last phrase
   said since the car connected on screen in big text (an alert) with "Say again" and "Earlier".
   Earlier lists what was said since the car connected, from `SpeechHistory`, phone phrases included;
