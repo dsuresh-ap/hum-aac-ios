@@ -34,7 +34,8 @@ actor KokoroEngine {
     /// Part of every Kokoro clip's cache key: bump it when the same text would render differently.
     /// 2: phrases end with a full stop (`closed(_:)`). 3: CMUdict words and stretched words.
     /// (A leading space and a lead-in cut were tried on a family's 1,848 tiles and heard worse.)
-    nonisolated static let renderVersion = 3
+    /// 4: words no lexicon has are guessed (`KokoroG2P`), not spelled out.
+    nonisolated static let renderVersion = 4
 
     private struct Models { let duration: MLModel; let prosody: MLModel; let decoder: MLModel }
     private var models: Models?

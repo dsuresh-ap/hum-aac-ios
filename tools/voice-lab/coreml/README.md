@@ -153,9 +153,10 @@ The app has a Kokoro voice path, but the model is not in the repo. After `conver
 $WORK/venv-coreml/bin/python -I tools/voice-lab/coreml/export_app_bundle.py $WORK   # pal8 by default
 ```
 
-This writes `hum-aac-ios/Resources/Kokoro/` (105 MB, gitignored): the three models, 16 English
-voices graded C− or better, the vocabulary, misaki's US and UK lexicons, and 77k extra words from
-the CMU Pronouncing Dictionary (BSD-2-Clause; download it first, see the script's header). The `hum-aac-ios`
+This writes `hum-aac-ios/Resources/Kokoro/` (109 MB, gitignored): the three models, 16 English
+voices graded C− or better, the vocabulary, misaki's US and UK lexicons, 77k extra words from
+the CMU Pronouncing Dictionary (BSD-2-Clause; download it first, see the script's header), and
+the spelling-to-sound model if `g2p_train.py` has run (see below). The `hum-aac-ios`
 folder is a synchronized group, so Xcode bundles the folder and compiles the models whenever it
 exists. Builds without it, CI included, are unchanged. Then build and run, and open
 Settings → "Kokoro voices (experiment)".
@@ -176,8 +177,24 @@ Settings → "Kokoro voices (experiment)".
 - **Text to phonemes:** `KokoroPhonemizer` is a small Swift port of misaki's lexicon rules,
   without espeak and without part-of-speech tags. It matches misaki on 57 of 58 common AAC
   phrases; the odd one is a name that misaki can't say without espeak either. After misaki's own
-  rules come CMUdict ("broccoli" isn't in misaki), then stretched words ("Wheee", "Nooo"). Only a
-  word in none of these is spelled letter by letter.
+  rules come CMUdict ("broccoli" isn't in misaki), then stretched words ("Wheee", "Nooo"). A
+  word in none of these ("Glinda", "Fiyero") is guessed from its spelling; only all-capital words
+  ("DVD") are spelled letter by letter.
+- **Guessing unknown words:** misaki asks espeak (GPL) here. Instead, `g2p_train.py` trains a small
+  character model (a bidirectional GRU encoder and a GRU decoder with attention, 1M weights, 4 MB)
+  on misaki's lexicons and CMUdict, 430,600 US and UK words, in about 20 minutes on an M3 Pro:
+
+  ```bash
+  $WORK/venv-coreml/bin/python -I tools/voice-lab/coreml/g2p_train.py $WORK   # writes $WORK/g2p
+  ```
+
+  On 8,787 held-out words it gets 68.5% exactly right, with 7.2% of phonemes wrong. Names come out
+  close: Glinda ɡlˈɪndə, Nessarose nˈɛsəɹOz, Boq bˈɑk. `KokoroG2P.swift` runs it by hand with
+  Accelerate (0.4 ms a word) and matched PyTorch on 500 of 500 random words.
+- **Long phrases:** a phrase over 200 phonemes (about 9 s) is rendered in pieces and joined, split
+  where Kokoro's own pipeline splits: a sentence end, then a clause mark, a comma, a word gap.
+  Before, a phrase over 510 phonemes lost its end, and one over the decoder's 37.5 s was said in the
+  system voice.
 - **Tests:** `HumTests/KokoroTests.swift` runs only when the model is bundled.
 
 ## Checking every tile with speech-to-text
@@ -201,10 +218,12 @@ on 28 Nov 2026 with Whisper small.en:
 
 | Voice | Heard exactly | Misses |
 | --- | --- | --- |
-| af_heart | 133 | "Up!" (heard "I'll be."; Bella and Michael say it right), "Zarnok" (a name in no dictionary), "Wheee" (Whisper hears "We" from Apple too), "Time to go home" (Whisper adds "It's") |
+| af_heart | 134 | "Up!" (heard "I'll be."; Bella and Michael say it right), "Wheee" (Whisper hears "We" from Apple too), "Time to go home" (Whisper adds "It's") |
 | af_bella | 134 | "Uh oh!" (heard "Lotho"), "Uh oh, it fell down!" (heard "Although…"), "Wheee" |
 
 Before the CMUdict and stretched-word rules, Heart was at 132: "broccoli" and "Wheee" were spelled out.
+It was 133 until names were guessed (29 Nov): "Zarnok" was spelled out, and is now heard exactly.
+Bella's row is from before that change.
 
 On a family's own boards (1,848 distinct phrases; the tiles stay private, only totals here), both
 Heart and Bella were heard exactly on 1,623 (88%). For Heart:
@@ -213,7 +232,12 @@ Heart and Bella were heard exactly on 1,623 (88%). For Heart:
 | --- | --- | --- |
 | Both voices | 93 | mostly Whisper on lone words: homophones (flu/flew), single letters |
 | Kokoro only | 87 | mostly short single words: Kokoro makes a faint vowel while it reads its start token, so "socks" is heard as "is Ox" |
-| Spelled out | 45 | names in no dictionary (characters, family words): needs a per-tile pronunciation |
+| Spelled out | 45 | names in no dictionary (characters, family words) |
+
+Guessing those names instead of spelling them (29 Nov 2026): of the 55 tiles that held one, Whisper
+heard 25 exactly, up from 8. On the other 30, Whisper's text is 41% of letters off for Kokoro and
+36% for Apple's voice: most are now said as a word close to the name ("Fiyero" heard as "Fierro"),
+which Whisper can't spell either way.
 
 Tried and reverted: starting every phrase with a space, plus cutting the audio up to 40 ms before
 the first consonant. It fixed 52 tiles but broke 60 (it clips soft "h" and "sh" onsets: "hot" became
@@ -229,8 +253,8 @@ the first consonant. It fixed 52 tiles but broke 60 (it clips soft "h" and "sh" 
    chunked decoding with overlap. InstanceNorm takes statistics over the whole length, so padding
    to a bucket would change the audio. The CPU is fast enough for pre-rendering tiles, so this is
    optional.
-4. **Phonemes.** These are hand-written here. The app needs a lexicon and per-tile pronunciation
-   (see `../phonemes.py`).
+4. **Names the guess gets wrong.** A parent can already respell a tile's spoken text ("Elf a ba").
+   A per-tile pronunciation field would be cleaner, and would help the system voices too.
 5. **Shipping.** The in-app path above is for developer builds. To ship it, decide how the
    88 MB of model and voices reach users (in the app, or fetched only with a parent's consent:
    the network rules apply), translate the Settings text, and consider a per-tile pronunciation

@@ -11,6 +11,7 @@
 # and the CMU Pronouncing Dictionary (BSD-2-Clause) in WORK/downloads/cmudict:
 #   curl -L -o WORK/downloads/cmudict/cmudict.dict https://raw.githubusercontent.com/cmusphinx/cmudict/master/cmudict.dict
 #   curl -L -o WORK/downloads/cmudict/LICENSE https://raw.githubusercontent.com/cmusphinx/cmudict/master/LICENSE
+# If g2p_train.py has run, its model (WORK/g2p) is copied too: it says names no lexicon has.
 
 import json, os, shutil, sys
 from importlib import resources
@@ -36,6 +37,8 @@ Kokoro-82M model weights and voice packs: Copyright hexgrad, Apache-2.0.
 English lexicons (us_gold, us_silver, gb_gold, gb_silver): from misaki, Apache-2.0.
   https://github.com/hexgrad/misaki
 Converted to Core ML by tools/voice-lab/coreml (Apache-2.0).
+Spelling-to-sound model (kokoro-g2p): trained by tools/voice-lab/coreml/g2p_train.py on the
+  lexicons above and CMUdict.
 
 Extra words (us_cmu, used when misaki has no entry): converted from the CMU Pronouncing Dictionary,
   https://github.com/cmusphinx/cmudict, under this license:
@@ -126,6 +129,13 @@ def main():
     extra = cmu_extra_words(f"{cmu}/cmudict.dict", known)
     with open(f"{dest}/kokoro-lexicon-us_cmu.json", "w", encoding="utf-8") as f:
         json.dump(extra, f, ensure_ascii=False)
+    g2p = f"{work}/g2p"
+    if os.path.exists(f"{g2p}/kokoro-g2p.bin"):
+        for ext in ("bin", "json"):
+            shutil.copy(f"{g2p}/kokoro-g2p.{ext}", dest)
+        print("spelling-to-sound model included")
+    else:
+        print("no WORK/g2p: words no lexicon has will be spelled out (run g2p_train.py)")
     with open(f"{dest}/kokoro-NOTICE.txt", "w") as f, open(f"{cmu}/LICENSE") as lic:
         f.write(NOTICE + lic.read())
     print(f"{len(extra)} extra words from CMUdict")

@@ -49,7 +49,7 @@ for (i, text) in phrases.enumerated() {
     let ms = Double(DispatchTime.now().uptimeNanoseconds - start) / 1e6
     try writeWav(samples, rate: 48_000, to: out.appendingPathComponent("\(i).wav"))
     let phonemes = KokoroEngine.closed(phonemizer.phonemes(for: text))
-    let spelled = phonemizer.spelledWords(in: text).joined(separator: ",")
+    let spelled = phonemizer.unknownWords(in: text).joined(separator: ",")
     let clean = { (s: String) in s.replacingOccurrences(of: "\t", with: " ") }
     tsv += "\(i)\t\(clean(text))\t\(clean(phonemes))\t\(spelled)\t\(String(format: "%.2f", Double(samples.count) / 48_000))\t\(Int(ms))\n"
     if i % 20 == 0 { print("rendered \(i + 1)/\(phrases.count)") }

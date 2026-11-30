@@ -25,8 +25,23 @@ struct KokoroTests {
         #expect(p.phonemes(for: "broccoli") == "bɹˈɑkəli", "from CMUdict, not B-R-O-C-C-O-L-I")
         #expect(p.phonemes(for: "Wheee!") == "wˈi!")
         #expect(p.phonemes(for: "Nooo") == p.phonemes(for: "No"))
-        #expect(p.spelledWords(in: "broccoli and chicken nuggets").isEmpty)
-        #expect(p.spelledWords(in: "Zarnok wants juice") == ["Zarnok"])
+        #expect(p.unknownWords(in: "broccoli and chicken nuggets").isEmpty)
+        #expect(p.unknownWords(in: "Zarnok wants juice") == ["Zarnok"])    }
+
+    /// Names no lexicon has were spelled letter by letter ("G-L-I-N-D-A", heard on 29 Nov 2026).
+    @Test(.enabled(if: KokoroPhonemizer(british: false)?.canGuess == true, "spelling-to-sound model not bundled"))
+    func namesAreGuessedNotSpelled() throws {
+        let p = try #require(KokoroPhonemizer(british: false))
+        let glinda = p.phonemes(for: "Glinda")
+        #expect(glinda.hasPrefix("ɡl") && glinda.contains("nd"), "Glinda → \(glinda)")
+        for name in ["Glinda", "Fiyero", "Nessarose", "Dillamond", "Zarnok"] {
+            let ps = p.phonemes(for: name)
+            #expect(!ps.contains("ʤˌi") && !ps.contains("ˌɛf") && !ps.contains("ˌɛn"), "\(name) spelled: \(ps)")
+        }
+        #expect(p.phonemes(for: "Glindaaa") == glinda)
+        #expect(p.phonemes(for: "Nooo") == p.phonemes(for: "No"), "a stretched word still comes from the lexicon")
+        let gb = try #require(KokoroPhonemizer(british: true))
+        #expect(gb.phonemes(for: "Glinda").hasPrefix("ɡl"))
     }
 
     /// Kokoro rushes a phrase's last sound when nothing follows it (the "ch" of "spinach").

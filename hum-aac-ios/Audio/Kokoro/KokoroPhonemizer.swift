@@ -9,8 +9,8 @@ import Foundation
 /// extra stress on capitalized words, the words whose sound depends on the next word ("a", "the",
 /// "to", "in"), and -s, -ed and -ing endings. misaki also tags parts of speech and falls back to
 /// espeak (GPL) for unknown words; we do neither. Words misaki lacks ("broccoli", many names) come
-/// from the CMU Pronouncing Dictionary (BSD-2-Clause) when it's bundled; a word in neither is
-/// spelled letter by letter.
+/// from the CMU Pronouncing Dictionary (BSD-2-Clause) when it's bundled. A word in neither
+/// ("Glinda") is guessed from its spelling by `KokoroG2P` when that's bundled, else spelled out.
 nonisolated final class KokoroPhonemizer: Sendable {
     let british: Bool
     private let gold: [String: String]
@@ -19,6 +19,10 @@ nonisolated final class KokoroPhonemizer: Sendable {
     private let extra: [String: String]
     /// Stressed forms some words take at the end of a phrase ("Yes I can."), misaki's "None" tag.
     private let atEnd: [String: String]
+    /// Guesses words no lexicon has. Nil when it isn't bundled: those words are spelled out.
+    private let guesser: KokoroG2P?
+    /// Whether words no lexicon has are guessed (true) or spelled out.
+    var canGuess: Bool { guesser != nil }
 
     /// Loads `kokoro-lexicon-{us|gb}_{gold|silver}.json` from `bundle`. Nil when they're not bundled.
     convenience init?(bundle: Bundle = .main, british: Bool) {
@@ -35,14 +39,15 @@ nonisolated final class KokoroPhonemizer: Sendable {
         else { return nil }
         let extra = resources("kokoro-lexicon-us_cmu", "json")
             .flatMap { try? JSONSerialization.jsonObject(with: Data(contentsOf: $0)) as? [String: Any] } ?? [:]
-        self.init(gold: gold, silver: silver, extra: extra, british: british)
+        self.init(gold: gold, silver: silver, extra: extra, guesser: KokoroG2P(resources: resources), british: british)
     }
 
     /// `gold` and `silver` map a word to its phonemes, or to phonemes per part of speech
     /// (`{"DEFAULT": …, "VBD": …}`). We have no part-of-speech tags, so we keep DEFAULT, except for
     /// the few `preferredTag` words.
-    init(gold: [String: Any], silver: [String: Any], extra: [String: Any] = [:], british: Bool) {
+    init(gold: [String: Any], silver: [String: Any], extra: [String: Any] = [:], guesser: KokoroG2P? = nil, british: Bool) {
         self.british = british
+        self.guesser = guesser
         self.gold = Self.grow(gold, tag: nil)
         self.silver = Self.grow(silver, tag: nil)
         self.extra = Self.grow(extra, tag: nil)
@@ -160,17 +165,39 @@ nonisolated final class KokoroPhonemizer: Sendable {
         return tokens
     }
 
-    /// Words in `text` that aren't in the lexicon and get spelled out letter by letter (for the
-    /// voice-lab report; all-capital words like "TV" are meant to be spelled and aren't listed).
-    func spelledWords(in text: String) -> [String] {
+    /// Words in `text` that no lexicon has, so they're guessed (or spelled out without the guesser).
+    /// For the voice-lab report; all-capital words like "TV" are meant to be spelled and aren't listed.
+    func unknownWords(in text: String) -> [String] {
         splitHyphens(Self.tokenize(Self.spellNumbers(text))).filter(\.isWord).map(\.text).filter { w in
-            w.count > 1 && w != w.uppercased() && word(w, futureVowel: false) == spell(w)
+            w.count > 1 && w != w.uppercased() && fromLexicon(w, futureVowel: false) == nil
         }
     }
 
     // MARK: One word
 
     func word(_ word: String, futureVowel: Bool?) -> String? {
+        if let ps = fromLexicon(word, futureVowel: futureVowel) { return ps }
+        // misaki asks espeak here. A stretched name ("Glindaaa") is guessed with one letter ("Glinda").
+        let unknown = Self.unstretched(word)?.1 ?? word
+        if unknown.count > 1, let ps = guesser?.guess(unknown, british: british) {
+            return Self.applyStress(ps, word == word.lowercased() ? nil : 0.5)
+        }
+        return spell(unknown)
+    }
+
+    /// The word from the lexicons and misaki's rules, or nil if none has it.
+    private func fromLexicon(_ word: String, futureVowel: Bool?) -> String? {
+        if let ps = lexiconWord(word, futureVowel: futureVowel) { return ps }
+        // Stretched words ("Wheee", "Nooo", "Yesss"): try the letter twice ("whee"), then once ("no").
+        if let (twice, once) = Self.unstretched(word) {
+            for form in [twice, once] {
+                if let ps = lexiconWord(form, futureVowel: futureVowel), ps != spell(form) { return ps }
+            }
+        }
+        return nil
+    }
+
+    private func lexiconWord(_ word: String, futureVowel: Bool?) -> String? {
         if let special = specialCase(word, futureVowel: futureVowel) { return special }
         let end = futureVowel == nil
         let stress: Double? = word == word.lowercased() ? nil : (word == word.uppercased() && word.count > 1 ? 2 : 0.5)
@@ -191,12 +218,7 @@ nonisolated final class KokoroPhonemizer: Sendable {
         if let s = stemING(word, stress ?? 0.5, end) { return s }
         // Last resort before spelling: CMUdict, after misaki's own rules (so "wanted" keeps misaki's -ed).
         if let ps = extra[word] ?? extra[word.lowercased()] { return Self.applyStress(ps, stress) }
-        // Stretched words ("Wheee", "Nooo", "Yesss"): try the letter twice ("whee"), then once ("no").
-        if let (twice, once) = Self.unstretched(word) {
-            let ps = self.word(twice, futureVowel: futureVowel)
-            return ps != spell(twice) ? ps : self.word(once, futureVowel: futureVowel)
-        }
-        return spell(word)  // misaki asks espeak here; we spell the word out
+        return nil
     }
 
     /// For a word with a letter 3+ times in a row, the word with that run cut to two letters and to

@@ -20,6 +20,7 @@ from scipy.signal import resample_poly
 HERE = os.path.dirname(os.path.abspath(__file__))
 REPO = os.path.abspath(os.path.join(HERE, "..", "..", ".."))
 KOKORO_SOURCES = ["hum-aac-ios/Audio/Kokoro/KokoroEngine.swift", "hum-aac-ios/Audio/Kokoro/KokoroPhonemizer.swift",
+                  "hum-aac-ios/Audio/Kokoro/KokoroG2P.swift",
                   "hum-aac-ios/Audio/Kokoro/KokoroVoices.swift", "hum-aac-ios/Audio/PCMClip.swift"]
 
 
@@ -126,19 +127,19 @@ def main():
         if r["kokoro_wer"] == 0:
             return "ok"
         if r["spelled"]:
-            return "spelled out"
+            return "guessed"
         return "kokoro only" if r["apple_wer"] < r["kokoro_wer"] else "both"
 
     for r in results:
         r["verdict"] = verdict(r)
     results.sort(key=lambda r: (r["verdict"] == "ok", -r["kokoro_cer"], r["text"]))
-    counts = {v: sum(r["verdict"] == v for r in results) for v in ("ok", "kokoro only", "spelled out", "both")}
+    counts = {v: sum(r["verdict"] == v for r in results) for v in ("ok", "kokoro only", "guessed", "both")}
     lines = [f"# Kokoro {voice}: {len(results)} tiles heard by Whisper {wmodel}", "",
              f"- ok (Whisper heard the tile exactly): {counts['ok']}",
              f"- Kokoro only (the Apple voice was heard better): {counts['kokoro only']}",
-             f"- spelled out (a word missing from the lexicon): {counts['spelled out']}",
+             f"- guessed (a word no lexicon has, guessed from its spelling): {counts['guessed']}",
              f"- both voices missed (often Whisper, not the voice): {counts['both']}", "",
-             "| verdict | tile | Kokoro heard as | Apple heard as | Kokoro WER | spelled | phonemes |",
+             "| verdict | tile | Kokoro heard as | Apple heard as | Kokoro WER | not in lexicon | phonemes |",
              "| --- | --- | --- | --- | --- | --- | --- |"]
     esc = lambda s: str(s).replace("|", "\\|")
     for r in results:
