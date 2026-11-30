@@ -101,3 +101,15 @@ Features that need extra hardware or a second device:
 Network use, all started by a grown-up: iCloud sync (the user's own private database), Apple Private Cloud Compute for the AI helper, the symbol search (sends only the search word to ARASAAC or Global Symbols), and nearby transfer (local network only).
 
 Hum is a communication tool and makes no medical claims.
+
+## Mac review notes
+
+App Review asked about these for the Mac 1.0, which went back as 1.0.1. Add these paragraphs to the Mac version's notes.
+
+The Mac app has the com.apple.security.network.server entitlement because of "Receive from a nearby device" (Share & sync). While that screen is open, Hum listens for an incoming TCP connection from another device running Hum (Network framework NWListener, Bonjour service _hum-setup._tcp, local network and peer-to-peer Wi-Fi only, never the internet). The sending iPhone, iPad or Mac connects to it to transfer boards after both people confirm a code. Without the entitlement, a Mac can send boards but can't receive them. The listener stops when the screen closes. To test: open Share & sync → "Receive from a nearby device" on the Mac, then Share & sync → "Send to a nearby device" on an iPhone or iPad on the same Wi-Fi.
+
+The Mac app has the com.apple.security.device.camera entitlement for the "What's this?" camera. A grown-up turns it on in Settings → "What's this?" camera (macOS asks for the camera then, so the child never sees a permission prompt). A camera button then appears next to the lock on the child's board. It shows the Mac's camera, and Apple's on-device image recognition names what's in front of it with up to three word tiles that speak when tapped. Nothing is recorded or sent anywhere. The setting is off by default and needs a Mac with a camera.
+
+Hum doesn't use the macOS Accessibility API (no AXUIElement, event taps or Accessibility permission). It uses one accessibility feature, Personal Voice, for its intended purpose. Hum is an AAC app, a speech device for people who can't speak or are losing their speech (for example autism, apraxia, cerebral palsy or ALS). In grown-up settings, "Use my own voice (Personal Voice)…" calls AVSpeechSynthesizer.requestPersonalVoiceAuthorization, so someone who banked their voice with Personal Voice can have Hum speak their tiles in it. The "Get a more natural voice" card has a button that only opens System Settings → Accessibility, where a person downloads a Premium or Enhanced system voice for Hum to speak with.
+
+Closing Hum's window now quits the app (it has one window and saves as it goes), so there's no state with no window and no way back.

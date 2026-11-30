@@ -1,5 +1,19 @@
 # Changelog
 
+## Unreleased: CarPlay
+
+- **Hum on a car's screen:** a driver who uses Hum to talk can tap phrases on the car's screen, for
+  example at a traffic stop, instead of reaching for a phone. Phrases play through the car's speakers,
+  and the radio dips while Hum talks.
+- Up to 4 boards in the car, one tab each, with 8 tiles per board. Folder tiles open their folder.
+- "Show" puts the last phrase on screen in big text, with "Say again" and "Earlier" (what was said since
+  the car connected). "Stop" cuts off a phrase. "Show each phrase big" shows every phrase as it's said.
+- An "About me" card in the car for an officer or helper to read, with "Say this". It stays on the
+  iPhone.
+- Settings → In the car (iPhone): choose and order the car's boards, or make ready-made "Traffic stop"
+  and "After a crash" boards. Car boards don't show the "No tile opens this folder yet" warning.
+- Apple granted Hum the CarPlay driving-task entitlement; iPhone builds now carry it (docs/PLAN.md §8d).
+
 ## 1.1.0
 
 - **New starter board:** a 3 × 4 Home with folders for getting out the door, bath time and bedtime, from
@@ -13,6 +27,13 @@
   the iPhone Duo's outer screen, the "Ideas" row and a second line of text pushed it behind the keyboard.
 - On the iPhone Duo's outer screen, Done stays at the top of Settings, Share & sync, and Home & folders
   when they scroll. iOS 27.1 used to shrink that bar away there too.
+
+## 1.0.1 (Mac only)
+
+Hum 1.0 plus one fix, built from the `v1.0-build4` tag on the `release/1.0.1` branch.
+
+- On the Mac, closing Hum's window quits the app. Before, Hum kept running with no window and no menu
+  item to open one again (App Review, Guideline 4).
 
 ## Unreleased: pre-ship polish
 
