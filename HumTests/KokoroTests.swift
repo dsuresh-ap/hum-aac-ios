@@ -36,6 +36,29 @@ struct KokoroTests {
         #expect(KokoroEngine.closed("") == "")
     }
 
+    @Test func longPhonemesSplitAtTheBestMark() {
+        let a = String(repeating: "x", count: 50), b = String(repeating: "y", count: 50)
+        #expect(KokoroEngine.chunks("\(a). \(b), \(a)", limit: 120) == ["\(a).", "\(b), \(a)"])
+        #expect(KokoroEngine.chunks("\(a), \(b) \(a)", limit: 120) == ["\(a),", "\(b) \(a)"])
+        #expect(KokoroEngine.chunks("\(a) \(b) \(a)", limit: 120) == ["\(a) \(b)", a])
+        #expect(KokoroEngine.chunks(String(repeating: "z", count: 250), limit: 120).map(\.count) == [120, 120, 10])
+        #expect(KokoroEngine.chunks("ˈhɛloʊ.") == ["ˈhɛloʊ."])
+        #expect(KokoroEngine.chunks("").isEmpty)
+    }
+
+    /// A typed message longer than the decoder's 37.5 s used to come out in the system voice, and
+    /// one over 510 phonemes lost its end.
+    @Test(.timeLimit(.minutes(3))) func rendersALongMessageInPieces() async throws {
+        let voice = try #require(KokoroVoices.voice(for: "hum.kokoro.af_heart"))
+        let sentence = "We went to the park after lunch and played on the swings for a long time with my friends."
+        let text = Array(repeating: sentence, count: 10).joined(separator: " ")
+        let p = try #require(KokoroPhonemizer(british: false))
+        #expect(p.phonemes(for: text).unicodeScalars.count > 510)
+        let samples = await KokoroEngine.shared.render(text, voice: voice, rate: 0.5, pitch: 1)
+        let seconds = Double(samples.count) / AudioConstants.sampleRate
+        #expect(seconds > 40, "rendered \(seconds) s")
+    }
+
     @Test(.timeLimit(.minutes(2))) func rendersAPhrase() async throws {
         let voice = try #require(KokoroVoices.voice(for: "hum.kokoro.af_heart"))
         let samples = await KokoroEngine.shared.render("No thank you.", voice: voice, rate: 0.5, pitch: 1)

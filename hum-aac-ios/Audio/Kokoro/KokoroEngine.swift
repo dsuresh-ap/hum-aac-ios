@@ -46,19 +46,57 @@ actor KokoroEngine {
     private static let sampleRate = 24_000.0
     private static let upsample = 300  // F0 frames → samples
     private static let harmonics = 9
-    private static let maxFrames = 1500
+    private static let maxFrames = 1500  // the decoder's longest input: 37.5 s of speech
     private static let styleRows = 510
+    /// Phonemes per piece of a long phrase. 200 take about 9 s, or 19 s at the slowest speed: well
+    /// inside `maxFrames`. Unsplit, a phrase lost everything after `styleRows` phonemes (about 24 s).
+    static let chunkLimit = 200
 
     /// Mono 48 kHz samples, trimmed. Empty if the models are missing or the phrase can't be rendered.
+    /// A long phrase (a typed message, a read-out card) is rendered in pieces (`chunks`) and joined.
     /// - Parameters:
     ///   - rate: Hum's speed setting (0.5 is normal), mapped to Kokoro's speed.
     ///   - pitch: Hum's pitch setting, used as a multiplier on Kokoro's predicted F0.
     func render(_ text: String, voice: KokoroVoice, rate: Double, pitch: Double) -> [Float] {
         guard let models = loadModels(), let pack = pack(voice.id),
               let phonemizer = phonemizer(british: voice.isBritish) else { return [] }
-        let phonemes = Self.closed(phonemizer.phonemes(for: text))
+        var audio: [Float] = []
+        for chunk in Self.chunks(phonemizer.phonemes(for: text)) {
+            // One failed piece fails the phrase: the system voice then says all of it.
+            guard let piece = render(phonemes: Self.closed(chunk), models: models, pack: pack, rate: rate, pitch: pitch)
+            else { return [] }
+            audio += piece
+        }
+        return Self.to48k(audio)
+    }
+
+    /// Splits phonemes into pieces of at most `limit`, as Kokoro's own pipeline does: after the last
+    /// sentence end that fits, else a clause mark, else a comma or dash, else a word gap. Pieces keep
+    /// their marks, so each is rendered with its own pause.
+    nonisolated static func chunks(_ phonemes: String, limit: Int = chunkLimit) -> [String] {
+        var rest = Array(phonemes.unicodeScalars)[...]
+        var out: [String] = []
+        let tiers: [Set<Unicode.Scalar>] = [Set(".!?…".unicodeScalars), Set(":;".unicodeScalars),
+                                            Set(",—".unicodeScalars), [" "]]
+        func add(_ s: ArraySlice<Unicode.Scalar>) {
+            let piece = String(String.UnicodeScalarView(s)).trimmingCharacters(in: .whitespaces)
+            if !piece.isEmpty { out.append(piece) }
+        }
+        while rest.count > limit {
+            let window = rest.prefix(limit)
+            let cut = tiers.lazy.compactMap { marks in window.lastIndex { marks.contains($0) } }.first
+                .map { $0 + 1 } ?? window.endIndex  // no mark at all: cut at the limit
+            add(rest[..<cut])
+            rest = rest[cut...]
+        }
+        add(rest)
+        return out
+    }
+
+    /// Raw 24 kHz audio for one piece, or nil if it can't be rendered.
+    private func render(phonemes: String, models: Models, pack: [Float], rate: Double, pitch: Double) -> [Float]? {
         let ids: [Int32] = [0] + phonemes.unicodeScalars.compactMap { vocab[$0] }.prefix(Self.styleRows) + [0]
-        guard ids.count > 2 else { return [] }
+        guard ids.count > 2 else { return nil }
         let row = min(max(phonemes.unicodeScalars.count - 1, 0), Self.styleRows - 1)  // style by phoneme count
         let style = Self.array(Array(pack[(row * 256)..<(row * 256 + 256)]), [1, 256])
         let speed = Float(min(max(rate / 0.5, 0.5), 2))
@@ -74,7 +112,7 @@ actor KokoroEngine {
                 Array(repeating: i, count: max(Int(value.rounded(.toNearestOrEven)), 1))
             }
             let frames = frameToken.count
-            guard frames <= Self.maxFrames else { return [] }
+            guard frames <= Self.maxFrames else { return nil }
             var en = [Float](repeating: 0, count: 640 * frames), asr = [Float](repeating: 0, count: 512 * frames)
             for (f, k) in frameToken.enumerated() {
                 for c in 0..<640 { en[c * frames + f] = d[k * 640 + c] }
@@ -91,9 +129,9 @@ actor KokoroEngine {
                 "asr": Self.array(asr, [1, 512, frames]), "F0_curve": Self.array(f0, [1, f0.count]),
                 "N": Self.array(energy, [1, energy.count]), "ref_s": style,
                 "source": Self.array(source, [1, Self.harmonics, f0.count * Self.upsample])]))
-            return Self.to48k(Self.floats(dec, "audio"))
+            return Self.floats(dec, "audio")
         } catch {
-            return []
+            return nil
         }
     }
 
