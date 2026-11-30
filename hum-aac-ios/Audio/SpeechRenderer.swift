@@ -15,6 +15,12 @@ final class SpeechRenderer {
 
     /// Renders `key` to trimmed mono 48 kHz samples. Returns an empty array if the voice produced nothing.
     func render(_ key: SpeechKey) async -> [Float] {
+        // Kokoro voices (developer builds only) render on their own engine. If that fails, render
+        // nothing: a system-voice clip cached under a Kokoro key would stick around.
+        if KokoroVoices.isKokoro(key.voiceIdentifier) {
+            guard let voice = KokoroVoices.voice(for: key.voiceIdentifier) else { return [] }
+            return await KokoroEngine.shared.render(key.text, voice: voice, rate: key.rate, pitch: key.pitch)
+        }
         await acquire()
         defer { release() }
 

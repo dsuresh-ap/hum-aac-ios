@@ -31,6 +31,8 @@ final class SpeechService {
     @ObservationIgnored private var liveVoice: AVSpeechSynthesisVoice?
     /// Recorded audio clips, decoded when the board loads (keyed by tile ID + data size as a cheap version).
     @ObservationIgnored private var recordings: [String: PCMClip] = [:]
+    /// A Kokoro clip to play as soon as it has rendered (Kokoro has no live mode).
+    @ObservationIgnored private var playWhenReady: (key: SpeechKey, token: UInt64, tapTime: UInt64)?
 
     /// Number of clips waiting to render (for tests).
     private(set) var pendingRenders = 0
@@ -92,15 +94,44 @@ final class SpeechService {
             latency.track(token: token, tapTime: tapTime, sampler: engine.sampler, outputLatency: engine.outputLatency, cached: true)
             return
         }
-        let key = key(for: text)
+        play(key(for: text), token: token, tapTime: tapTime)
+    }
+
+    /// Plays `text` once in another voice, for the voice list's preview button.
+    func preview(_ text: String, voiceIdentifier: String) {
+        nextToken &+= 1
+        play(SpeechKey(text: text, voiceIdentifier: voiceIdentifier, rate: voice.rate, pitch: voice.pitch),
+             token: nextToken, tapTime: mach_absolute_time())
+    }
+
+    private func play(_ key: SpeechKey, token: UInt64, tapTime: UInt64) {
         if let clip = cache.memory(for: key) {
             stopLive()
             engine.sampler.trigger(clip, token: token)
             latency.track(token: token, tapTime: tapTime, sampler: engine.sampler, outputLatency: engine.outputLatency, cached: true)
+        } else if KokoroVoices.voice(for: key.voiceIdentifier) != nil {
+            // Kokoro can't speak live: render now (a fraction of a second) and play when it's ready.
+            stopLive()
+            engine.sampler.stopAll()
+            playWhenReady = (key, token, tapTime)
+            enqueue([key], urgent: true)
         } else {
             // Fallback: live speech now, and render in the background for next time.
             speakLive(key, tapTime: tapTime)
             enqueue([key], urgent: true)
+        }
+    }
+
+    /// Plays the waiting Kokoro clip if `key` is it and nothing newer was tapped meanwhile.
+    private func playIfWaiting(_ key: SpeechKey, clip: PCMClip?) {
+        guard let waiting = playWhenReady, waiting.key == key else { return }
+        playWhenReady = nil
+        guard waiting.token == nextToken else { return }
+        if let clip {
+            engine.sampler.trigger(clip, token: waiting.token)
+            latency.track(token: waiting.token, tapTime: waiting.tapTime, sampler: engine.sampler, outputLatency: engine.outputLatency, cached: false)
+        } else {
+            speakLive(key, tapTime: waiting.tapTime)  // Kokoro failed: say it in the system voice
         }
     }
 
@@ -147,7 +178,16 @@ final class SpeechService {
 
     private func enqueue(_ keys: [SpeechKey], urgent: Bool) {
         for key in keys where !key.text.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
-            guard cache.memory(for: key) == nil, !queued.contains(key) else { continue }
+            guard cache.memory(for: key) == nil else { continue }
+            if queued.contains(key) {
+                // Already waiting (a board pre-render queues every tile): a tap moves it to the front.
+                // Kokoro voices have no live fallback, so without this a tapped tile could wait minutes.
+                if urgent, let i = queue.firstIndex(of: key), i > 0 {
+                    queue.remove(at: i)
+                    queue.insert(key, at: 0)
+                }
+                continue
+            }
             queued.insert(key)
             if urgent { queue.insert(key, at: 0) } else { queue.append(key) }
         }
@@ -166,11 +206,16 @@ final class SpeechService {
             let fromDisk = await Task.detached(priority: .utility) { cache.loadFromDisk(key) }.value
             if let fromDisk {
                 cache.insert(fromDisk, for: key)
+                playIfWaiting(key, clip: fromDisk)
             } else {
                 let samples = await renderer.render(key)
                 if !samples.isEmpty {
-                    cache.insert(PCMClip(samples: samples), for: key)
+                    let clip = PCMClip(samples: samples)
+                    cache.insert(clip, for: key)
+                    playIfWaiting(key, clip: clip)
                     Task.detached(priority: .background) { cache.saveToDisk(samples, key: key) }
+                } else {
+                    playIfWaiting(key, clip: nil)
                 }
             }
             queued.remove(key)

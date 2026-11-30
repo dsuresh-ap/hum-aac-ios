@@ -14,7 +14,9 @@ nonisolated struct SpeechKey: Hashable, Sendable {
     /// Stable file name for the disk cache. Includes a format version so old caches are ignored.
     var fileName: String {
         // v2: phrases resampled in one pass (v1 clips have the chunk-edge hiss, BUGS.md HUM-048).
-        let raw = "v2|\(Int(AudioConstants.sampleRate))|\(voiceIdentifier)|\(rate)|\(pitch)|\(text)"
+        // Kokoro voices add their engine's version, so a change in how it renders re-renders its clips.
+        let engine = KokoroVoices.isKokoro(voiceIdentifier) ? "|kokoro-r\(KokoroEngine.renderVersion)" : ""
+        let raw = "v2|\(Int(AudioConstants.sampleRate))|\(voiceIdentifier)\(engine)|\(rate)|\(pitch)|\(text)"
         return SHA256.hash(data: Data(raw.utf8)).map { String(format: "%02x", $0) }.joined() + ".f32"
     }
 }

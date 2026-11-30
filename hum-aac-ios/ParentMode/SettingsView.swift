@@ -68,6 +68,25 @@ struct SettingsView: View {
                     Text("Best voices are listed first. Voices from voice apps you install on this device show up here too.")
                 }
 
+                // Developer builds only: shown when tools/voice-lab/coreml/export_app_bundle.py put the
+                // model in the app. Not translated while it's an experiment.
+                if !KokoroVoices.all.isEmpty {
+                    Section {
+                        ForEach(KokoroVoices.all) { voice in
+                            KokoroVoiceRow(voice: voice, isSelected: voice.identifier == currentVoiceID) {
+                                settings.voiceIdentifier = voice.identifier
+                                voiceChanged()
+                            } preview: {
+                                model.speech.preview(SpeechSamples.voicePreview, voiceIdentifier: voice.identifier)
+                            }
+                        }
+                    } header: {
+                        Text(verbatim: "Kokoro voices (experiment)")
+                    } footer: {
+                        Text(verbatim: "Open voices (Kokoro-82M) made on this device, no network. A tile is made the first time it's needed, so the first tap takes a moment. Words that aren't in the dictionary, such as names, are spelled out. “Younger” and Pitch change Kokoro's pitch.")
+                    }
+                }
+
                 Section("Fine-tune") {
                     LabeledContent("Speed") {
                         Slider(value: $settings.rate, in: 0.2...0.8, onEditingChanged: { if !$0 { voiceChanged() } })
@@ -315,6 +334,35 @@ private struct VoiceRow: View {
     }
 
     private var qualityName: String { VoiceCatalog.qualityName(voice) }
+}
+
+/// A Kokoro voice in the list. Its preview goes through Hum's own player (Kokoro has no live mode).
+private struct KokoroVoiceRow: View {
+    let voice: KokoroVoice
+    let isSelected: Bool
+    let select: () -> Void
+    let preview: () -> Void
+
+    var body: some View {
+        HStack {
+            Button(action: select) {
+                HStack {
+                    Image(systemName: isSelected ? "checkmark.circle.fill" : "circle")
+                        .foregroundStyle(isSelected ? Color.accentColor : .secondary)
+                    VStack(alignment: .leading) {
+                        Text(verbatim: voice.name)
+                        Text(verbatim: "\(voice.isBritish ? "British" : "American") · grade \(voice.grade)")
+                            .font(.caption).foregroundStyle(.secondary)
+                    }
+                }
+            }
+            .buttonStyle(.plain)
+            Spacer()
+            Button(action: preview) { Image(systemName: "play.circle") }
+                .buttonStyle(.borderless)
+                .accessibilityLabel(Text(verbatim: "Play \(voice.name)"))
+        }
+    }
 }
 
 /// What Hum says to show off a voice. Spoken in the device's language, so they're translated too.

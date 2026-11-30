@@ -145,6 +145,80 @@ Files:
 - `parity.py`: PyTorch vs Core ML WAVs and numbers.
 - `bench/KokoroBench.swift`: timing, plus the Swift host steps the app will need.
 
+## Try it in the app (developer builds)
+
+The app has a Kokoro voice path, but the model is not in the repo. After `convert.py`:
+
+```bash
+$WORK/venv-coreml/bin/python -I tools/voice-lab/coreml/export_app_bundle.py $WORK   # pal8 by default
+```
+
+This writes `hum-aac-ios/Resources/Kokoro/` (105 MB, gitignored): the three models, 16 English
+voices graded C− or better, the vocabulary, misaki's US and UK lexicons, and 77k extra words from
+the CMU Pronouncing Dictionary (BSD-2-Clause; download it first, see the script's header). The `hum-aac-ios`
+folder is a synchronized group, so Xcode bundles the folder and compiles the models whenever it
+exists. Builds without it, CI included, are unchanged. Then build and run, and open
+Settings → "Kokoro voices (experiment)".
+
+- **Voices:** a voice is stored as `hum.kokoro.<id>`, for example `hum.kokoro.af_heart`.
+  `SpeechRenderer` sends these to `KokoroEngine`, which runs on the CPU and produces 48 kHz
+  output, cached like any other voice.
+- **First tap:** Kokoro has no live mode. The first tap on a tile renders it and then plays it
+  (about 0.1 s on an M3 Mac). A tapped tile moves to the front of the pre-render queue. If
+  rendering fails, Hum speaks the tile in the system voice.
+- **Final stop:** every phrase ends with a full stop before Kokoro reads it, unless it already
+  ends with punctuation. Without one, Kokoro rushes the last sound: the "ch" of "spinach" got 10
+  frames instead of 15 and was mostly lost. `KokoroEngine.renderVersion` is part of the cache key,
+  so a change like this re-renders old clips.
+- **Settings:** Speed maps to Kokoro's speed. Pitch, and the "Younger" style, multiply Kokoro's
+  predicted F0. That makes the pitch higher but leaves the formants alone; it is not the WORLD
+  child transform.
+- **Text to phonemes:** `KokoroPhonemizer` is a small Swift port of misaki's lexicon rules,
+  without espeak and without part-of-speech tags. It matches misaki on 57 of 58 common AAC
+  phrases; the odd one is a name that misaki can't say without espeak either. After misaki's own
+  rules come CMUdict ("broccoli" isn't in misaki), then stretched words ("Wheee", "Nooo"). Only a
+  word in none of these is spelled letter by letter.
+- **Tests:** `HumTests/KokoroTests.swift` runs only when the model is bundled.
+
+## Checking every tile with speech-to-text
+
+`assess_tiles.py` renders every phrase with the app's own Kokoro code (it compiles
+`hum-aac-ios/Audio/Kokoro/*.swift` into a small command-line tool). It transcribes the result
+with Whisper (MIT, run on the Mac) and ranks the tiles by how far the transcript is from the
+tile. An Apple voice (`say`) is transcribed as a baseline: when both voices "fail", it is usually
+Whisper mishearing a name or a baby word.
+
+```bash
+VIRTUAL_ENV=$WORK/venv-coreml uv pip install openai-whisper    # small.en is a one-time 460 MB download
+$WORK/venv-coreml/bin/python -I tools/voice-lab/coreml/assess_tiles.py $WORK tools/voice-lab/coreml/assess/aac-phrases.txt hum-aac-ios/Resources/starter.hum examples/*.json --voice af_heart
+```
+
+It accepts `.hum` files exported from Hum, so you can check your own boards. Keep the report
+outside the repo: it lists your tiles.
+
+The 137 public phrases (`assess/aac-phrases.txt`, the starter board and the examples), checked
+on 28 Nov 2026 with Whisper small.en:
+
+| Voice | Heard exactly | Misses |
+| --- | --- | --- |
+| af_heart | 133 | "Up!" (heard "I'll be."; Bella and Michael say it right), "Zarnok" (a name in no dictionary), "Wheee" (Whisper hears "We" from Apple too), "Time to go home" (Whisper adds "It's") |
+| af_bella | 134 | "Uh oh!" (heard "Lotho"), "Uh oh, it fell down!" (heard "Although…"), "Wheee" |
+
+Before the CMUdict and stretched-word rules, Heart was at 132: "broccoli" and "Wheee" were spelled out.
+
+On a family's own boards (1,848 distinct phrases; the tiles stay private, only totals here), both
+Heart and Bella were heard exactly on 1,623 (88%). For Heart:
+
+| Misses | Tiles | What they are |
+| --- | --- | --- |
+| Both voices | 93 | mostly Whisper on lone words: homophones (flu/flew), single letters |
+| Kokoro only | 87 | mostly short single words: Kokoro makes a faint vowel while it reads its start token, so "socks" is heard as "is Ox" |
+| Spelled out | 45 | names in no dictionary (characters, family words): needs a per-tile pronunciation |
+
+Tried and reverted: starting every phrase with a space, plus cutting the audio up to 40 ms before
+the first consonant. It fixed 52 tiles but broke 60 (it clips soft "h" and "sh" onsets: "hot" became
+"not"), so the total fell to 1,615. A 237-tile sample had suggested a gain; check the full set.
+
 ## Still open
 
 1. **Listen.** Compare pal8 with fp32 (and the original), in `$WORK/out/coreml/`. If pal8 sounds
@@ -157,6 +231,8 @@ Files:
    optional.
 4. **Phonemes.** These are hand-written here. The app needs a lexicon and per-tile pronunciation
    (see `../phonemes.py`).
-5. **App integration.** An `AVSpeechSynthesisProviderAudioUnit` extension, so `VoiceCatalog` lists the
-   voice. Resample 24 kHz to 48 kHz for `SpeechRenderer`. The no-dependencies and network rules
-   still apply; the model would ship in the app or be fetched only with parent consent.
+5. **Shipping.** The in-app path above is for developer builds. To ship it, decide how the
+   88 MB of model and voices reach users (in the app, or fetched only with a parent's consent:
+   the network rules apply), translate the Settings text, and consider a per-tile pronunciation
+   for names. An `AVSpeechSynthesisProviderAudioUnit` extension would also let other apps use
+   the voices.

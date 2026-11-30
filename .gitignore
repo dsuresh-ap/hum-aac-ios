@@ -78,3 +78,6 @@ TestFixtures/Local/
 
 # Local Claude Code skills (personal tools, e.g. the TD Snap converter). Never committed.
 .claude/skills/
+
+# --- Kokoro voices for local builds (model weights; tools/voice-lab/coreml/export_app_bundle.py) ---
+hum-aac-ios/Resources/Kokoro/
