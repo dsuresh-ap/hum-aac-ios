@@ -8,7 +8,7 @@ import CoreData
 import ImageIO
 
 /// Hum on a car's screen. Each car board (CarBoard.swift) is a tab with a grid of up to 8 tiles; a
-/// folder tile on a tab opens its folder. Tapping a tile says its phrase through the car's speakers.
+/// folder tile on a tab opens its folder. Until boards are chosen in Settings, a message says so. Tapping a tile says its phrase through the car's speakers.
 /// The About me card (AboutMeCard.swift), when filled in, is one more tab.
 ///
 /// Every grid has two buttons at the top: "Show" puts the last phrase on the screen in big text, for
@@ -81,7 +81,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
     }
 
     private func currentLayout(_ model: AppModel) -> Layout {
-        guard !model.needsFirstRun else { return Layout(key: ["setup"], boards: [], openable: [], card: nil) }
+        guard !model.needsFirstRun else { return Layout(key: ["first run"], boards: [], openable: [], card: nil) }
         let openable = Set(model.store.boards().filter { !CarBoard.tiles(on: $0).isEmpty }.map(\.id))
         let card = model.settings.aboutMe.isEmpty ? nil : model.settings.aboutMe
         // The card keeps its tab when the car allows fewer tabs than there are boards.
@@ -102,13 +102,21 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         }
         let current = currentLayout(model)
         layout = current.key
-        var tabs = current.boards.map { tab(for: $0, openable: current.openable) }
-        if let card = current.card { tabs.append(aboutMe(card)) }
-        guard !tabs.isEmpty else {
+        guard !model.needsFirstRun else {
             let root = message(String(localized: "Set up Hum on your iPhone first.", comment: "CarPlay: shown in the car before Hum has a board."))
             roots = [root]
             return root
         }
+        var tabs = current.boards.map { tab(for: $0, openable: current.openable) }
+        // No boards chosen yet: say where to choose them, rather than guess (Home is laid out for the phone).
+        if current.boards.isEmpty {
+            let setup = message(String(localized: "No boards are chosen for the car yet. Choose them in Hum on your iPhone: Settings → In the car (CarPlay).",
+                                       comment: "CarPlay: shown in the car until boards are chosen for it in Settings."))
+            setup.tabTitle = String(localized: "Boards", comment: "CarPlay: tab that says to choose boards for the car.")
+            setup.tabImage = UIImage(systemName: "square.grid.2x2.fill")
+            tabs.append(setup)
+        }
+        if let card = current.card { tabs.append(aboutMe(card)) }
         roots = tabs
         guard tabs.count > 1 else { return tabs[0] }
         let bar = CPTabBarTemplate(templates: tabs)

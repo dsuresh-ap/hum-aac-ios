@@ -12,7 +12,8 @@ import HumConfig
 /// CarPlay draws its own grid of at most 8 buttons, so each board shows its first 8 tiles in reading
 /// order. Several boards become tabs. A folder tile on a tab opens its folder; inside a folder, folder
 /// tiles only speak (driving task apps may only go two screens deep). The boards are chosen per iPhone in
-/// Settings; with none chosen it's Home.
+/// Settings. Until some are, the car says to choose them there: Home is laid out for the phone, so in
+/// the car's 2 × 4 grid it would look scrambled, and it may not hold what a driver needs.
 enum CarBoard {
     /// CarPlay's own limit (`CPGridTemplateMaximumItems`).
     static let maximumTiles = 8
@@ -30,14 +31,12 @@ enum CarBoard {
         #endif
     }
 
-    /// The chosen boards that still exist, in the chosen order. With none, Home (or the oldest board).
+    /// The chosen boards that still exist, in the chosen order. Empty until a board is chosen.
     @MainActor
     static func boards(in model: AppModel) -> [Board] {
         let all = model.store.boards()
         let chosen = model.settings.carBoardIDs.compactMap { id in all.first { $0.id == id } }
-        if !chosen.isEmpty { return Array(chosen.prefix(maximumBoards)) }
-        let home = all.first(where: \.isHome) ?? all.sorted { $0.createdAt < $1.createdAt }.first
-        return home.map { [$0] } ?? []
+        return Array(chosen.prefix(maximumBoards))
     }
 
     /// The tiles the car shows: on the board, not hidden, in reading order, that speak or open one of

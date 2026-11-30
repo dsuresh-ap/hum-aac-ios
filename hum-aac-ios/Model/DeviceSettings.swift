@@ -46,7 +46,7 @@ final class DeviceSettings {
     var newBoardRows: Int { didSet { defaults.set(newBoardRows, forKey: Keys.newRows) } }
     var newBoardColumns: Int { didSet { defaults.set(newBoardColumns, forKey: Keys.newColumns) } }
     /// The boards CarPlay shows on this iPhone, one tab each, in this order. Empty (or only deleted
-    /// boards) means Home.
+    /// boards) means the car asks for boards to be chosen in Settings.
     var carBoardIDs: [UUID] { didSet { defaults.set(carBoardIDs.map(\.uuidString), forKey: Keys.carBoards) } }
     /// After a tile speaks in the car, its phrase also shows big on the car's screen. Off by default.
     var carShowsEachPhrase: Bool { didSet { defaults.set(carShowsEachPhrase, forKey: Keys.carShowsEach) } }

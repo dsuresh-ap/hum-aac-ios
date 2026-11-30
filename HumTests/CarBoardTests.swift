@@ -6,14 +6,15 @@ import Testing
 import HumConfig
 @testable import Hum
 
-/// The boards CarPlay shows (CarPlay/CarBoard.swift): Home unless some are chosen, at most 8 tiles each,
+/// The boards CarPlay shows (CarPlay/CarBoard.swift): none until some are chosen, at most 8 tiles each,
 /// in reading order. Choosing or making them never moves a tile.
 @MainActor
 @Suite("Car board")
 struct CarBoardTests {
-    @Test func homeUntilBoardsAreChosen() throws {
+    @Test func noBoardsUntilSomeAreChosen() throws {
         let model = makeModel()
-        #expect(CarBoard.boards(in: model).map(\.id) == [model.home.id])
+        // Not Home: the car says to choose boards in Settings instead.
+        #expect(CarBoard.boards(in: model).isEmpty)
         let errands = model.store.createBoard(name: "Errands", rows: 2, columns: 2)
         let fuel = model.store.createBoard(name: "Fuel", rows: 2, columns: 2)
         model.settings.carBoardIDs = [fuel.id, errands.id]
@@ -29,7 +30,7 @@ struct CarBoardTests {
         try model.store.delete(errands)
         #expect(CarBoard.boards(in: model).map(\.id) == [fuel.id])
         try model.store.delete(fuel)
-        #expect(CarBoard.boards(in: model).map(\.id) == [model.home.id])
+        #expect(CarBoard.boards(in: model).isEmpty)
     }
 
     @Test func atMostFourBoards() throws {

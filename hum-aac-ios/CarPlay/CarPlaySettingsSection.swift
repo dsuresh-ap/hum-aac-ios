@@ -40,15 +40,14 @@ struct CarPlaySettingsSection: View {
         @Bindable var settings = model.settings
         Section {
             if chosen.isEmpty {
-                if let home = boards.first(where: \.isHome) {
-                    row(for: home, note: String(localized: "Shown until you add a board."))
-                }
+                Label("No boards yet. Until you add one, the car's screen says to choose them here.", systemImage: "car")
+                    .foregroundStyle(.secondary)
                 Button("Make “Traffic stop” and “After a crash” boards", systemImage: "car") {
                     CarBoard.makeStarterBoards(in: model)
                 }
             } else {
                 ForEach(chosen) { board in
-                    row(for: board, note: nil)
+                    row(for: board)
                         .contextMenu {
                             Button("Remove from the car", systemImage: "minus.circle", role: .destructive) { remove(board.id) }
                         }
@@ -86,14 +85,11 @@ struct CarPlaySettingsSection: View {
         }
     }
 
-    private func row(for board: Board, note: String?) -> some View {
+    private func row(for board: Board) -> some View {
         let leftOut = CarBoard.tilesLeftOut(on: board, openable: openable.subtracting([board.id]))
         return Label {
             VStack(alignment: .leading, spacing: 2) {
                 Text(board.name)
-                if let note {
-                    Text(note).font(.caption).foregroundStyle(.secondary)
-                }
                 if leftOut > 0 {
                     Text("\(leftOut) tiles don't fit. The car shows the first 8.").font(.caption).foregroundStyle(.orange)
                 }
