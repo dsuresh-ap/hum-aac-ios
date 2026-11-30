@@ -14,14 +14,26 @@
   and "After a crash" boards. Car boards don't show the "No tile opens this folder yet" warning.
 - Apple granted Hum the CarPlay driving-task entitlement; iPhone builds now carry it (docs/PLAN.md §8d).
 
-## Unreleased: after 1.0
+## 1.1.0
 
+- **New starter board:** a 3 × 4 Home with folders for getting out the door, bath time and bedtime, from
+  the daily-routines example DPWonder contributed. Every tile now has an ARASAAC picture instead of an
+  emoji. Protest and regulation tiles stay on Home, and "All done!" sits in the same spot in every folder.
+  Hum 1.0's starter is kept in the app, so sync still recognizes a device that made it, and sync now also
+  removes the starter's untouched folders along with its untouched Home.
 - On the iPhone Duo's outer screen, the tile editor's Cancel and Save stay at the top while the parent
   types. iOS 27.1 used to shrink that bar away as the keyboard scrolled the form, so Save was out of reach.
 - In the tile editor, the phrase stays above the keyboard while the parent types. On a short screen, like
   the iPhone Duo's outer screen, the "Ideas" row and a second line of text pushed it behind the keyboard.
 - On the iPhone Duo's outer screen, Done stays at the top of Settings, Share & sync, and Home & folders
   when they scroll. iOS 27.1 used to shrink that bar away there too.
+
+## 1.0.1 (Mac only)
+
+Hum 1.0 plus one fix, built from the `v1.0-build4` tag on the `release/1.0.1` branch.
+
+- On the Mac, closing Hum's window quits the app. Before, Hum kept running with no window and no menu
+  item to open one again (App Review, Guideline 4).
 
 ## Unreleased: pre-ship polish
 
