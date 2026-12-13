@@ -1,4 +1,7 @@
-# App Store assets (version 1.0)
+# App Store assets (version 1.1.0)
+
+The screenshots, previews and header images from 1.0 still fit 1.1.0: they use the demo board, not the
+starter board, and App Store Connect has no CarPlay screenshot slot.
 
 - [`store-text.md`](store-text.md): name, subtitle, promotional text, description, keywords, URLs,
   copyright and the App Review notes.

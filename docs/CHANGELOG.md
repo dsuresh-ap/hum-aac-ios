@@ -1,6 +1,10 @@
 # Changelog
 
-## Unreleased: CarPlay
+## 1.1.0
+
+iPhone, iPad and Mac. CarPlay is iPhone only.
+
+### CarPlay
 
 - **Hum on a car's screen:** a driver who uses Hum to talk can tap phrases on the car's screen, for
   example at a traffic stop, instead of reaching for a phone. Phrases play through the car's speakers,
@@ -16,7 +20,7 @@
   of showing Home (which is laid out for the phone).
 - Apple granted Hum the CarPlay driving-task entitlement; iPhone builds now carry it (docs/PLAN.md §8d).
 
-## 1.1.0
+### Starter board and iPhone Duo
 
 - **New starter board:** a 3 × 4 Home with folders for getting out the door, bath time and bedtime, from
   the daily-routines example DPWonder contributed. Every tile now has an ARASAAC picture instead of an

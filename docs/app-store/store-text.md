@@ -1,4 +1,4 @@
-# App Store text (version 1.0, English U.S.)
+# App Store text (version 1.1.0, English U.S.)
 
 Paste these into App Store Connect. The same text works for the iOS and macOS versions, apart from one
 line in the description (see below). The character limits are App Store Connect's.
@@ -11,13 +11,25 @@ reserved for the Kids Category, 2.3.8). Keep the wording about anyone who commun
 
 **Name** (30): Hum AAC
 
-**Subtitle** (30): Talk in whole phrases
+**Subtitle** (30): AAC for All
 
-**Category:** Education (primary). Don't choose the Kids Category.
+**Category:** Education (primary), no secondary. Don't choose the Kids Category. Age rating: 4+.
 
 ## Promotional Text (170)
 
-An AAC app for all. Everyone deserves a chance to be understood!
+AAC for all. Everyone deserves a chance to be understood!
+
+## What's New in This Version (4,000)
+
+**iOS version:**
+
+• CarPlay: a driver who uses Hum to talk can tap phrases on the car's screen, for example at a traffic stop, and hear them through the car's speakers. Choose up to 4 boards in Settings → In the car, or make ready-made "Traffic stop" and "After a crash" boards. An optional "About me" card is there for an officer or helper to read.
+• A new starter board: whole phrases on Home, with folders for going out, bath time and bedtime. Every tile has an ARASAAC picture.
+• On iPhone Duo's outer screen, Save, Cancel and Done stay on screen, and the phrase stays above the keyboard while you type.
+
+**macOS version:**
+
+• A new starter board: whole phrases on Home, with folders for going out, bath time and bedtime. Every tile has an ARASAAC picture.
 
 ## Description (4,000)
 
@@ -30,6 +42,7 @@ FOR THE PERSON USING HUM
 • A history box shows what was said, so you can follow along.
 • Folders keep boards simple: a Snack tile can open a Food board.
 • Optional: a word finder that lights up the way to a tile, a sentence strip for later stages, and a "What's this?" camera that offers words for a picture.
+• On iPhone with CarPlay, a driver who uses Hum to talk can tap phrases on the car's screen and hear them through the car's speakers.
 • There are no stars, rewards, praise sounds or confetti. A tap just speaks.
 
 FOR FAMILIES AND CAREGIVERS
@@ -39,7 +52,7 @@ FOR FAMILIES AND CAREGIVERS
 • Record a phrase in your own voice, with the tune and rhythm they know.
 • Choose a voice, or use Personal Voice and the enhanced system voices.
 • Paste many phrases at once to make tiles quickly.
-• Works with Guided Access to keep Hum on screen.
+• Works with Guided Access to keep your child in Hum.
 
 SHARE AND SYNC
 • Keep boards the same on iPad, iPhone and Mac with your own iCloud (off until you turn it on).
@@ -62,7 +75,7 @@ Available in English, Chinese (Simplified), French, German, Italian, Portuguese 
 
 Hum is a communication tool. It is not a medical device or therapy, and it doesn't replace a speech-language pathologist. Don't rely on Hum as the only way to call for help in an emergency.
 
-**macOS version:** use the same description without the "Works with Guided Access to keep Hum on screen." line. Guided Access is only on iPhone and iPad, and each platform's description has to be accurate for that platform (App Review Guideline 2.3).
+**macOS version:** use the same description without the "Works with Guided Access to keep your child in Hum." and "On iPhone with CarPlay, …" lines. Guided Access and CarPlay aren't on the Mac, and each platform's description has to be accurate for that platform (App Review Guideline 2.3).
 
 ## Keywords (100)
 
@@ -78,11 +91,14 @@ AAC,autism,gestalt,GLP,echolalia,nonspeaking,speech,talker,communication,NLA,phr
 
 ## Copyright (200)
 
-2026 Dhananjay Suresh
+Dhananjay Suresh
 
 ## App Review Information
 
 **Sign-in required:** No (untick it). Hum has no accounts.
+
+In 1.0 the Notes field held a draft of the description by mistake. Paste the notes below instead, and add the
+Mac review notes on the Mac version.
 
 **Notes** (4,000):
 
@@ -97,6 +113,7 @@ Features that need extra hardware or a second device:
 - Send to a nearby device: needs two devices running Hum on the same network. It uses the local network only.
 - iCloud sync: off until a parent turns it on in Share & sync.
 - "What's this?" camera: Settings, then "What's this?". It asks for the camera when a parent turns it on.
+- CarPlay (iPhone only, driving task entitlement): needs a car, or Apple's CarPlay Simulator with an iPhone on USB. In the grown-up settings, open Settings → In the car (CarPlay) and tap "Make “Traffic stop” and “After a crash” boards", then connect CarPlay. Each chosen board is a tab of up to 8 phrases that speak through the car's speakers; "Show" puts the last phrase on screen in big text and "Stop" cuts it off. Until a board is chosen, the car's screen says to choose boards in Settings → In the car.
 
 Network use, all started by a grown-up: iCloud sync (the user's own private database), Apple Private Cloud Compute for the AI helper, the symbol search (sends only the search word to ARASAAC or Global Symbols), and nearby transfer (local network only).
 
