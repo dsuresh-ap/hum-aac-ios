@@ -96,8 +96,13 @@ extension XCTestCase {
     func setSwitch(_ app: XCUIApplication, _ label: String, on: Bool, file: StaticString = #filePath, line: UInt = #line) {
         let toggle = app.switches[label].firstMatch
         scrollTo(app, toggle)
-        // Just inside the bottom edge it can sit under the sheet's bottom bar (a smaller iPad): one more swipe.
-        if toggle.exists && toggle.frame.maxY > app.frame.maxY * 0.75 { app.swipeUp() }
+        // Just inside the bottom edge it can sit under the sheet's bottom bar (a smaller iPad), so move it up
+        // a quarter of the screen. A swipe goes too far on an iPhone: the switch leaves the screen at the top.
+        if toggle.exists && toggle.frame.maxY > app.frame.maxY * 0.75 {
+            let start = app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.6))
+            start.press(forDuration: 0.1, thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.35)),
+                        withVelocity: .slow, thenHoldForDuration: 0.3)
+        }
         XCTAssertTrue(toggle.exists, "No switch “\(label)”", file: file, line: line)
         if (toggle.value as? String == "1") != on {
             // The switch itself sits at the trailing edge of the row, about 30 pt in (rows are wider on iPad).

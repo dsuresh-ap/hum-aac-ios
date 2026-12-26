@@ -21,20 +21,7 @@ struct ImportPreviewSheet: View {
     var body: some View {
         NavigationStack {
             Form {
-                if let progress {
-                    Section {
-                        VStack(alignment: .leading, spacing: 8) {
-                            if let fraction = progress.fraction {
-                                ProgressView(value: fraction)
-                            } else {
-                                ProgressView().controlSize(.small)
-                            }
-                            Text(progress.message).font(.callout).foregroundStyle(.secondary).monospacedDigit()
-                        }
-                        .accessibilityElement(children: .combine)
-                        .accessibilityIdentifier("importProgress")
-                    }
-                }
+                if let progress { ImportProgressSection(progress: progress) }
 
                 Section {
                     Text(plan.summary.localizedSentence)
@@ -56,20 +43,7 @@ struct ImportPreviewSheet: View {
                          : "Your boards become exactly what's in this file. Hum saves a backup of your current boards first.")
                 }
 
-                if !changedTiles.isEmpty || !newTiles.isEmpty {
-                    Section("What changes") {
-                        ForEach(newTiles, id: \.id) { tile in
-                            Label { Text(Self.describe(tile)) } icon: { Image(systemName: "plus.circle.fill").foregroundStyle(.green) }
-                        }
-                        ForEach(changedTiles, id: \.id) { tile in
-                            Label { Text(Self.describe(tile)) } icon: { Image(systemName: "pencil.circle.fill").foregroundStyle(.blue) }
-                        }
-                        let more = allNewCount + allChangedCount - newTiles.count - changedTiles.count
-                        if more > 0 {
-                            Text("and \(more) more").foregroundStyle(.secondary)
-                        }
-                    }
-                }
+                ImportChangesSection(plan: plan)
 
                 let warnings = pending.loaded.warnings
                 if !warnings.isEmpty {
@@ -108,14 +82,6 @@ struct ImportPreviewSheet: View {
         #endif
     }
 
-    private var allIncomingTiles: [HumTile] {
-        plan.result.boards.flatMap(\.tiles) + plan.unplaced.map(\.tile)
-    }
-    private var newTiles: [HumTile] { allIncomingTiles.filter { plan.newTileIDs.contains($0.id) }.prefix(30).map { $0 } }
-    private var changedTiles: [HumTile] { allIncomingTiles.filter { plan.changedTileIDs.contains($0.id) }.prefix(30).map { $0 } }
-    private var allNewCount: Int { plan.newTileIDs.count }
-    private var allChangedCount: Int { plan.changedTileIDs.count }
-
     /// One line per tile: “Let's go!”, or “snack: Let's have a snack.”, or “Chat (opens a folder)”.
     static func describe(_ tile: HumTile) -> String {
         let phrase = tile.spokenText.trimmingCharacters(in: .whitespaces)
@@ -135,6 +101,54 @@ struct ImportPreviewSheet: View {
                 dismiss()
             } catch {
                 errorMessage = friendlyMessage(for: error)
+            }
+        }
+    }
+}
+
+/// How far a running import is.
+private struct ImportProgressSection: View {
+    let progress: ImportService.Progress
+
+    var body: some View {
+        Section {
+            VStack(alignment: .leading, spacing: 8) {
+                if let fraction = progress.fraction {
+                    ProgressView(value: fraction)
+                } else {
+                    ProgressView().controlSize(.small)
+                }
+                Text(progress.message).font(.callout).foregroundStyle(.secondary).monospacedDigit()
+            }
+            .accessibilityElement(children: .combine)
+            .accessibilityIdentifier("importProgress")
+        }
+    }
+}
+
+/// The first new and changed tiles, by name. Works them out once for the whole list: a plan can hold
+/// thousands of tiles.
+private struct ImportChangesSection: View {
+    let plan: MergePlanner.Plan
+    /// The most new tiles, and the most changed tiles, named here.
+    private static let maxListed = 30
+
+    var body: some View {
+        let incoming = plan.result.boards.flatMap(\.tiles) + plan.unplaced.map(\.tile)
+        let newTiles = incoming.filter { plan.newTileIDs.contains($0.id) }.prefix(Self.maxListed)
+        let changedTiles = incoming.filter { plan.changedTileIDs.contains($0.id) }.prefix(Self.maxListed)
+        if !changedTiles.isEmpty || !newTiles.isEmpty {
+            Section("What changes") {
+                ForEach(newTiles, id: \.id) { tile in
+                    Label { Text(ImportPreviewSheet.describe(tile)) } icon: { Image(systemName: "plus.circle.fill").foregroundStyle(.green) }
+                }
+                ForEach(changedTiles, id: \.id) { tile in
+                    Label { Text(ImportPreviewSheet.describe(tile)) } icon: { Image(systemName: "pencil.circle.fill").foregroundStyle(.blue) }
+                }
+                let more = plan.newTileIDs.count + plan.changedTileIDs.count - newTiles.count - changedTiles.count
+                if more > 0 {
+                    Text("and \(more) more").foregroundStyle(.secondary)
+                }
             }
         }
     }

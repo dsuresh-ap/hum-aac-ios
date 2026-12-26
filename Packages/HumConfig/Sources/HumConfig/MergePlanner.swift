@@ -101,8 +101,12 @@ public enum MergePlanner {
             let boardPosition: Int
             if let existingIndex = result.boards.firstIndex(where: { $0.id == incomingBoard.id }) {
                 boardPosition = existingIndex
-                // Rename is fine. The grid can only grow in a merge (growing never moves tiles).
-                result.boards[existingIndex].name = incomingBoard.name
+                // Rename is fine, unless this is the file's Home and yours is another board: it came in as
+                // a folder before and keeps that name, so there aren't two boards called "Home".
+                if !incomingBoard.isHome || result.boards[existingIndex].isHome || !hasHome {
+                    result.boards[existingIndex].name = incomingBoard.name
+                }
+                // The grid can only grow in a merge (growing never moves tiles).
                 result.boards[existingIndex].rows = max(result.boards[existingIndex].rows, incomingBoard.rows)
                 result.boards[existingIndex].columns = max(result.boards[existingIndex].columns, incomingBoard.columns)
                 result.boards[existingIndex].extra.merge(incomingBoard.extra) { _, new in new }
@@ -125,22 +129,7 @@ public enum MergePlanner {
                 if let (b, t) = tileIndex[incomingTile.id] {
                     // Existing tile: update what it says and looks like, keep where it is.
                     let before = result.boards[b].tiles[t]
-                    var updated = before
-                    updated.label = incomingTile.label
-                    updated.spokenText = incomingTile.spokenText
-                    updated.function = incomingTile.function
-                    updated.color = incomingTile.color
-                    updated.linkedBoardID = incomingTile.linkedBoardID
-                    updated.hidden = incomingTile.hidden
-                    updated.symbol = incomingTile.symbol
-                    // Media is only ever added or replaced in a merge, never removed by a file that lacks it.
-                    // A picture's credit comes and goes with the picture.
-                    if incomingTile.image != nil {
-                        updated.image = incomingTile.image
-                        updated.imageCredit = incomingTile.imageCredit
-                    }
-                    if incomingTile.audio != nil { updated.audio = incomingTile.audio }
-                    updated.extra.merge(incomingTile.extra) { _, new in new }
+                    let updated = updatedTile(before, from: incomingTile)
                     if updated != before {
                         result.boards[b].tiles[t] = updated
                         changed.insert(updated.id)
@@ -164,16 +153,8 @@ public enum MergePlanner {
         // can reach everything that came in. First empty spot, else the "needs a spot" tray.
         if let importedHome, let homeIndex = result.boards.firstIndex(where: \.isHome) {
             let home = result.boards[homeIndex]
-            var spot: (Int, Int)?
-            search: for r in 0..<home.rows {
-                for c in 0..<home.columns where home.tile(atRow: r, column: c) == nil {
-                    spot = (r, c)
-                    break search
-                }
-            }
-            let folderTile = HumTile(label: importedHome.name, spokenText: "", row: spot?.0 ?? 0, column: spot?.1 ?? 0,
-                                     linkedBoardID: importedHome.id,
-                                     symbol: EmojiSuggester.suggestion(label: importedHome.name, spokenText: "") ?? "📁")
+            let spot = home.firstSpot { home.tile(atRow: $0, column: $1) == nil }
+            let folderTile = importedHome.folderTile(row: spot?.row ?? 0, column: spot?.column ?? 0)
             if spot != nil {
                 result.boards[homeIndex].tiles.append(folderTile)
             } else {
@@ -190,24 +171,43 @@ public enum MergePlanner {
         return Plan(mode: .merge, result: result, unplaced: unplaced, summary: summary, changedTileIDs: changed, newTileIDs: added)
     }
 
+    /// `tile` with what the file says about it. Its place never changes.
+    private static func updatedTile(_ tile: HumTile, from incoming: HumTile) -> HumTile {
+        var updated = tile
+        updated.label = incoming.label
+        updated.spokenText = incoming.spokenText
+        updated.function = incoming.function
+        updated.color = incoming.color
+        updated.linkedBoardID = incoming.linkedBoardID
+        updated.hidden = incoming.hidden
+        updated.symbol = incoming.symbol
+        // Media is only ever added or replaced in a merge, never removed by a file that lacks it.
+        // A picture's credit comes and goes with the picture.
+        if incoming.image != nil {
+            updated.image = incoming.image
+            updated.imageCredit = incoming.imageCredit
+        }
+        if incoming.audio != nil { updated.audio = incoming.audio }
+        updated.extra.merge(incoming.extra) { _, new in new }
+        return updated
+    }
+
     // MARK: - Replace
 
     private static func planReplace(existing: HumDocument, incoming: HumDocument) -> Plan {
         var summary = Summary()
         var changed: Set<UUID> = []
         var added: Set<UUID> = []
-        var old: [UUID: HumTile] = [:]
-        for board in existing.boards { for tile in board.tiles { old[tile.id] = tile } }
-        var oldBoardOf: [UUID: UUID] = [:]
-        for board in existing.boards { for tile in board.tiles { oldBoardOf[tile.id] = board.id } }
+        var old: [UUID: (tile: HumTile, boardID: UUID)] = [:]
+        for board in existing.boards { for tile in board.tiles { old[tile.id] = (tile, board.id) } }
 
         var seen: Set<UUID> = []
         for board in incoming.boards {
             if !existing.boards.contains(where: { $0.id == board.id }) { summary.newBoards += 1 }
             for tile in board.tiles {
                 seen.insert(tile.id)
-                guard let before = old[tile.id] else { added.insert(tile.id); continue }
-                if before.row != tile.row || before.column != tile.column || oldBoardOf[tile.id] != board.id {
+                guard let (before, oldBoardID) = old[tile.id] else { added.insert(tile.id); continue }
+                if before.row != tile.row || before.column != tile.column || oldBoardID != board.id {
                     summary.movedTiles += 1
                 }
                 var a = before, b = tile

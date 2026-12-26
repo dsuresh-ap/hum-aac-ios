@@ -188,6 +188,7 @@ struct ImportProblemTextTests {
         #expect(Set(texts).count == packages.count)
         #expect(texts.allSatisfy { $0.hasPrefix("This Hum file couldn't be opened. ") })
         #expect(!HumConfigError.notJSON.localizedMessage.isEmpty)
+        #expect(HumConfigError.tooBigToExport.localizedMessage.contains("one board at a time"))
         #expect(HumConfigError.newerFormat(found: 2, supported: 1).localizedMessage.contains("newer version"))
 
         // Any error a parent might see gets readable words.

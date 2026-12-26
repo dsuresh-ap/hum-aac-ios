@@ -57,6 +57,8 @@ extension HumConfigError {
             return text
         case .badPackage(let reason):
             return String(localized: "This Hum file couldn't be opened. \(reason.localizedText)", comment: "Why a Hum file couldn't be imported.")
+        case .tooBigToExport:
+            return String(localized: "There are too many pictures and recordings for one Hum file. Export one board at a time instead.", comment: "Why the boards couldn't be exported or backed up.")
         }
     }
 }

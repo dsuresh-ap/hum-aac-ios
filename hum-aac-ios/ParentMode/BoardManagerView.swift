@@ -26,7 +26,7 @@ struct BoardManagerView: View {
         let query = search.trimmingCharacters(in: .whitespaces)
         return boards
             .filter { query.isEmpty || $0.name.localizedCaseInsensitiveContains(query) }
-            .sorted { ($0.isHome ? 0 : 1, $0.name.lowercased()) < ($1.isHome ? 0 : 1, $1.name.lowercased()) }
+            .homeFirst()
     }
 
     /// Boards some tile opens.
@@ -38,6 +38,8 @@ struct BoardManagerView: View {
     }
 
     var body: some View {
+        // Once for the whole list, not once per row: it reads every tile.
+        let reachable = reachable
         NavigationStack {
             Form {
                 Section {
@@ -46,24 +48,7 @@ struct BoardManagerView: View {
                             BoardDetailView(board: board, errorMessage: $errorMessage, onDelete: { boardToDelete = board },
                                             onMakeHome: { model.store.setHome(board) })
                         } label: {
-                            HStack {
-                                Label {
-                                    VStack(alignment: .leading, spacing: 2) {
-                                        Text(board.name)
-                                        if model.settings.carBoardIDs.contains(board.id) && CarBoard.isAvailable {
-                                            // The car board needs no folder tile: CarPlay opens it.
-                                            Text("Shown in the car (CarPlay)").font(.caption).foregroundStyle(.secondary)
-                                        } else if !board.isHome && !reachable.contains(board.id) {
-                                            Text("No tile opens this folder yet").font(.caption).foregroundStyle(.orange)
-                                        }
-                                    }
-                                } icon: {
-                                    Image(systemName: board.isHome ? "house.fill"
-                                          : model.settings.carBoardIDs.contains(board.id) && CarBoard.isAvailable ? "car" : "folder")
-                                }
-                                Spacer()
-                                Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
-                            }
+                            row(for: board, isReachable: reachable.contains(board.id))
                         }
                         .contextMenu {
                             Button("Edit", systemImage: "pencil") {
@@ -120,6 +105,28 @@ struct BoardManagerView: View {
         #endif
     }
 
+    /// One board in the list: its name, a note if the child can't reach it, and its tile size.
+    private func row(for board: Board, isReachable: Bool) -> some View {
+        let isInCar = model.settings.carBoardIDs.contains(board.id) && CarBoard.isAvailable
+        return HStack {
+            Label {
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(board.name)
+                    if isInCar {
+                        // The car board needs no folder tile: CarPlay opens it.
+                        Text("Shown in the car (CarPlay)").font(.caption).foregroundStyle(.secondary)
+                    } else if !board.isHome && !isReachable {
+                        Text("No tile opens this folder yet").font(.caption).foregroundStyle(.orange)
+                    }
+                }
+            } icon: {
+                Image(systemName: board.isHome ? "house.fill" : isInCar ? "car" : "folder")
+            }
+            Spacer()
+            Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
+        }
+    }
+
     /// Makes the folder and the tile that opens it, then opens the folder in the editor.
     private func makeFolder() {
         let name = newBoardName.trimmingCharacters(in: .whitespaces)
@@ -129,6 +136,13 @@ struct BoardManagerView: View {
         model.editBoard(host.id)
         model.openFolderInEditor(folder.id)
         dismiss()
+    }
+}
+
+extension Sequence<Board> {
+    /// Home first, then A→Z.
+    func homeFirst() -> [Board] {
+        sorted { ($0.isHome ? 0 : 1, $0.name.lowercased()) < ($1.isHome ? 0 : 1, $1.name.lowercased()) }
     }
 }
 

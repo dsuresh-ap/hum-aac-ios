@@ -73,14 +73,14 @@ struct ZipReadTests {
     /// A received file is read in place, so its bytes may not start at index 0.
     @Test func bytesInTheMiddleOfOthersOpen() throws {
         let entries = [ZipArchive.Entry(path: "hum.json", data: json("{}"))]
-        let padded = Data([1, 2, 3]) + ZipArchive.write(entries)
+        let padded = try Data([1, 2, 3]) + ZipArchive.write(entries)
         #expect(try ZipArchive.read(padded.dropFirst(3)) == entries)
     }
 
     /// The app stops reading a file the parent no longer wants: between entries, as a cancellation, not
     /// as a damaged file.
-    @Test func readingStopsWhenCancelled() async {
-        let zip = ZipArchive.write([.init(path: "hum.json", data: json("{}")), .init(path: "media/a.jpg", data: Data([1]))])
+    @Test func readingStopsWhenCancelled() async throws {
+        let zip = try ZipArchive.write([.init(path: "hum.json", data: json("{}")), .init(path: "media/a.jpg", data: Data([1]))])
         let read = Task {
             withUnsafeCurrentTask { $0?.cancel() }
             return try ZipArchive.read(zip)
@@ -145,7 +145,7 @@ struct ZipReadTests {
 
     /// Finder puts everything in one folder when it zips a folder.
     @Test func aPackageInOneFolderOpens() throws {
-        let zip = ZipArchive.write([
+        let zip = try ZipArchive.write([
             .init(path: "Boards/hum.json", data: json("{}")),
             .init(path: "Boards/media/a.jpg", data: Data([1])),
             .init(path: "Boards/CREDITS.txt", data: json("credits")),
@@ -159,6 +159,24 @@ struct ZipReadTests {
         #expect(throws: HumConfigError.badPackage(.noConfig)) {
             try HumPackage.read(ZipArchive.write([.init(path: "a/b/hum.json", data: json("{}"))]))
         }
+    }
+
+    /// Files come back in the order the directory lists them, wherever their bytes are.
+    @Test func filesKeepTheDirectorysOrder() throws {
+        let zip = craftZip([RawEntry(name: "a.txt", method: 0, data: json("one")), RawEntry(name: "b.txt", method: 0, data: json("two"))])
+        let central = Int(zip.u32(at: zip.count - 22 + 16)), record = 46 + "a.txt".utf8.count
+        let first = zip[central..<(central + record)], second = zip[(central + record)..<(central + 2 * record)]
+        let swapped = zip[..<central] + second + first + zip[(central + 2 * record)...]
+        #expect(try ZipArchive.read(swapped).map(\.path) == ["b.txt", "a.txt"])
+    }
+
+    /// An export of the same setup is the same file, byte for byte.
+    @Test func writtenBytesNeverChange() throws {
+        let zip = try ZipArchive.write([.init(path: "a", data: json("hi"))])
+        let hex = zip.map { String(format: "%02x", $0) }.joined()
+        #expect(hex == "504b03041400000800000000" + "2100ac2a93d8" + "0200000002000000" + "01000000" + "61" + "6869"
+            + "504b01021e031400000800000000" + "2100ac2a93d8" + "0200000002000000" + "0100" + "0000000000000000" + "0000a481" + "00000000" + "61"
+            + "504b0506" + "00000000" + "01000100" + "2f000000" + "21000000" + "0000")
     }
 }
 

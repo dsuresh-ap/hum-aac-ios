@@ -98,4 +98,16 @@ struct ShortcutIntentTests {
         #expect(tiles.first?.board?.isHome == true)
         #expect(try IntentStore.boards(model.context).first?.isHome == true)
     }
+
+    /// A saved shortcut looks its tile up by ID: any tile counts, even one hidden since, and a deleted one is skipped.
+    @Test func tilesAreFoundByID() throws {
+        let model = makeModel()
+        let tiles = model.home.placedTiles
+        model.store.setHidden(tiles[0], true)
+        let gone = tiles[2].id
+        model.store.delete(tiles[2])
+        let found = try IntentStore.tiles(model.context, ids: [tiles[0].id, tiles[1].id, gone, UUID()])
+        #expect(Set(found.map(\.id)) == [tiles[0].id, tiles[1].id])
+        #expect(try IntentStore.tiles(model.context, ids: []).isEmpty)
+    }
 }

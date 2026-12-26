@@ -17,7 +17,6 @@ struct SettingsView: View {
     @State private var cameraDenied = false
 
     var body: some View {
-        @Bindable var settings = model.settings
         NavigationStack {
             Form {
                 if VoiceCatalog.onlyCompact(voices) {
@@ -26,148 +25,18 @@ struct SettingsView: View {
                     }
                 }
 
-                Section {
-                    Picker("Style", selection: Binding(
-                        get: { VoiceStyle.matching(rate: settings.rate, pitch: settings.pitch) },
-                        set: { style in
-                            if let v = style.values {
-                                settings.rate = v.rate
-                                settings.pitch = v.pitch
-                                voiceChanged()
-                                model.speech.speak(SpeechSamples.tryVoice)
-                            }
-                        })) {
-                        ForEach(VoiceStyle.allCases.filter { $0 != .custom || VoiceStyle.matching(rate: settings.rate, pitch: settings.pitch) == .custom }, id: \.self) {
-                            Text($0.title).tag($0)
-                        }
-                    }
-                    .pickerStyle(.segmented)
-                } header: {
-                    Text("How it sounds")
-                } footer: {
-                    Text("“Younger” makes any voice higher and a little slower. Apple doesn't include children's voices. For a real child's voice, ask an older sibling or cousin to record tiles: edit a tile, then tap “Record your voice”.")
-                }
-
-                Section {
-                    ForEach(shownVoices, id: \.identifier) { voice in
-                        VoiceRow(voice: voice, isSelected: voice.identifier == currentVoiceID) {
-                            settings.voiceIdentifier = voice.identifier
-                            voiceChanged()
-                        }
-                    }
-                    if voices.count > shownVoices.count {
-                        Button("Show all \(voices.count) voices") { showAllVoices = true }
-                    }
-                    Button("Use my own voice (Personal Voice)…", systemImage: "person.wave.2") { requestPersonalVoice() }
-                    if !personalVoiceStatus.isEmpty {
-                        Text(personalVoiceStatus).font(.footnote).foregroundStyle(.secondary)
-                    }
-                } header: {
-                    Text("Voice")
-                } footer: {
-                    Text("Best voices are listed first. Voices from voice apps you install on this device show up here too.")
-                }
-
-                Section("Fine-tune") {
-                    LabeledContent("Speed") {
-                        Slider(value: $settings.rate, in: 0.2...0.8, onEditingChanged: { if !$0 { voiceChanged() } })
-                    }
-                    LabeledContent("Pitch") {
-                        Slider(value: $settings.pitch, in: 0.6...1.6, onEditingChanged: { if !$0 { voiceChanged() } })
-                    }
-                    LabeledContent("Volume") {
-                        Slider(value: $settings.volume, in: 0.2...1, onEditingChanged: { if !$0 { voiceChanged() } })
-                    }
-                    Button("Play a sample", systemImage: "play.circle") { model.speech.speak(SpeechSamples.tryVoice) }
-                }
-
-                Section {
-                    Picker("If a tile is tapped while Hum is talking", selection: $settings.retrigger) {
-                        Text("Stop and say the new tile").tag(HumSettings.Retrigger.restart)
-                        Text("Finish first").tag(HumSettings.Retrigger.finish)
-                        Text("Say both").tag(HumSettings.Retrigger.overlap)
-                    }
-                    .onChange(of: settings.retrigger) { model.applySpeechSettings() }
-                    Picker("Speak when", selection: $settings.activation) {
-                        Text("As soon as a finger touches (fastest)").tag(HumSettings.Activation.touchDown)
-                        Text("When the finger lifts off").tag(HumSettings.Activation.touchUp)
-                    }
-                    #if os(iOS)
-                    if UIDevice.current.userInterfaceIdiom == .phone {
-                        Toggle("Light vibration on tap", isOn: $settings.haptics)
-                    }
-                    #endif
-                } header: {
-                    Text("Tapping")
-                } footer: {
-                    Text("Every tap makes a sound, even very fast repeated taps, because repeated tapping is communication too. On a board that scrolls, a tile speaks when the finger lifts, so scrolling never makes a tile speak.")
-                }
-
-                Section {
-                    Toggle("Show labels", isOn: $settings.showLabels)
-                    Picker("Label position", selection: $settings.labelPosition) {
-                        Text("Below the picture").tag(HumSettings.LabelPosition.bottom)
-                        Text("Above the picture").tag(HumSettings.LabelPosition.top)
-                    }
-                    .disabled(!settings.showLabels)
-                    Toggle("Sentence strip", isOn: $settings.sentenceStrip)
-                    Toggle("History box (what was said recently)", isOn: $settings.showHistory)
-                    Toggle("Word finder (magnifier at the top)", isOn: $settings.showWordFinder)
-                        .accessibilityIdentifier("wordFinderToggle")
-                    Picker("Appearance", selection: $settings.appearance) {
-                        Text("Match this device").tag(HumSettings.Appearance.system)
-                        Text("Light").tag(HumSettings.Appearance.light)
-                        Text("Dark").tag(HumSettings.Appearance.dark)
-                    }
-                } header: {
-                    Text("Tiles")
-                } footer: {
-                    Text("The sentence strip collects tapped tiles so your child can play them together. Turn it on when your child starts mixing words into new sentences. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it, so your child learns the path. All three start off, and each tile always speaks on its own.")
-                }
-
-                whatsThisSection
-
+                VoiceStyleSection()
+                voiceSection
+                FineTuneSection()
+                TappingSection()
+                TilesSection()
+                WhatsThisSection(cameraDenied: $cameraDenied)
                 if CarPlaySettingsSection.isShown {
                     CarPlaySettingsSection()
                 }
-
-                Section {
-                    Toggle("Go back to Home after a tile in a folder speaks", isOn: $settings.returnHomeAfterFolderTap)
-                    LabeledContent("Tile size for new folders") {
-                        HStack(spacing: 8) {
-                            Text("\(settings.newBoardColumns) across").monospacedDigit()
-                        }
-                    }
-                    GridSizePicker(columns: $settings.newBoardColumns)
-                } header: {
-                    Text("Folders and boards")
-                } footer: {
-                    Text("To change the tile size on a board you already have, open it in edit mode. Then tap the size button at the top right.")
-                }
-
-                Section {
-                    Picker("To open grown-up settings", selection: $settings.editGate) {
-                        Text("Press and hold the lock (3 seconds)").tag(DeviceSettings.EditGate.holdLock)
-                        #if os(iOS)
-                        Text("Two-finger triple-tap").tag(DeviceSettings.EditGate.twoFingerTripleTap)
-                        #endif
-                    }
-                } header: {
-                    Text("Grown-up lock")
-                } footer: {
-                    Text("To keep your child in Hum on iPad or iPhone, turn on Guided Access. Go to Settings → Accessibility → Guided Access.")
-                }
-
-                Section {
-                    NavigationLink {
-                        AboutView()
-                    } label: {
-                        Label("About Hum", systemImage: "info.circle")
-                    }
-                    .accessibilityIdentifier("settings.about")
-                } footer: {
-                    Text("Version, privacy policy, help, symbol credits and license.")
-                }
+                FoldersSection()
+                GrownUpLockSection()
+                aboutSection
             }
             .formStyle(.grouped)
             .navigationTitle("Settings")
@@ -192,12 +61,210 @@ struct SettingsView: View {
         #endif
     }
 
+    /// The voices to choose from, best first, and the parent's own Personal Voice.
+    private var voiceSection: some View {
+        Section {
+            ForEach(shownVoices, id: \.identifier) { voice in
+                VoiceRow(voice: voice, isSelected: voice.identifier == currentVoiceID) {
+                    model.settings.voiceIdentifier = voice.identifier
+                    model.applyVoiceChange()
+                }
+            }
+            if voices.count > shownVoices.count {
+                Button("Show all \(voices.count) voices") { showAllVoices = true }
+            }
+            Button("Use my own voice (Personal Voice)…", systemImage: "person.wave.2") { requestPersonalVoice() }
+            if !personalVoiceStatus.isEmpty {
+                Text(personalVoiceStatus).font(.footnote).foregroundStyle(.secondary)
+            }
+        } header: {
+            Text("Voice")
+        } footer: {
+            Text("Best voices are listed first. Voices from voice apps you install on this device show up here too.")
+        }
+    }
+
+    private var aboutSection: some View {
+        Section {
+            NavigationLink {
+                AboutView()
+            } label: {
+                Label("About Hum", systemImage: "info.circle")
+            }
+            .accessibilityIdentifier("settings.about")
+        } footer: {
+            Text("Version, privacy policy, help, symbol credits and license.")
+        }
+    }
+
     private var currentVoiceID: String { model.speech.voice.identifier }
 
     /// The best 5 voices and the one in use, or all of them.
-    /// "What's this?" camera for the child. Turning it on asks for the camera now, in grown-up settings,
-    /// so the child never sees a permission prompt.
-    private var whatsThisSection: some View {
+    private var shownVoices: [AVSpeechSynthesisVoice] {
+        if showAllVoices { return voices }
+        let top = Array(voices.prefix(5))
+        guard !top.contains(where: { $0.identifier == currentVoiceID }),
+              let current = voices.first(where: { $0.identifier == currentVoiceID }) else { return top }
+        return top + [current]
+    }
+
+    /// Voices for the device's language, best quality first.
+    private func loadVoices() async {
+        voices = await VoiceCatalog.load()
+    }
+
+    private func requestPersonalVoice() {
+        AVSpeechSynthesizer.requestPersonalVoiceAuthorization { @Sendable status in
+            Task { @MainActor in
+                switch status {
+                case .authorized:
+                    personalVoiceStatus = String(localized: "Personal Voice is allowed. Your voice is now in the list.")
+                    await loadVoices()
+                    if let mine = await VoiceCatalog.lookUp({
+                        AVSpeechSynthesisVoice.speechVoices().first { $0.voiceTraits.contains(.isPersonalVoice) }?.identifier
+                    }) ?? nil {
+                        model.settings.voiceIdentifier = mine
+                        model.applyVoiceChange()
+                    }
+                case .denied:
+                    personalVoiceStatus = String(localized: "Personal Voice was not allowed. You can change this in Settings → Accessibility → Personal Voice.")
+                case .unsupported:
+                    personalVoiceStatus = String(localized: "This device doesn't support Personal Voice.")
+                default:
+                    personalVoiceStatus = String(localized: "No Personal Voice yet. Create one in Settings → Accessibility → Personal Voice.")
+                }
+            }
+        }
+    }
+}
+
+private extension AppModel {
+    /// After the voice or how it sounds changes: uses it from now on, and re-renders the current board with it.
+    func applyVoiceChange() {
+        applySpeechSettings()
+        rebuildSnapshot()
+    }
+}
+
+/// Natural, Younger or Calm: the quick styles for any voice.
+private struct VoiceStyleSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section {
+            Picker("Style", selection: Binding(
+                get: { VoiceStyle.matching(rate: settings.rate, pitch: settings.pitch) },
+                set: { style in
+                    if let v = style.values {
+                        settings.rate = v.rate
+                        settings.pitch = v.pitch
+                        model.applyVoiceChange()
+                        model.speech.speak(SpeechSamples.tryVoice)
+                    }
+                })) {
+                ForEach(VoiceStyle.allCases.filter { $0 != .custom || VoiceStyle.matching(rate: settings.rate, pitch: settings.pitch) == .custom }, id: \.self) {
+                    Text($0.title).tag($0)
+                }
+            }
+            .pickerStyle(.segmented)
+        } header: {
+            Text("How it sounds")
+        } footer: {
+            Text("“Younger” makes any voice higher and a little slower. Apple doesn't include children's voices. For a real child's voice, ask an older sibling or cousin to record tiles: edit a tile, then tap “Record your voice”.")
+        }
+    }
+}
+
+/// Speed, pitch and volume. The new sound is applied when the finger leaves the slider.
+private struct FineTuneSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section("Fine-tune") {
+            LabeledContent("Speed") {
+                Slider(value: $settings.rate, in: 0.2...0.8, onEditingChanged: { if !$0 { model.applyVoiceChange() } })
+            }
+            LabeledContent("Pitch") {
+                Slider(value: $settings.pitch, in: 0.6...1.6, onEditingChanged: { if !$0 { model.applyVoiceChange() } })
+            }
+            LabeledContent("Volume") {
+                Slider(value: $settings.volume, in: 0.2...1, onEditingChanged: { if !$0 { model.applyVoiceChange() } })
+            }
+            Button("Play a sample", systemImage: "play.circle") { model.speech.speak(SpeechSamples.tryVoice) }
+        }
+    }
+}
+
+/// What a tap does: when Hum speaks, and what happens to a phrase that is still playing.
+private struct TappingSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section {
+            Picker("If a tile is tapped while Hum is talking", selection: $settings.retrigger) {
+                Text("Stop and say the new tile").tag(HumSettings.Retrigger.restart)
+                Text("Finish first").tag(HumSettings.Retrigger.finish)
+                Text("Say both").tag(HumSettings.Retrigger.overlap)
+            }
+            .onChange(of: settings.retrigger) { model.applySpeechSettings() }
+            Picker("Speak when", selection: $settings.activation) {
+                Text("As soon as a finger touches (fastest)").tag(HumSettings.Activation.touchDown)
+                Text("When the finger lifts off").tag(HumSettings.Activation.touchUp)
+            }
+            #if os(iOS)
+            if UIDevice.current.userInterfaceIdiom == .phone {
+                Toggle("Light vibration on tap", isOn: $settings.haptics)
+            }
+            #endif
+        } header: {
+            Text("Tapping")
+        } footer: {
+            Text("Every tap makes a sound, even very fast repeated taps, because repeated tapping is communication too. On a board that scrolls, a tile speaks when the finger lifts, so scrolling never makes a tile speak.")
+        }
+    }
+}
+
+/// Labels, the optional rows above the board, and light or dark.
+private struct TilesSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section {
+            Toggle("Show labels", isOn: $settings.showLabels)
+            Picker("Label position", selection: $settings.labelPosition) {
+                Text("Below the picture").tag(HumSettings.LabelPosition.bottom)
+                Text("Above the picture").tag(HumSettings.LabelPosition.top)
+            }
+            .disabled(!settings.showLabels)
+            Toggle("Sentence strip", isOn: $settings.sentenceStrip)
+            Toggle("History box (what was said recently)", isOn: $settings.showHistory)
+            Toggle("Word finder (magnifier at the top)", isOn: $settings.showWordFinder)
+                .accessibilityIdentifier("wordFinderToggle")
+            Picker("Appearance", selection: $settings.appearance) {
+                Text("Match this device").tag(HumSettings.Appearance.system)
+                Text("Light").tag(HumSettings.Appearance.light)
+                Text("Dark").tag(HumSettings.Appearance.dark)
+            }
+        } header: {
+            Text("Tiles")
+        } footer: {
+            Text("The sentence strip collects tapped tiles so your child can play them together. Turn it on when your child starts mixing words into new sentences. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it, so your child learns the path. All three start off, and each tile always speaks on its own.")
+        }
+    }
+}
+
+/// "What's this?" camera for the child. Turning it on asks for the camera now, in grown-up settings,
+/// so the child never sees a permission prompt.
+private struct WhatsThisSection: View {
+    /// The parent turned it on but Hum may not use the camera.
+    @Binding var cameraDenied: Bool
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
         let availability = model.whatsThisAvailability
         return Section {
             Toggle("“What's this?” camera", isOn: Binding(
@@ -240,46 +307,47 @@ struct SettingsView: View {
             model.settings.whatsThisCamera = allowed
         }
     }
+}
 
-    private var shownVoices: [AVSpeechSynthesisVoice] {
-        if showAllVoices { return voices }
-        let top = Array(voices.prefix(5))
-        guard !top.contains(where: { $0.identifier == currentVoiceID }),
-              let current = voices.first(where: { $0.identifier == currentVoiceID }) else { return top }
-        return top + [current]
-    }
+/// Going back Home by itself, and the tile size for new folders.
+private struct FoldersSection: View {
+    @Environment(AppModel.self) private var model
 
-    /// Voices for the device's language, best quality first.
-    private func loadVoices() async {
-        voices = await VoiceCatalog.load()
-    }
-
-    private func voiceChanged() {
-        model.applySpeechSettings()
-        model.rebuildSnapshot()  // re-renders the current board with the new voice
-    }
-
-    private func requestPersonalVoice() {
-        AVSpeechSynthesizer.requestPersonalVoiceAuthorization { @Sendable status in
-            Task { @MainActor in
-                switch status {
-                case .authorized:
-                    personalVoiceStatus = String(localized: "Personal Voice is allowed. Your voice is now in the list.")
-                    await loadVoices()
-                    if let mine = await VoiceCatalog.lookUp({
-                        AVSpeechSynthesisVoice.speechVoices().first { $0.voiceTraits.contains(.isPersonalVoice) }?.identifier
-                    }) ?? nil {
-                        model.settings.voiceIdentifier = mine
-                        voiceChanged()
-                    }
-                case .denied:
-                    personalVoiceStatus = String(localized: "Personal Voice was not allowed. You can change this in Settings → Accessibility → Personal Voice.")
-                case .unsupported:
-                    personalVoiceStatus = String(localized: "This device doesn't support Personal Voice.")
-                default:
-                    personalVoiceStatus = String(localized: "No Personal Voice yet. Create one in Settings → Accessibility → Personal Voice.")
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section {
+            Toggle("Go back to Home after a tile in a folder speaks", isOn: $settings.returnHomeAfterFolderTap)
+            LabeledContent("Tile size for new folders") {
+                HStack(spacing: 8) {
+                    Text("\(settings.newBoardColumns) across").monospacedDigit()
                 }
             }
+            GridSizePicker(columns: $settings.newBoardColumns)
+        } header: {
+            Text("Folders and boards")
+        } footer: {
+            Text("To change the tile size on a board you already have, open it in edit mode. Then tap the size button at the top right.")
+        }
+    }
+}
+
+/// How a parent gets from the child's board to these settings.
+private struct GrownUpLockSection: View {
+    @Environment(AppModel.self) private var model
+
+    var body: some View {
+        @Bindable var settings = model.settings
+        Section {
+            Picker("To open grown-up settings", selection: $settings.editGate) {
+                Text("Press and hold the lock (3 seconds)").tag(DeviceSettings.EditGate.holdLock)
+                #if os(iOS)
+                Text("Two-finger triple-tap").tag(DeviceSettings.EditGate.twoFingerTripleTap)
+                #endif
+            }
+        } header: {
+            Text("Grown-up lock")
+        } footer: {
+            Text("To keep your child in Hum on iPad or iPhone, turn on Guided Access. Go to Settings → Accessibility → Guided Access.")
         }
     }
 }

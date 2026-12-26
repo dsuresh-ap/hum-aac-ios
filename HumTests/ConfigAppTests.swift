@@ -267,7 +267,10 @@ struct HistoryTests {
         let url = FileManager.default.temporaryDirectory.appendingPathComponent("history-\(UUID()).json")
         let history = SpeechHistory(fileURL: url)
         history.add(label: "hi", spokenText: "Hi!", function: nil, colorHex: nil)
-        try await Task.sleep(for: .seconds(1.5))
+        // The save comes about a second later, in the background: longer when the machine is busy.
+        for _ in 0..<100 where !FileManager.default.fileExists(atPath: url.path) {
+            try await Task.sleep(for: .milliseconds(100))
+        }
         #expect(SpeechHistory(fileURL: url).entries.map(\.spokenText) == ["Hi!"])
     }
 

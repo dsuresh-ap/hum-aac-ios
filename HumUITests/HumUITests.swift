@@ -37,8 +37,10 @@ final class HumUITests: XCTestCase {
         app.buttons["Next"].firstMatch.tap()   // grid size
         app.buttons["Next"].firstMatch.tap()   // extras
         element(app, "firstRun.starter").tap()
-        XCTAssertTrue(element(app, "tile.hi").waitForExistence(timeout: 5))
-        XCTAssertTrue(element(app, "tile.no thank you").exists, "Protest tiles must be on Home")
+        XCTAssertTrue(element(app, "tile.let's go").waitForExistence(timeout: 5))
+        for protest in ["not that one", "stop", "all done"] {
+            XCTAssertTrue(element(app, "tile.\(protest)").exists, "Protest tiles must be on Home")
+        }
     }
 
     @MainActor

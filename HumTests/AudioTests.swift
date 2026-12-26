@@ -182,6 +182,90 @@ struct SpeechCacheTests {
         #expect(loaded.map { Array($0.samples) } == [0.1, 0.2, 0.3])
     }
 
+    /// The board on screen keeps its recordings even when they alone are over the limit.
+    @Test func recordingsMakeRoomButNeverTheOnesOnScreen() {
+        let clips = ClipMemory<String>(byteLimit: 4000)  // room for one clip of 1000 samples
+        let clip = { PCMClip(samples: [Float](repeating: 0.1, count: 1000)) }
+        for id in ["a", "b", "c"] { clips.insert(clip(), for: id, keeping: ["a", "b"]) }
+        #expect(clips.memory(for: "a") != nil && clips.memory(for: "b") != nil)
+        #expect(clips.memory(for: "c") != nil, "the newest is about to be played")
+        // Another board shows: the old ones go.
+        clips.insert(clip(), for: "d", keeping: ["d"])
+        #expect(clips.count == 1 && clips.bytes == 4000)
+        #expect(clips.memory(for: "d") != nil)
+    }
+
+    @Test func recordingsOfAnotherBoardAreLetGo() async throws {
+        let speech = SpeechService(voice: .init(identifier: "test-voice", rate: 0.5, pitch: 1, volume: 1), recordingLimit: 1)
+        let audio = try recordingData()
+        speech.prepareRecordings([("home", audio), ("home 2", audio)], onScreen: true)
+        while speech.recordings.count < 2 { try await Task.sleep(for: .milliseconds(5)) }
+        await speech.loadRecording(id: "car", data: audio)
+        #expect(speech.recordings.memory(for: "home") != nil && speech.recordings.memory(for: "home 2") != nil)
+        speech.prepareRecordings([("food", audio)], onScreen: true)
+        while speech.recordings.memory(for: "food") == nil { try await Task.sleep(for: .milliseconds(5)) }
+        #expect(speech.recordings.count == 1)
+    }
+
+    @Test func oldSpeechFilesAreDeleted() throws {
+        let dir = FileManager.default.temporaryDirectory.appendingPathComponent("HumPrune-\(UUID().uuidString)")
+        defer { try? FileManager.default.removeItem(at: dir) }
+        let cache = ClipCache(directory: dir)
+        func key(_ days: Int) -> SpeechKey { SpeechKey(text: "\(days)", voiceIdentifier: "", rate: 0.5, pitch: 1) }
+        func age(_ days: Int) throws {
+            try FileManager.default.setAttributes([.modificationDate: Date.now.addingTimeInterval(Double(-days) * 86_400)],
+                                                  ofItemAtPath: dir.appendingPathComponent(key(days).fileName).path)
+        }
+        for days in [1, 5, 20, 40, 50] {
+            cache.saveToDisk([Float](repeating: 0.1, count: 1000), key: key(days))
+            try age(days)
+        }
+        #expect(cache.loadFromDisk(key(50)) != nil)  // used again today
+        cache.prune()
+        #expect([1, 5, 20, 40, 50].filter { cache.isOnDisk(key($0)) } == [1, 5, 20, 50], "unused for over 30 days")
+        for days in [1, 5, 20] { try age(days) }  // `isOnDisk` counts as a use too
+        cache.prune(diskLimit: 8000)
+        #expect([1, 5, 20, 50].filter { cache.isOnDisk(key($0)) } == [1, 50], "the longest unused go first")
+    }
+
+    // MARK: Resting
+
+    @Test func theEngineRestsWhenNobodyUsesHumAndATapWakesIt() async throws {
+        let speech = SpeechService(voice: .init(identifier: "test-voice", rate: 0.5, pitch: 1, volume: 1))
+        speech.cache.insert(loudClip(seconds: 0.4), for: speech.key(for: "Hi!"))
+        speech.restDelay = .milliseconds(200)
+        speech.start()
+        try #require(speech.engine.isRunning, "no audio output on this machine")
+        // A phrase longer than the wait plays to its end.
+        speech.speak("Hi!")
+        try await Task.sleep(for: .milliseconds(300))
+        #expect(speech.engine.isRunning)
+        try await eventually { speech.engine.isResting }
+        #expect(!speech.engine.isRunning && !speech.isSpeaking)
+
+        // A headphone or device change doesn't start it again.
+        NotificationCenter.default.post(name: AVAudioSession.routeChangeNotification, object: nil)
+        #expect(speech.engine.isResting)
+
+        speech.speak("Hi!")
+        #expect(speech.engine.isRunning && !speech.engine.isResting)
+        try await eventually { !speech.isSpeaking }  // it was really rendered
+        try await eventually { speech.engine.isResting }
+
+        // In the background a touch or board change doesn't wake it. Coming back does.
+        speech.pause()
+        speech.wake()
+        #expect(!speech.engine.isRunning)
+        speech.start()
+        #expect(speech.engine.isRunning)
+        speech.pause()
+    }
+
+    private func eventually(_ condition: () -> Bool) async throws {
+        for _ in 0..<500 where !condition() { try await Task.sleep(for: .milliseconds(10)) }
+        #expect(condition())
+    }
+
     @Test func voiceChangeTriggersReRender() {
         let speech = SpeechService(voice: .init(identifier: "a", rate: 0.5, pitch: 1, volume: 1))
         let before = speech.key(for: "Hi!")

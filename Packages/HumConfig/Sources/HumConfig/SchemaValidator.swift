@@ -126,7 +126,8 @@ public struct SchemaValidator: Sendable {
             }
             let properties: [String: JSONValue]
             if case .object(let p)? = s["properties"] { properties = p } else { properties = [:] }
-            for (key, child) in dict {
+            // In name order: a dictionary's own order changes from run to run, and so would the messages.
+            for (key, child) in dict.sorted(by: { $0.key < $1.key }) {
                 if let childSchema = properties[key] {
                     check(child, against: childSchema, pointer: pointer + [key], into: &issues)
                 } else if let additional = s["additionalProperties"] {

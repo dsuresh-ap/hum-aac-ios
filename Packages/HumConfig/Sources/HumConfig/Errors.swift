@@ -188,6 +188,8 @@ public enum HumConfigError: Error, Equatable, Sendable, LocalizedError {
     case invalid([ValidationIssue])
     /// The `.hum` package is not a valid zip or has no `hum.json`.
     case badPackage(PackageProblem)
+    /// The setup has too many pictures and recordings for one `.hum` file (see `ZipArchive.maxTotalSize`).
+    case tooBigToExport
 
     public var errorDescription: String? {
         switch self {
@@ -202,6 +204,8 @@ public enum HumConfigError: Error, Equatable, Sendable, LocalizedError {
             return "This setup has some problems:\n\(shown)\(more)"
         case .badPackage(let reason):
             return "This .hum file couldn't be opened. \(reason.text)"
+        case .tooBigToExport:
+            return "This setup is too big for one .hum file (more than 600 MB, or 20,000 pictures and recordings). Export one board at a time instead."
         }
     }
 }

@@ -3,6 +3,7 @@
 
 import Foundation
 import NaturalLanguage
+import SwiftData
 
 /// Finds tiles and boards by their words, and shows the way to them from Home.
 ///
@@ -51,12 +52,19 @@ nonisolated struct WordFinder: Sendable {
         let isHome: Bool
     }
 
+    /// Everything the finder needs from the store, as plain values.
+    struct Source: Sendable {
+        let boards: [BoardEntry]
+        let tiles: [Entry]
+    }
+
     let boards: [BoardEntry]
     let tiles: [Entry]
     /// Route from Home to each board (the folder tiles to press). Home's is empty.
     let routes: [UUID: [Step]]
     /// Content words per tile ("Let's have a snack" → snack), for related matches.
     private let words: [UUID: [String]]
+    private let boardNames: [UUID: String]
     /// The language the tiles are written in, for word meanings.
     private let language: NLLanguage?
 
@@ -64,18 +72,38 @@ nonisolated struct WordFinder: Sendable {
         self.boards = boards
         self.tiles = tiles
         self.routes = Self.routes(boards: boards, tiles: tiles)
+        boardNames = Dictionary(boards.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
         var words: [UUID: [String]] = [:]
+        let tagger = Self.makeTagger()
         for tile in tiles where !tile.isHidden {
-            words[tile.tileID] = Self.contentWords("\(tile.label) \(tile.spokenText)")
+            words[tile.tileID] = Self.contentWords("\(tile.label) \(tile.spokenText)", tagger: tagger)
         }
         self.words = words
         language = NLLanguageRecognizer.dominantLanguage(for: tiles.prefix(300).map(\.spokenText).joined(separator: ". "))
     }
 
-    /// Copies every board and tile out of the store.
+    /// Slow with many tiles (it looks at every word), so the app calls this off the main thread.
+    init(_ source: Source) {
+        self.init(boards: source.boards, tiles: source.tiles)
+    }
+
     @MainActor
     init(boards: [Board]) {
-        self.init(
+        self.init(Self.copy(boards))
+    }
+
+    /// Copies every board and tile out of the store. This part has to run on the main thread.
+    @MainActor
+    static func copy(from store: BoardStore) -> Source {
+        // Loading all tiles at once is much faster than letting each board load its own. They only stay
+        // loaded while something holds them.
+        let loaded = try? store.context.fetch(FetchDescriptor<Tile>())
+        return withExtendedLifetime(loaded) { copy(store.boards()) }
+    }
+
+    @MainActor
+    private static func copy(_ boards: [Board]) -> Source {
+        Source(
             boards: boards.map { BoardEntry(id: $0.id, name: $0.name, isHome: $0.isHome) },
             tiles: boards.flatMap { board in
                 board.placedTiles.map {
@@ -141,9 +169,9 @@ nonisolated struct WordFinder: Sendable {
 
     /// Board names along the route, ending with the board itself.
     private func path(to boardID: UUID) -> [String] {
-        let names = Dictionary(boards.map { ($0.id, $0.name) }, uniquingKeysWith: { a, _ in a })
-        guard let route = routes[boardID] else { return [names[boardID] ?? ""] }
-        return route.map { names[$0.boardID] ?? "" } + [names[boardID] ?? ""]
+        let name = boardNames[boardID] ?? ""
+        guard let route = routes[boardID] else { return [name] }
+        return route.map { boardNames[$0.boardID] ?? "" } + [name]
     }
 
     // MARK: Helpers
@@ -179,11 +207,13 @@ nonisolated struct WordFinder: Sendable {
         return String(String.UnicodeScalarView(kept)).split(separator: " ").joined(separator: " ")
     }
 
+    static func makeTagger() -> NLTagger { NLTagger(tagSchemes: [.lexicalClass, .lemma]) }
+
     /// Words that carry meaning (nouns, verbs, adjectives…), as their dictionary form: "Let's have a
     /// snack" → ["snack"]. Little words like "have" and "need" would make everything look related.
-    static func contentWords(_ text: String) -> [String] {
+    /// Making a tagger is the slow part, so pass the same one when there are many texts.
+    static func contentWords(_ text: String, tagger: NLTagger = makeTagger()) -> [String] {
         let lower = text.lowercased()
-        let tagger = NLTagger(tagSchemes: [.lexicalClass, .lemma])
         tagger.string = lower
         var words: [String] = []
         tagger.enumerateTags(in: lower.startIndex..<lower.endIndex, unit: .word, scheme: .lexicalClass,

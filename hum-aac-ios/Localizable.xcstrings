@@ -25610,6 +25610,47 @@
         }
       }
     },
+    "There are too many pictures and recordings for one Hum file. Export one board at a time instead." : {
+      "comment" : "Why the boards couldn't be exported or backed up.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Es sind zu viele Bilder und Aufnahmen für eine einzige Hum-Datei. Exportiere stattdessen eine Tafel nach der anderen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Hay demasiadas imágenes y grabaciones para un solo archivo de Hum. Exporta los tableros de uno en uno."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Il y a trop d'images et d'enregistrements pour un seul fichier Hum. Exportez plutôt un tableau à la fois."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ci sono troppe immagini e registrazioni per un solo file Hum. Esporta invece una tabella alla volta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Há imagens e gravações demais para um único arquivo do Hum. Exporte uma prancha de cada vez."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "图片和录音太多，一个 Hum 文件装不下。请改为一次导出一个沟通板。"
+          }
+        }
+      }
+    },
     "These boards are too big to send this way. Use “Send with AirDrop” instead." : {
       "comment" : "An error on the sending device.",
       "localizations" : {

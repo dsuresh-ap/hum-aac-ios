@@ -50,7 +50,7 @@ struct ZipLimitTests {
     }
 
     @Test func aCancelledReadStopsInsteadOfUnpacking() async throws {
-        let zip = ZipArchive.write([ZipArchive.Entry(path: "hum.json", data: Data(#"{"formatVersion": 1}"#.utf8)),
+        let zip = try ZipArchive.write([ZipArchive.Entry(path: "hum.json", data: Data(#"{"formatVersion": 1}"#.utf8)),
                                     ZipArchive.Entry(path: "media/a.jpg", data: Data(count: 1000))])
         let task = Task {
             withUnsafeCurrentTask { $0?.cancel() }
@@ -61,6 +61,28 @@ struct ZipLimitTests {
         #expect(await task.value == [true, true, true], "never \"damaged\": the app stopped reading")
         // Outside a cancelled task (the command-line tool) nothing changes.
         #expect(try ZipArchive.read(zip).count == 2)
+    }
+
+    /// What Hum writes, Hum can open again: over the limits there is no file at all.
+    @Test func aZipTooBigToOpenIsNeverWritten() throws {
+        let small = ZipArchive.Entry(path: "a", data: Data([1]))
+        let most = [ZipArchive.Entry](repeating: small, count: ZipArchive.maxEntries)
+        #expect(try ZipArchive.read(ZipArchive.write(most)).count == ZipArchive.maxEntries)
+        #expect(throws: ZipArchive.WriteError.tooBig) { try ZipArchive.write(most + [small]) }
+        #expect(throws: ZipArchive.WriteError.tooBig) {
+            try ZipArchive.write([ZipArchive.Entry](repeating: small, count: 70_000))  // used to crash
+        }
+        // 60 entries sharing one 11 MB block, so the test itself stays small.
+        let big = ZipArchive.Entry(path: "b", data: Data(count: 11 * 1024 * 1024))
+        #expect(throws: ZipArchive.WriteError.tooBig) { try ZipArchive.write([ZipArchive.Entry](repeating: big, count: 60)) }
+    }
+
+    @Test func aSetupTooBigToExportSaysSo() {
+        let picture = Data(count: 11 * 1024 * 1024)
+        let tiles = (0..<60).map { HumTile(label: "\($0)", spokenText: "\($0)", row: $0 / 6, column: $0 % 6, image: "media/\($0).jpg") }
+        let document = HumDocument(boards: [HumBoard(name: "Home", rows: 10, columns: 6, isHome: true, tiles: tiles)])
+        let media = Dictionary(uniqueKeysWithValues: tiles.map { ($0.image!, picture) })
+        #expect(throws: HumConfigError.tooBigToExport) { try HumPackage.write(document, media: media) }
     }
 
     @Test func normalPackagesStillOpen() throws {
