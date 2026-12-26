@@ -238,9 +238,13 @@ struct SpeechCacheTests {
         try #require(speech.engine.isRunning, "no audio output on this machine")
         // A phrase longer than the wait plays to its end.
         speech.speak("Hi!")
-        try await Task.sleep(for: .milliseconds(300))
-        #expect(speech.engine.isRunning)
-        try await eventually { speech.engine.isResting }
+        #expect(speech.isSpeaking)
+        var cutOff = false
+        let rested = await eventually {
+            if speech.isSpeaking && !speech.engine.isRunning { cutOff = true }
+            return speech.engine.isResting
+        }
+        #expect(rested && !cutOff, "it rests, but never in the middle of a phrase")
         #expect(!speech.engine.isRunning && !speech.isSpeaking)
 
         // A headphone or device change doesn't start it again.
@@ -249,8 +253,8 @@ struct SpeechCacheTests {
 
         speech.speak("Hi!")
         #expect(speech.engine.isRunning && !speech.engine.isResting)
-        try await eventually { !speech.isSpeaking }  // it was really rendered
-        try await eventually { speech.engine.isResting }
+        #expect(await eventually { !speech.isSpeaking }, "it was really rendered")
+        #expect(await eventually { speech.engine.isResting })
 
         // In the background a touch or board change doesn't wake it. Coming back does.
         speech.pause()
@@ -259,11 +263,6 @@ struct SpeechCacheTests {
         speech.start()
         #expect(speech.engine.isRunning)
         speech.pause()
-    }
-
-    private func eventually(_ condition: () -> Bool) async throws {
-        for _ in 0..<500 where !condition() { try await Task.sleep(for: .milliseconds(10)) }
-        #expect(condition())
     }
 
     @Test func voiceChangeTriggersReRender() {

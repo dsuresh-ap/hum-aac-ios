@@ -48,15 +48,6 @@ struct SnapshotTests {
         try #require(model.home.placedTiles.first { $0.linkedBoardID == nil && !$0.spokenText.isEmpty && !$0.isHidden })
     }
 
-    /// Waits (at most 10 seconds) until `condition` is true.
-    func eventually(_ condition: () -> Bool) async -> Bool {
-        for _ in 0..<200 {
-            if condition() { return true }
-            try? await Task.sleep(for: .milliseconds(50))
-        }
-        return condition()
-    }
-
     func postRemoteChange() {
         NotificationCenter.default.post(name: .NSPersistentStoreRemoteChange, object: nil)
     }
