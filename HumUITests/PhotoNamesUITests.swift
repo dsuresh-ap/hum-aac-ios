@@ -84,6 +84,43 @@ final class PhotoNamesUITests: XCTestCase {
         XCTAssertEqual(neighbor.frame, neighborSpot, "Other tiles stay where they are")
     }
 
+    /// Scenario: the picture search needs words, says what happens before the browser opens, and Cancel
+    /// goes back to the same edit. (Opening the browser is in the human test plan: tests stay offline.)
+    @MainActor
+    func testGoogleImagesExplainsBeforeOpening() {
+        let app = launchHum(["-skipFirstRun", "-startInParent"])
+        el(app, "emptySlot.3.3").tap()
+        let phrase = el(app, "spokenTextField"), search = el(app, "tileEditor.webSearch")
+        XCTAssertTrue(phrase.waitForExistence(timeout: 3))
+        XCTAssertFalse(search.exists, "Nothing to search for yet")
+        phrase.tap()
+        phrase.typeText("red apple")
+        let words = phrase.value as? String
+        app.swipeDown()  // the form may have scrolled up for the keyboard
+        XCTAssertTrue(search.waitForExistence(timeout: 3))
+        search.tap()
+        let alert = app.alerts.firstMatch
+        XCTAssertTrue(alert.waitForExistence(timeout: 3))
+        XCTAssertTrue(alert.buttons["Open browser"].exists)
+        keepScreenshot(app, "Before the browser opens")
+        alert.buttons["Cancel"].tap()
+        XCTAssertEqual(phrase.value as? String, words, "The edit is still there")
+    }
+
+    /// Scenario: the first tap on "Find a symbol…" opens the symbol search, not the emoji. The tile has no
+    /// words, so nothing is searched and the test stays offline.
+    @MainActor
+    func testFindASymbolOpensTheSymbolSearch() {
+        let app = launchHum(["-skipFirstRun", "-startInParent"])
+        el(app, "emptySlot.3.3").tap()
+        let find = app.buttons["Find a symbol…"]
+        XCTAssertTrue(find.waitForExistence(timeout: 3))
+        find.tap()
+        XCTAssertTrue(app.navigationBars["Find a symbol"].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["Mulberry"].exists, "Both symbol sets are searched together")
+        app.buttons["Cancel"].firstMatch.tap()
+    }
+
     private func ideas(_ app: XCUIApplication) -> XCUIElementQuery {
         app.buttons.matching(identifier: "tileEditor.objectIdea")
     }

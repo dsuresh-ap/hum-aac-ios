@@ -45,8 +45,9 @@ in Files / iCloud Drive / AirDrop.
 | 2.6 | Choose photo (Photos picker); a huge panorama; a tiny image; a HEIC; a screenshot with transparency. | Each fits inside the tile, label still visible, no black background. |
 | 2.7 | Copy an image in Photos, then Paste in the tile editor; drag a picture onto the picture square (iPad split view / Mac). | Picture is used. |
 | 2.8 | Create image… (Image Playground device). | Starts from the tile's words; the result becomes the picture. |
-| 2.9 | Find a symbol… → ARASAAC and Mulberry; search “swing”, “let's have juice”, a nonsense word; turn on Airplane mode and search. | Results show; the phrase falls back to a single word; no-results text is friendly; offline gives a clear message. Picked symbols work offline afterwards. |
+| 2.9 | Find a symbol… → search “swing”, “let's have juice”, a nonsense word; turn on Airplane mode and search. | ARASAAC and Mulberry symbols show in one list; the phrase falls back to a single word; no-results text is friendly; offline gives a clear message. Picked symbols work offline afterwards. |
 | 2.10 | Choose emoji while a photo is set. | Something visible happens or the option explains itself (HUM-028). |
+| 2.11 | With words on the tile: Search Google Images… → Open browser. Copy a picture, come back, Paste. Try a small result and the larger preview. | The browser opens on pictures for the label. The edit is still open, and Paste adds the picture. No button while the tile has no words. |
 
 ## 3. Child mode by touch
 
