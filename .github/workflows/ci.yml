@@ -68,8 +68,9 @@ jobs:
         run: |
           UDID=$(xcrun simctl list devices available | grep -m1 -E "iPad|iPhone" | grep -oE "[0-9A-F]{8}-([0-9A-F]{4}-){3}[0-9A-F]{12}")
           echo "Simulator: $UDID"
+          # One test at a time: all at once, they starve each other on this small machine and time out.
           xcodebuild -project hum-aac-ios.xcodeproj -scheme Hum -destination "id=$UDID" \
-            -only-testing:HumTests -resultBundlePath HumTests.xcresult CODE_SIGNING_ALLOWED=NO test &
+            -parallel-testing-enabled NO -only-testing:HumTests -resultBundlePath HumTests.xcresult CODE_SIGNING_ALLOWED=NO test &
           XCODEBUILD=$!
           # xcodebuild prints test results only at the end, so a stuck test shows nothing. After 25
           # minutes, print where the test app is stuck and stop.

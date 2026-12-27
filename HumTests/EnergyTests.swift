@@ -3,6 +3,7 @@
 
 import CoreGraphics
 import Foundation
+import Observation
 import Testing
 @testable import Hum
 
@@ -25,6 +26,28 @@ struct EnergyTests {
     func phrases(_ board: String, _ count: Int = 4) -> [String] { (0..<count).map { "\(board) \($0)" } }
 
     func ready(_ speech: SpeechService, _ texts: [String]) -> Int { texts.filter(speech.isReady).count }
+
+    /// Looks each time the queue gets shorter. (A loop that keeps checking would hold up the work itself.)
+    @MainActor
+    final class QueueWatcher {
+        let speech: SpeechService
+        let texts: [String]
+        /// How many phrases were still waiting when all of `texts` were first ready.
+        private(set) var waitingWhenReady: Int?
+
+        init(speech: SpeechService, texts: [String]) { self.speech = speech; self.texts = texts }
+
+        func watch() {
+            withObservationTracking { _ = speech.pendingRenders } onChange: {
+                MainActor.assumeIsolated {
+                    if self.waitingWhenReady == nil, self.texts.allSatisfy(self.speech.isReady) {
+                        self.waitingWhenReady = self.speech.pendingRenders
+                    }
+                    self.watch()
+                }
+            }
+        }
+    }
 
     @Test func linkedBoardsNeverPushOutTheBoardOnScreen() async {
         let home = phrases("home"), food = phrases("food"), play = phrases("play")
@@ -57,9 +80,10 @@ struct EnergyTests {
         speech.prepare(food)
         try await Task.sleep(for: .milliseconds(1))
         speech.prepare(food)
-        while ready(speech, food) < 4 { await Task.yield() }
-        #expect(speech.pendingRenders > 0, "the other board's phrases are still waiting")
+        let watcher = QueueWatcher(speech: speech, texts: food)
+        watcher.watch()
         await speech.waitUntilIdle()
+        #expect(watcher.waitingWhenReady ?? 0 > 0, "the other board's phrases are still waiting")
         #expect(ready(speech, linked + food) == 204, "and none of them is dropped")
     }
 
