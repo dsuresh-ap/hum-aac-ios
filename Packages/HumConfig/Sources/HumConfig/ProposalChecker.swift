@@ -84,17 +84,16 @@ public enum ProposalChecker {
         }
 
         // 5. No duplicates, within the proposal or with tiles that already exist.
-        var seen = Set(existing.boards.flatMap { $0.tiles.map { GLPRules.normalize($0.spokenText) } })
+        let onBoards = Set(existing.boards.flatMap { $0.tiles.map { GLPRules.normalize($0.spokenText) } })
+        var seen = onBoards
         var unique: [ProposedTile] = []
         for tile in tiles {
             let key = GLPRules.normalize(tile.spokenText)
             if seen.insert(key).inserted {
                 unique.append(tile)
-            } else if !tiles.isEmpty {
+            } else if onBoards.contains(key) {
                 // Silent for repaired splits (they collapse into one), noted for real duplicates of existing tiles.
-                if existing.boards.contains(where: { $0.tiles.contains { GLPRules.normalize($0.spokenText) == key } }) {
-                    notes.append(.alreadyOnBoards(phrase: tile.spokenText))
-                }
+                notes.append(.alreadyOnBoards(phrase: tile.spokenText))
             }
         }
 
@@ -116,7 +115,7 @@ public enum ProposalChecker {
         }
         let fallback = existing.boards.first { $0.id == targetBoardID } ?? existing.homeBoard ?? existing.boards.first
         let reachable = Set(fallback?.tiles.compactMap(\.linkedBoardID) ?? [])
-        /// New folders by name, and the board each folder tile goes on.
+        /// The IDs of new folders, by lowercased name.
         var newFolders: [String: UUID] = [:]
 
         func copy(of board: HumBoard) -> HumBoard {
@@ -142,13 +141,7 @@ public enum ProposalChecker {
 
         func place(_ tile: HumTile, on board: inout HumBoard) {
             var taken = occupied[board.id] ?? []
-            var spot: (Int, Int)?
-            search: for r in 0..<board.rows {
-                for c in 0..<board.columns where !taken.contains("\(r),\(c)") {
-                    spot = (r, c)
-                    break search
-                }
-            }
+            let spot = board.firstSpot { !taken.contains("\($0),\($1)") }
             // Full board: point at a distinct taken spot. The merge planner then puts the tile in the
             // "needs a spot" tray, and the document itself stays valid (no two new tiles share a spot).
             let overflowIndex = overflow[board.id, default: 0]
@@ -168,9 +161,7 @@ public enum ProposalChecker {
             let isNewFolder = newFolders.values.contains(board.id) && boards[board.id] == nil
             if isNewFolder, var host = fallback.map(copy(of:)) {
                 // The tile that opens the new folder goes on the board being edited, before the folder's tiles.
-                let folderTile = HumTile(label: board.name, spokenText: "", row: 0, column: 0, linkedBoardID: board.id,
-                                         symbol: EmojiSuggester.suggestion(label: board.name, spokenText: "") ?? "📁")
-                place(folderTile, on: &host)
+                place(board.folderTile(row: 0, column: 0), on: &host)
             }
             place(HumTile(label: proposed.label, spokenText: proposed.spokenText, row: 0, column: 0,
                           function: proposed.function, symbol: proposed.symbol), on: &board)

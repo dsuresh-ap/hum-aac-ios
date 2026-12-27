@@ -22,6 +22,18 @@ func makeModel(starter: Bool = true, newStarter: Bool = false) -> AppModel {
     return model
 }
 
+/// Waits until `condition` is true, for work done in the background. It gives up only after 5 minutes: with
+/// all tests running at once, a busy CI machine can keep a quick background task waiting for minutes.
+@MainActor
+func eventually(_ condition: () -> Bool) async -> Bool {
+    let deadline = ContinuousClock.now + .seconds(300)
+    while !condition() {
+        guard ContinuousClock.now < deadline else { return false }
+        try? await Task.sleep(for: .milliseconds(20))
+    }
+    return true
+}
+
 @MainActor
 extension AppModel {
     /// Ends the current "event", like a tap does in the app. Tests don't turn the run loop by themselves,

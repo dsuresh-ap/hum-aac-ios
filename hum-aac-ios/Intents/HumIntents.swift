@@ -97,7 +97,11 @@ enum IntentSupport {
 
     static func exportAll() throws -> Data {
         let (document, media) = ConfigBridge.export(boards: try boards())
-        return try HumPackage.write(document, media: media)
+        do {
+            return try HumPackage.write(document, media: media)
+        } catch let error as HumConfigError {
+            throw IntentError.message("\(error.localizedMessage)")
+        }
     }
 
     /// A one-tile document aimed at the first free spot of the chosen board. If the board fills up

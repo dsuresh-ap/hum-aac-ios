@@ -32,7 +32,16 @@ public enum ZipArchive {
 
     // MARK: Write
 
-    public static func write(_ entries: [Entry]) -> Data {
+    public enum WriteError: Error, Equatable {
+        /// Over the limits `read` has, so nothing could open the file again.
+        case tooBig
+    }
+
+    /// Throws before copying anything if the zip would be too big for `read` to open.
+    public static func write(_ entries: [Entry]) throws -> Data {
+        guard entries.count <= maxEntries, entries.reduce(0, { $0 + $1.data.count }) <= maxTotalSize else {
+            throw WriteError.tooBig
+        }
         var out = Data()
         var central = Data()
         // A fixed timestamp (1980-01-01 00:00) keeps exports byte-identical for the same input.
@@ -100,7 +109,7 @@ public enum ZipArchive {
         case tooBig
     }
 
-    /// Limits that keep a broken or hostile file from using up memory. A real Hum setup is far below
+    /// Limits for reading and writing. They keep a broken or hostile file from using up memory. A real Hum setup is far below
     /// them (a few thousand files, a few hundred MB of photos and recordings).
     public static let maxEntries = 20_000
     public static let maxTotalSize = 600 * 1024 * 1024
@@ -115,20 +124,36 @@ public enum ZipArchive {
     public static func read(_ data: Data) throws -> [Entry] {
         // Read in place (a received file is memory-mapped), never copied whole; indexes start at 0.
         let bytes = data.startIndex == 0 ? data : Data(data)
+        var entries: [Entry] = []
+        for item in try checkedDirectory(of: bytes) {
+            try Task.checkCancellation()
+            let raw = bytes.subdata(in: item.start..<item.end)
+            let content = item.method == 8 ? try inflate(raw, size: item.size) : raw
+            guard content.count == item.size, CRC32.checksum(content) == item.crc else { throw ReadError.checksum(item.name) }
+            entries.append(Entry(path: item.name, data: content))
+        }
+        return entries
+    }
+
+    /// One file as the zip's directory lists it. Its bytes are still packed, at `start..<end`.
+    private struct Pending {
+        var name: String
+        var method: UInt16
+        var crc: UInt32
+        var size: Int
+        var header: Int
+        var start: Int
+        var end: Int
+    }
+
+    /// Reads the zip's directory and makes every check that needs no unpacking: the limits, that each
+    /// file lies inside the archive, and that no two overlap. `bytes` must start at index 0.
+    private static func checkedDirectory(of bytes: Data) throws -> [Pending] {
         guard let end = findEndRecord(bytes) else { throw ReadError.notZip }
         let count = Int(bytes.u16(at: end + 10))
         guard count <= maxEntries else { throw ReadError.tooBig }
         var cursor = Int(bytes.u32(at: end + 16))
 
-        struct Pending {
-            var name: String
-            var method: UInt16
-            var crc: UInt32
-            var size: Int
-            var header: Int
-            var start: Int
-            var end: Int
-        }
         var pending: [Pending] = []
         var total = 0
 
@@ -171,16 +196,7 @@ public enum ZipArchive {
         for (previous, next) in zip(byPosition, byPosition.dropFirst()) where next.header < previous.end {
             throw ReadError.unsupported("overlapping files")
         }
-
-        var entries: [Entry] = []
-        for item in pending {
-            try Task.checkCancellation()
-            let raw = bytes.subdata(in: item.start..<item.end)
-            let content = item.method == 8 ? try inflate(raw, size: item.size) : raw
-            guard content.count == item.size, CRC32.checksum(content) == item.crc else { throw ReadError.checksum(item.name) }
-            entries.append(Entry(path: item.name, data: content))
-        }
-        return entries
+        return pending
     }
 
     static func inflate(_ raw: Data, size: Int) throws -> Data {
@@ -235,17 +251,6 @@ extension Data {
     }
     func u32(at i: Int) -> UInt32 {
         guard i >= 0, i + 4 <= count else { return 0 }
-        return UInt32(self[i]) | UInt32(self[i + 1]) << 8 | UInt32(self[i + 2]) << 16 | UInt32(self[i + 3]) << 24
-    }
-}
-
-extension [UInt8] {
-    func u16(at i: Int) -> UInt16 {
-        guard i + 2 <= count else { return 0 }
-        return UInt16(self[i]) | UInt16(self[i + 1]) << 8
-    }
-    func u32(at i: Int) -> UInt32 {
-        guard i + 4 <= count else { return 0 }
         return UInt32(self[i]) | UInt32(self[i + 1]) << 8 | UInt32(self[i + 2]) << 16 | UInt32(self[i + 3]) << 24
     }
 }

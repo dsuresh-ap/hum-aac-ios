@@ -131,6 +131,89 @@ struct SyncResolverTests {
         #expect(!model.canGoBack)
     }
 
+    /// The older copy of a board stays and takes over the tiles of the other one.
+    @Test func duplicateBoardsKeepAllTheirTiles() throws {
+        let model = makeModel(starter: false)
+        let kept = Board(name: "Food", rows: 2, columns: 2)
+        kept.createdAt = .now.addingTimeInterval(-60)
+        let copy = Board(id: kept.id, name: "Food", rows: 2, columns: 2)
+        model.context.insert(kept)
+        model.context.insert(copy)
+        let apple = Tile(label: "apple", spokenText: "Apple!", row: 0, column: 0)
+        let juice = Tile(label: "juice", spokenText: "Juice please", row: 0, column: 1)
+        model.context.insert(apple); apple.board = kept
+        model.context.insert(juice); juice.board = copy
+        try model.context.save()
+        let report = SyncResolver.resolve(in: model.context)
+        #expect(report == .init(removedDuplicates: 1))
+        #expect(model.store.boards().map(\.persistentModelID) == [kept.persistentModelID])
+        #expect(model.layout(kept) == ["0,0": "apple", "0,1": "juice"])
+    }
+
+    /// A tile below the last row adds the row it needs. A tile outside the grid any other way waits in the
+    /// tray, and a tile without a board is left alone.
+    @Test func tilesOutsideTheGridGrowTheBoardOrWait() throws {
+        let model = makeModel(starter: false)
+        let board = Board(name: "Home", rows: 2, columns: 2, isHome: true)
+        model.context.insert(board)
+        func add(_ label: String, _ row: Int?, _ column: Int?, on board: Board?) -> Tile {
+            let tile = Tile(label: label, spokenText: label, row: row, column: column)
+            model.context.insert(tile)
+            tile.board = board
+            return tile
+        }
+        let below = add("below", 3, 1, on: board)
+        let right = add("right", 0, 2, on: board)
+        let negative = add("negative", -1, 0, on: board)
+        let waiting = add("waiting", nil, nil, on: board)
+        let lost = add("lost", 9, 9, on: nil)
+        try model.context.save()
+        let report = SyncResolver.resolve(in: model.context)
+        #expect(report == .init(unplacedTiles: 2))
+        #expect(board.rows == 4 && board.columns == 2)
+        #expect(below.row == 3 && below.column == 1)
+        for tile in [right, negative, waiting] { #expect(tile.row == nil && tile.column == nil) }
+        #expect(lost.row == 9 && lost.column == 9 && lost.board == nil)
+    }
+
+    /// Edits that aren't saved yet count: a tile being deleted doesn't hold a spot, a new one does.
+    @Test func unsavedChangesAreSeen() throws {
+        let model = makeModel(starter: false)
+        let board = Board(name: "Home", rows: 2, columns: 2, isHome: true)
+        model.context.insert(board)
+        let tiles = (0..<4).map { i in
+            let tile = Tile(label: "\(i)", spokenText: "\(i)", row: 0, column: i < 2 ? 0 : 1)
+            tile.positionUpdatedAt = .now.addingTimeInterval(Double(i))
+            return tile
+        }
+        for tile in tiles.prefix(3) { model.context.insert(tile); tile.board = board }
+        try model.context.save()
+        model.context.delete(tiles[0])                          // was in 0,0 with tile 1
+        model.context.insert(tiles[3]); tiles[3].board = board  // joins tile 2 in 0,1
+        let report = SyncResolver.resolve(in: model.context)
+        #expect(report == .init(unplacedTiles: 1))
+        #expect(model.layout(board) == ["0,0": "1", "0,1": "2"])
+        #expect(tiles[3].row == nil)
+    }
+
+    /// After a launch nothing is loaded yet. The repair must find the same problems, and a second one none.
+    @Test func repairsAStoreThatIsNotLoadedYet() throws {
+        let model = makeModel()
+        let home = model.home
+        for (i, seconds) in [-20.0, -30, -10].enumerated() {
+            let tile = Tile(label: "new \(i)", spokenText: "New \(i)", row: 3, column: 3)
+            tile.positionUpdatedAt = .now.addingTimeInterval(seconds)
+            model.context.insert(tile)
+            tile.board = home
+        }
+        try model.context.save()
+        let fresh = ModelContext(model.container)
+        #expect(SyncResolver.resolve(in: fresh) == .init(unplacedTiles: 2))
+        #expect(SyncResolver.resolve(in: fresh).isEmpty)
+        let placed = try fresh.fetch(FetchDescriptor<Tile>()).filter { $0.label.hasPrefix("new ") && $0.row != nil }
+        #expect(placed.map(\.label) == ["new 1"])
+    }
+
     @Test func cleanStoreIsLeftAlone() {
         let model = makeModel()
         #expect(SyncResolver.resolve(in: model.context).isEmpty)

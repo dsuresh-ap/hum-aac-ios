@@ -39,6 +39,87 @@ struct BoardStoreTests {
         #expect(waiting.row == nil && waiting.board?.id == home.id)
     }
 
+    /// Undo and Redo bring back the picture, its credit and the recording with the words, whether they were
+    /// added, replaced or removed.
+    @Test(arguments: [(true, true), (false, true), (true, false)])
+    func undoingATileEditBringsBackItsPictureAndRecording(had: Bool, gets: Bool) throws {
+        // Big enough that SwiftData keeps them in files of their own.
+        func media(_ byte: UInt8) -> Data { Data(repeating: byte, count: 300_000) }
+        let model = makeModel()
+        let tile = try #require(model.home.placedTiles.first)
+        let id = tile.id
+        func set(_ tile: Tile, _ label: String, _ byte: UInt8?) {
+            tile.label = label
+            tile.imageData = byte.map(media)
+            tile.imageCredit = byte.map { "credit \($0)" }
+            tile.audioData = byte.map { media($0 + 100) }
+        }
+        func matches(_ label: String, _ byte: UInt8?) -> Bool {
+            guard let tile = model.store.liveTile(id) else { return false }
+            return tile.label == label && tile.imageData == byte.map(media) && tile.imageCredit == byte.map { "credit \($0)" }
+                && tile.audioData == byte.map { media($0 + 100) } && tile.board?.id == model.home.id
+        }
+        let (old, new): (UInt8?, UInt8?) = (had ? 1 : nil, gets ? 2 : nil)
+        set(tile, "old", old)
+        try model.context.save()
+        model.store.clearUndo()
+        model.endEvent()
+
+        // On iOS 27, a first picture leaves the earlier steps to undo (`replacesMedia`).
+        let other = try #require(model.home.placedTiles.first { $0.id != id })
+        let (otherID, otherLabel) = (other.id, other.label)
+        model.store.update(other) { $0.label = "changed" }
+        model.endEvent()
+        model.store.update(tile) { set($0, "new", new) }
+        model.endEvent()
+        #expect(matches("new", new))
+        for _ in 0..<2 {
+            model.store.undo()
+            model.endEvent()
+            #expect(matches("old", old), "undo")
+            model.store.undoManager?.redo()
+            model.endEvent()
+            #expect(matches("new", new), "redo")
+        }
+        model.store.undo()
+        model.endEvent()
+        #expect(matches("old", old))
+        if #available(iOS 27, macOS 27, *), !had {
+            model.store.undo()
+            #expect(model.store.liveTile(otherID)?.label == otherLabel)
+        }
+    }
+
+    /// A new photo, name and folder in one edit: Undo (the folder, then the tile) takes all of it back,
+    /// also after a tile was added in the new folder.
+    @Test func undoingAPhotoChangeAlsoUndoesTheNewFolder() throws {
+        let model = makeModel()
+        let tile = try #require(model.home.placedTiles.first { $0.linkedBoardID == nil })
+        let (id, oldLabel) = (tile.id, tile.label)
+        tile.imageData = Data(repeating: 1, count: 300_000)
+        try model.context.save()
+        model.store.clearUndo()
+        model.endEvent()
+        let boards = Set(model.store.boards().map(\.id))
+
+        model.store.update(tile, newFolderName: "Snacks") {
+            $0.label = "snacks"
+            $0.imageData = Data(repeating: 2, count: 300_000)
+        }
+        model.endEvent()
+        let folder = try #require(tile.linkedBoardID.flatMap(model.store.board))
+        try model.store.addTile(to: folder, row: 0, column: 0, label: "apple", spokenText: "Apple!")
+        model.endEvent()
+
+        while model.store.undoManager?.canUndo == true {
+            model.store.undo()
+            model.endEvent()
+        }
+        let undone = try #require(model.store.liveTile(id))
+        #expect(undone.label == oldLabel && undone.linkedBoardID == nil && undone.imageData?.first == 1)
+        #expect(Set(model.store.boards().map(\.id)) == boards)
+    }
+
     @Test func duplicatingABoardCopiesItAndUndoes() throws {
         let model = makeModel()
         let home = model.home
@@ -136,5 +217,120 @@ struct BoardStoreTests {
         #expect(model.snapshot?.isHome == true)
         #expect(model.layout(model.home) == before)
         #expect(throws: StoreError.tooSmall) { try model.store.resize(model.home, rows: 1, columns: 1) }
+    }
+
+    /// Renaming or deleting a folder looks up the tiles that open it. Edits that aren't saved yet count: a
+    /// link just made is found, one just cleared is not, and a tile being deleted is no trouble.
+    @Test(arguments: [false, true])
+    func unsavedLinksToAFolderAreSeen(delete: Bool) throws {
+        let model = makeModel()
+        let folder = model.store.addFolder(named: "Snack", on: model.home, rows: 2, columns: 2)
+        let saved = try #require(model.home.placedTiles.first { $0.linkedBoardID == folder.id })
+        let others = model.home.placedTiles.filter { $0.id != saved.id }
+        let (linked, unlinked, deleted) = (others[0], others[1], others[2])
+        for tile in [linked, unlinked, deleted] { tile.label = "snack" }
+        unlinked.linkedBoardID = folder.id
+        deleted.linkedBoardID = folder.id
+        try model.context.save()
+
+        linked.linkedBoardID = folder.id
+        unlinked.linkedBoardID = nil
+        model.context.delete(deleted)
+        let new = Tile(label: "snack", spokenText: "", row: nil, column: nil)
+        model.context.insert(new)
+        new.board = model.home
+        new.linkedBoardID = folder.id
+
+        if delete {
+            let folderID = folder.id
+            try model.store.delete(folder)
+            #expect([saved, linked, new].allSatisfy { $0.linkedBoardID == nil })
+            #expect(!model.home.placedTiles.contains { $0.linkedBoardID == folderID })
+        } else {
+            model.store.rename(folder, to: "Food")
+            #expect([saved, linked, new].allSatisfy { $0.label == "Food" })
+            #expect(unlinked.label == "snack")
+        }
+        #expect(model.store.liveTile(deleted.id) == nil)
+    }
+
+    /// Two records of one board (sync can make them): the oldest is the one Hum uses, saved or not.
+    @Test func theOldestCopyOfABoardIsUsed() throws {
+        let model = makeModel()
+        let home = model.home
+        for seconds in [60.0, -60, 30] {
+            let copy = Board(id: home.id, name: "copy \(seconds)", rows: 2, columns: 2)
+            copy.createdAt = home.createdAt.addingTimeInterval(seconds)
+            model.context.insert(copy)
+        }
+        #expect(model.store.board(home.id)?.name == "copy -60.0")
+        try model.context.save()
+        #expect(model.store.board(home.id)?.name == "copy -60.0")
+        #expect(model.store.board(UUID()) == nil)
+    }
+
+    /// A copied tile, or a tile on a copied board, has everything the original has.
+    @Test func copiesKeepEveryDetail() throws {
+        let model = makeModel()
+        let tile = try #require(model.home.placedTiles.first)
+        tile.functionRaw = "protest"
+        tile.colorHex = "#123456"
+        tile.linkedBoardID = UUID()
+        tile.isHidden = true
+        tile.symbol = "🍎"
+        tile.imageData = Data([1, 2])
+        tile.imageCredit = "A credit"
+        tile.audioData = Data([3, 4])
+        let board = model.store.duplicate(model.home)
+        let onBoard = try #require(board.placedTiles.first { $0.row == tile.row && $0.column == tile.column })
+        let copy = try #require(model.store.duplicate(tile))
+        for copy in [copy, onBoard] {
+            #expect(copy.functionRaw == tile.functionRaw && copy.colorHex == tile.colorHex)
+            #expect(copy.linkedBoardID == tile.linkedBoardID && copy.isHidden && copy.symbol == tile.symbol)
+            #expect(copy.imageData == tile.imageData && copy.imageCredit == tile.imageCredit && copy.audioData == tile.audioData)
+        }
+    }
+
+    /// SVG pictures are looked for a few tiles at a time. None may be missed, wherever they are.
+    @Test(.needsWebKit) func everySVGInABigSetupIsConverted() async throws {
+        let model = makeModel()
+        let svg = Data("""
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="red"/></svg>
+            """.utf8)
+        let photo = Data([1, 2, 3])
+        let tiles = (0..<130).map { Tile(label: "\($0)", spokenText: "", row: nil, column: nil) }
+        for (i, tile) in tiles.enumerated() {
+            model.context.insert(tile)
+            tile.imageData = [0, 60, 129].contains(i) ? svg : photo
+        }
+        try model.context.save()
+        await ImportService.renderImportedSVGs(model)
+        #expect(tiles.allSatisfy { $0.imageData.map { !ImageProcessing.isSVG($0) } ?? false })
+        #expect(tiles.filter { $0.imageData == photo }.count == 127)
+    }
+
+    /// An import that finishes while the check at launch is still running gets its pictures converted too.
+    @Test(.needsWebKit) func anSVGThatArrivesDuringTheCheckIsConverted() async throws {
+        let model = makeModel()
+        let svg = Data("""
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 40 40"><circle cx="20" cy="20" r="15" fill="red"/></svg>
+            """.utf8)
+        // As if the first check had already passed the new tile.
+        model.isConvertingSVGs = true
+        let tile = try #require(model.home.placedTiles.first)
+        tile.imageData = svg
+        try model.context.save()
+        await ImportService.renderImportedSVGs(model)
+        #expect(tile.imageData == svg && model.needsAnotherSVGCheck, "left for the run that is busy")
+        model.isConvertingSVGs = false
+
+        let tiles = model.home.placedTiles
+        let running = Task { await ImportService.renderImportedSVGs(model) }
+        while !model.isConvertingSVGs { await Task.yield() }
+        tiles[1].imageData = svg
+        try model.context.save()
+        await ImportService.renderImportedSVGs(model)
+        await running.value
+        #expect(tiles.allSatisfy { !($0.imageData.map(ImageProcessing.isSVG) ?? false) })
     }
 }

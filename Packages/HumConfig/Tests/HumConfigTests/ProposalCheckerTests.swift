@@ -142,4 +142,16 @@ struct ProposalCheckerTests {
         #expect(doc.boards.map(\.name) == ["Home", "Trains"])
         #expect(doc.boards[0].tiles.map(\.linkedBoardID) == [doc.boards[1].id])
     }
+
+    /// A phrase that is already on the boards is noted each time; one suggested twice is dropped quietly.
+    @Test func onlyPhrasesAlreadyOnTheBoardsAreNoted() {
+        let result = ProposalChecker.check([
+            .init(label: "no", spokenText: "no thank you!"),
+            .init(label: "train", spokenText: "All aboard!"),
+            .init(label: "train", spokenText: "all aboard"),
+            .init(label: "no", spokenText: "No thank you"),
+        ], parentPhrases: [], existing: existing())
+        #expect(result.tiles.map(\.spokenText) == ["All aboard!"])
+        #expect(result.notes == [.alreadyOnBoards(phrase: "no thank you!"), .alreadyOnBoards(phrase: "No thank you")])
+    }
 }

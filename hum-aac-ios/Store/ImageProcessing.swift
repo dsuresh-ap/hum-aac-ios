@@ -20,16 +20,25 @@ nonisolated enum ImageProcessing {
     /// Photos, symbols (PNG with transparency) and SVG symbols all end up as a JPEG on white.
     static func tileImageData(from data: Data) -> Data? {
         if let source = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceGetCount(source) > 0 {
-            let options: [CFString: Any] = [
-                kCGImageSourceCreateThumbnailFromImageAlways: true,
-                kCGImageSourceCreateThumbnailWithTransform: true,  // applies EXIF orientation
-                kCGImageSourceThumbnailMaxPixelSize: maxPixelSize,
-            ]
-            guard let image = CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary) else { return nil }
+            guard let image = thumbnail(source, maxPixels: maxPixelSize) else { return nil }
             return jpegData(onWhite(image))
         }
         // ImageIO doesn't read SVG (Mulberry symbols); the platform image classes can.
         return rasterizeSVG(data).flatMap { jpegData($0) }
+    }
+
+    /// The picture upright and at most `maxPixels` on the long edge. Nil if ImageIO can't read it (e.g. SVG).
+    nonisolated static func thumbnail(_ data: Data, maxPixels: Int) -> CGImage? {
+        CGImageSourceCreateWithData(data as CFData, nil).flatMap { thumbnail($0, maxPixels: maxPixels) }
+    }
+
+    private static func thumbnail(_ source: CGImageSource, maxPixels: Int) -> CGImage? {
+        let options: [CFString: Any] = [
+            kCGImageSourceCreateThumbnailFromImageAlways: true,
+            kCGImageSourceCreateThumbnailWithTransform: true,  // applies EXIF orientation
+            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
+        ]
+        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 
     /// For pictures from an imported file. A small, upright JPEG without location data (what Hum itself

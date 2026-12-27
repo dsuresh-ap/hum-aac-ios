@@ -71,6 +71,29 @@ struct WordFinderTests {
         #expect(!results.contains { $0.label == "crackers" })
     }
 
+    /// The finder uses one tagger for every tile, because making one is slow. A text must not change what
+    /// the tagger finds in the next one, even in another language.
+    @Test func oneTaggerForAllTextsFindsTheSameWords() {
+        let texts = ["Let's have a snack", "Quiero jugo por favor", "It's too loud", "car", "", "Vamos a la playa",
+                     "running dogs", "Ich habe Hunger", "to infinity and beyond!", "Let's have a snack"]
+        let tagger = WordFinder.makeTagger()
+        for text in texts + texts.reversed() {
+            #expect(WordFinder.contentWords(text, tagger: tagger) == WordFinder.contentWords(text), "\(text)")
+        }
+    }
+
+    /// The app copies the store on the main thread and makes the finder from that copy in the background.
+    @Test func aFinderMadeInTheBackgroundFindsTheSameTiles() async throws {
+        let (model, food, folder, apple) = try modelWithFood()
+        food.name = "Meals"  // not saved yet
+        let source = WordFinder.copy(from: model.store)
+        let finder = await Task.detached { WordFinder(source) }.value
+        let result = try #require(finder.search("apple").first)
+        #expect(result.id == apple.id && result.path == [model.home.name, "Meals"])
+        #expect(result.route == [.init(boardID: model.home.id, tileID: folder.id), .init(boardID: food.id, tileID: apple.id)])
+        #expect(Set(finder.search("a").map(\.id)) == Set(WordFinder(boards: model.store.boards()).search("a").map(\.id)))
+    }
+
     @Test func childIsGuidedStepByStepAndNothingSpeaks() throws {
         let (model, food, folder, apple) = try modelWithFood()
         let result = try #require(WordFinder(boards: model.store.boards()).search("apple").first)

@@ -2,6 +2,18 @@
 
 ## Unreleased
 
+- **Faster boards:** the first board after launch, going Home and opening a folder take a fraction of the
+  time they did with many photos (`docs/PERFORMANCE.md`). iCloud changes and the word finder cost less too.
+- **Battery:** the audio engine rests after a minute without a tap and wakes with the next one. Hum does
+  almost nothing while nobody uses it, and no longer keeps a Mac from going to sleep.
+- Undo in the editor brings back a photo or recording that was replaced or removed. Before, it put back the
+  words but kept the new photo, and a removed recording was lost.
+- Importing the same file twice no longer leaves two boards called "Home": the imported folder keeps its name.
+- Recordings of boards that aren't showing leave memory when there are many. Saved speech files unused for
+  a month are deleted.
+- Hum no longer makes a file it couldn't open again (over 600 MB or 20,000 files). It says to export one
+  board at a time instead. "Replace everything" stops for the same reason, since it saves a backup first.
+- Problems in a file are always listed in the same order.
 - **Search Google Images** (tile editor → Picture): opens your browser with a picture search for the
   tile's words. Copy a picture there, come back and Paste. Hum itself doesn't load anything from Google.
 - **One symbol search:** "Find a symbol…" searches ARASAAC and Mulberry together and shows one list,

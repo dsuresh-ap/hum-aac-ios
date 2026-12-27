@@ -7,47 +7,9 @@ import Observation
 import SwiftData
 import CoreData
 import HumConfig
-import CoreGraphics
-import ImageIO
 #if os(iOS)
 import UIKit
 #endif
-
-/// What the child grid draws: a frozen copy of one board.
-///
-/// Child mode renders from this snapshot, never straight from SwiftData. Incoming changes (sync,
-/// imports, App Intents) can then wait until the child is not mid-tap, and a slow fetch never
-/// delays a tap.
-struct BoardSnapshot: Equatable {
-    struct Cell: Equatable, Identifiable {
-        var id: UUID
-        var label: String
-        var spokenText: String
-        var function: TileFunction?
-        var colorHex: String?
-        var symbol: String?
-        var image: CGImage?
-        var linkedBoardID: UUID?
-        var linkedBoardExists: Bool
-        /// Key of the decoded recording, if the parent recorded this phrase. Changes when re-recorded.
-        var recordingKey: String?
-
-        static func == (a: Cell, b: Cell) -> Bool {
-            a.id == b.id && a.label == b.label && a.spokenText == b.spokenText && a.function == b.function
-                && a.colorHex == b.colorHex && a.symbol == b.symbol && a.image === b.image
-                && a.linkedBoardID == b.linkedBoardID && a.linkedBoardExists == b.linkedBoardExists
-                && a.recordingKey == b.recordingKey
-        }
-    }
-
-    var boardID: UUID
-    var name: String
-    var rows: Int
-    var columns: Int
-    var isHome: Bool
-    /// `cells[row][column]`: nil is an empty or hidden slot. Hidden tiles keep their slot.
-    var cells: [[Cell?]]
-}
 
 @MainActor
 @Observable
@@ -140,18 +102,44 @@ final class AppModel {
 
     /// When another device's changes arrive: repair conflicts (never moving tiles), then refresh the
     /// child's board only once they haven't touched it for a moment.
+    ///
+    /// These notices come in bursts while iCloud downloads, and Hum's own saves post them too (two per
+    /// save). Repairing reads every tile, so all the notices within a second share one repair.
     func observeRemoteChanges() {
         if let remoteChangeObserver { NotificationCenter.default.removeObserver(remoteChangeObserver) }
         remoteChangeObserver = NotificationCenter.default.addObserver(
             forName: .NSPersistentStoreRemoteChange, object: nil, queue: .main
         ) { [weak self] _ in
             MainActor.assumeIsolated {
-                guard let self else { return }
-                SyncResolver.resolve(in: self.context)
-                self.scheduleSnapshotRefresh()
+                self?.scheduleConflictRepair()
             }
         }
     }
+
+    /// Set while changes from outside are waiting to be repaired.
+    @ObservationIgnored private var conflictRepair: Task<Void, Never>?
+
+    private func scheduleConflictRepair() {
+        // One is already waiting, and it will see this change too.
+        guard conflictRepair == nil else { return }
+        conflictRepair = Task {
+            try? await Task.sleep(for: .seconds(1))
+            guard !Task.isCancelled else { return }  // `repairConflictsIfWaiting` already did it
+            repairConflictsIfWaiting()
+            scheduleSnapshotRefresh()
+        }
+    }
+
+    /// Repairs now instead of later. Called before a board shows, so the child never sees two Homes or
+    /// two tiles fighting over one spot.
+    private func repairConflictsIfWaiting() {
+        guard let waiting = conflictRepair else { return }
+        waiting.cancel()
+        conflictRepair = nil  // a change that arrives from here on gets its own repair
+        SyncResolver.resolve(in: context)
+    }
+
+    // MARK: Imports
 
     /// An import waiting for the parent's preview (Merge / Replace everything).
     var pendingImport: PendingImport? {
@@ -191,6 +179,8 @@ final class AppModel {
     var importHostedBySheet = false
     /// True while stored SVG pictures are being turned into JPEGs.
     @ObservationIgnored var isConvertingSVGs = false
+    /// Set when more SVG pictures may have arrived during that.
+    @ObservationIgnored var needsAnotherSVGCheck = false
 
     /// Every way a file arrives (Files, AirDrop, "Open in Hum", drag and drop) ends here. Nothing
     /// changes until the parent sees the preview, and the preview only shows in parent mode.
@@ -257,8 +247,7 @@ final class AppModel {
     /// Last time the child touched a tile. Snapshot refreshes from outside wait for a quiet moment.
     @ObservationIgnored private var lastTouch = Date.distantPast
     @ObservationIgnored private var pendingRefresh: Task<Void, Never>?
-    /// Decoded images, keyed by tile ID + byte count, so redraws don't decode again.
-    @ObservationIgnored private var imageCache: [String: CGImage] = [:]
+    @ObservationIgnored private let photos = TilePhotoCache()
     #if os(iOS)
     @ObservationIgnored private let haptic = UIImpactFeedbackGenerator(style: .light)
     #endif
@@ -290,50 +279,16 @@ final class AppModel {
         // main actor; anything this run makes from now on is newer than `started` and stays.
         let started = Date.now
         Task.detached(priority: .utility) { HumTemporaryFiles.cleanUpAtLaunch(startedAt: started) }
-    }
-
-    /// Finishes first-run setup with the parent's choice.
-    /// `legacyStarter` is Hum 1.0's starter: only tests and UI tests use it, as sample data.
-    enum StartChoice { case starter, legacyStarter, empty(rows: Int, columns: Int) }
-
-    func finishFirstRun(_ choice: StartChoice) {
-        switch choice {
-        case .starter:
-            try? loadStarterBoard()
-        case .legacyStarter:
-            try? loadStarterBoard(from: StarterBoard.legacyURL)
-        case .empty(let rows, let columns):
-            if ((try? context.fetchCount(FetchDescriptor<Board>())) ?? 0) == 0 {
-                store.createBoard(name: String(localized: "Home"), rows: rows, columns: columns)
-            }
+        // Old speech files, once the phrases on Home and the boards it opens have loaded (so they count as used).
+        Task { [speech] in
+            try? await Task.sleep(for: .seconds(30))
+            await speech.waitUntilIdle()
+            let clips = speech.cache
+            Task.detached(priority: .background) { clips.prune() }
         }
-        settings.hasCompletedSetup = true
-        needsFirstRun = false
-        store.clearUndo()
-        goHome()
     }
 
-    /// Setup started with "Import a setup" and the import finished: setup is done. The file's own Home
-    /// is Home, because nothing was made before it.
-    func finishFirstRunAfterImport() {
-        settings.hasCompletedSetup = true
-        needsFirstRun = false
-        store.clearUndo()
-        lastImport = nil
-        goHome()
-    }
-
-    /// The starter ships as `starter.hum` (and `starter.<language>.hum` for languages that have their own)
-    /// and loads through the normal import path, pictures included.
-    func loadStarterBoard(from url: URL? = StarterBoard.url) throws {
-        guard let url else { return }
-        let loaded = try HumConfigLoader.load(try Data(contentsOf: url))
-        let existing = ConfigBridge.export(boards: store.boards()).document
-        let plan = MergePlanner.plan(existing: existing, incoming: loaded.document, mode: .merge)
-        try ConfigBridge.apply(plan, media: loaded.media, in: context)
-        if let s = loaded.document.settings { settings.apply(s) }
-        applySpeechSettings()
-    }
+    // MARK: Voice
 
     @ObservationIgnored private var voicesObserver: NSObjectProtocol?
 
@@ -387,12 +342,18 @@ final class AppModel {
     private(set) var boardPath: [UUID] = []
     var canGoBack: Bool { !boardPath.isEmpty }
 
+    /// The Home board, or the oldest board if none is marked as Home.
     var homeBoardID: UUID? {
-        let boards = (try? context.fetch(FetchDescriptor<Board>())) ?? []
-        return (boards.first(where: \.isHome) ?? boards.sorted { $0.createdAt < $1.createdAt }.first)?.id
+        var home = FetchDescriptor<Board>(predicate: #Predicate { $0.isHome })
+        home.fetchLimit = 1
+        if let board = try? context.fetch(home).first { return board.id }
+        var oldest = FetchDescriptor<Board>(sortBy: [SortDescriptor(\.createdAt)])
+        oldest.fetchLimit = 1
+        return try? context.fetch(oldest).first?.id
     }
 
     func goHome() {
+        repairConflictsIfWaiting()
         boardPath = []
         show(boardID: homeBoardID)
     }
@@ -421,6 +382,7 @@ final class AppModel {
     func show(boardID: UUID?) {
         currentBoardID = boardID
         rebuildSnapshot()
+        speech.wake()  // the next tap probably speaks
     }
 
     // MARK: Taps
@@ -446,7 +408,10 @@ final class AppModel {
         }
     }
 
-    func noteTouch() { lastTouch = .now }
+    func noteTouch() {
+        lastTouch = .now
+        speech.wake()
+    }
 
     /// The child tapped a word the "What's this?" camera guessed. It speaks and goes into history like a
     /// tile, but it isn't a tile: no board, sentence strip or folder changes.
@@ -556,6 +521,8 @@ final class AppModel {
 
     /// Rebuilds the snapshot now (navigation, leaving parent mode).
     func rebuildSnapshot() {
+        repairConflictsIfWaiting()
+        linkedPrerender?.cancel()
         guard let id = currentBoardID,
               let board = fetchBoard(id) else {
             // The board was deleted (e.g. "Replace everything" on another device): go Home instead of
@@ -568,25 +535,42 @@ final class AppModel {
             }
             return
         }
-        let allBoardIDs = Set(((try? context.fetch(FetchDescriptor<Board>())) ?? []).map(\.id))
+        // Read the tiles once: SwiftData can go back to the store every time a board is asked for them.
+        let tiles = board.placedTiles.filter { !$0.isHidden }
+        let linkedIDs = existingBoards(Set(tiles.compactMap(\.linkedBoardID)))
+        let images = photos.images(for: tiles)
         let (rows, columns) = (board.rows, board.columns)
         var cells = [[BoardSnapshot.Cell?]](repeating: [BoardSnapshot.Cell?](repeating: nil, count: columns), count: rows)
         var recordings: [(id: String, data: Data)] = []
-        for tile in board.placedTiles where !tile.isHidden {
-            guard let r = tile.row, let c = tile.column, r < rows, c < columns, cells[r][c] == nil else { continue }
-            let key = tile.audioData.map { Self.recordingKey(tile.id, $0) }
-            if let key, let audio = tile.audioData { recordings.append((key, audio)) }
+        for (tile, image) in zip(tiles, images) {
+            guard let r = tile.row, let c = tile.column, r >= 0, c >= 0, r < rows, c < columns, cells[r][c] == nil else { continue }
+            var key: String?
+            if let audio = tile.audioData {
+                let recording = (id: Self.recordingKey(tile.id, audio), data: audio)
+                key = recording.id
+                recordings.append(recording)
+            }
             cells[r][c] = BoardSnapshot.Cell(
                 id: tile.id, label: tile.label, spokenText: tile.spokenText, function: tile.function,
-                colorHex: tile.colorHex, symbol: tile.symbol, image: image(for: tile),
+                colorHex: tile.colorHex, symbol: tile.symbol, image: image,
                 linkedBoardID: tile.linkedBoardID,
-                linkedBoardExists: tile.linkedBoardID.map(allBoardIDs.contains) ?? false,
+                linkedBoardExists: tile.linkedBoardID.map(linkedIDs.contains) ?? false,
                 recordingKey: key)
         }
         snapshot = BoardSnapshot(boardID: board.id, name: board.name, rows: rows, columns: columns, isHome: board.isHome,
                                  cells: cells)
-        speech.prepareRecordings(recordings)
-        prerender(board)
+        speech.prepareRecordings(recordings, onScreen: true)
+        // This board's phrases first, then the boards one link away.
+        let phrases = tiles.map(\.spokenText)
+        speech.prepare(phrases)
+        prerenderLinkedBoards(linkedIDs, after: phrases)
+    }
+
+    /// Which of these boards exist (a link to a deleted board does nothing).
+    private func existingBoards(_ ids: Set<UUID>) -> Set<UUID> {
+        guard !ids.isEmpty else { return [] }
+        let found = try? context.fetch(FetchDescriptor<Board>(predicate: #Predicate { ids.contains($0.id) }))
+        return Set((found ?? []).map(\.id))
     }
 
     /// For changes that arrive from outside (sync, App Intents): wait until the child has not touched
@@ -602,15 +586,32 @@ final class AppModel {
         }
     }
 
-    /// Current board first, then the boards one link away.
-    private func prerender(_ board: Board) {
-        let tiles = board.placedTiles.filter { !$0.isHidden }
-        speech.prepare(tiles.map(\.spokenText))
-        for linkID in Set(tiles.compactMap(\.linkedBoardID)) {
-            if let linked = fetchBoard(linkID) {
-                speech.prepare(linked.placedTiles.filter { !$0.isHidden }.map(\.spokenText))
+    /// Reading the linked boards of the board on screen. The next rebuild cancels it.
+    @ObservationIgnored private var linkedPrerender: Task<Void, Never>?
+
+    /// Gets the phrases on linked boards ready. Reading a dozen boards at once would hold up the board the
+    /// child just opened, so it reads one at a time, with pauses for drawing and taps.
+    private func prerenderLinkedBoards(_ ids: Set<UUID>, after current: [String]) {
+        guard !ids.isEmpty else { return }
+        let boardID = currentBoardID
+        linkedPrerender = Task {
+            var linked: [String] = []
+            for id in ids {
+                try? await Task.sleep(for: .milliseconds(10))
+                guard !Task.isCancelled, currentBoardID == boardID else { return }  // the child has moved on
+                linked += visiblePhrases(onBoard: id)
             }
+            // The speech service takes the first `prepare` of a turn as the board on screen, so name that
+            // one again. No `await` between these two.
+            speech.prepare(current)
+            speech.prepare(linked)
         }
+    }
+
+    /// Only the words leave this function: a tile kept during a pause could be deleted meanwhile, and
+    /// reading a deleted tile crashes SwiftData.
+    private func visiblePhrases(onBoard id: UUID) -> [String] {
+        fetchBoard(id)?.placedTiles.filter { !$0.isHidden }.map(\.spokenText) ?? []
     }
 
     func fetchBoard(_ id: UUID) -> Board? {
@@ -619,10 +620,17 @@ final class AppModel {
         return try? context.fetch(descriptor).first
     }
 
-    /// Tile ID + size + a cheap content hash, so a new recording never plays the old one.
+    /// Tile ID + size + a hash of the whole recording, so a new recording never plays the old one.
+    /// It hashes 8 bytes at a time (FNV-1a), which takes microseconds for a phrase.
     static func recordingKey(_ id: UUID, _ data: Data) -> String {
         var hash: UInt64 = 1469598103934665603
-        for byte in data.prefix(4096) { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
+        data.withUnsafeBytes { bytes in
+            let words = bytes.count / 8
+            for i in 0..<words {
+                hash = (hash ^ bytes.loadUnaligned(fromByteOffset: i * 8, as: UInt64.self)) &* 1099511628211
+            }
+            for byte in bytes[(words * 8)...] { hash = (hash ^ UInt64(byte)) &* 1099511628211 }
+        }
         return "\(id.uuidString)-\(data.count)-\(hash)"
     }
 
@@ -644,24 +652,4 @@ final class AppModel {
     }
 
     func clearStrip() { strip.removeAll() }
-
-    /// Decodes a tile photo at display size (≤ 512 px) once and caches it.
-    private func image(for tile: Tile) -> CGImage? {
-        guard let data = tile.imageData else { return nil }
-        let key = "\(tile.id)-\(data.count)"
-        if let cached = imageCache[key] { return cached }
-        let source = CGImageSourceCreateWithData(data as CFData, nil)
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: 512,
-        ]
-        var image = source.flatMap { CGImageSourceCreateThumbnailAtIndex($0, 0, options as CFDictionary) }
-        #if os(macOS)
-        // An SVG still waiting to be converted (see `ImportService.renderImportedSVGs`).
-        if image == nil, ImageProcessing.isSVG(data) { image = ImageProcessing.rasterizeSVG(data) }
-        #endif
-        imageCache[key] = image
-        return image
-    }
 }

@@ -13,7 +13,8 @@ struct WordFinderView: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
-    @State private var finder: WordFinder?
+    /// The finder, being made in the background since the sheet opened. A search waits for it.
+    @State private var finderTask: Task<WordFinder, Never>?
     @State private var query = ""
     @State private var results: [WordFinder.Result] = []
     /// The query `results` belong to, so "Nothing found" never flashes while a search is still running.
@@ -67,15 +68,18 @@ struct WordFinderView: View {
         .frame(minWidth: 420, minHeight: 480)
         #endif
         .onAppear {
-            finder = WordFinder(boards: model.store.boards())
+            let source = WordFinder.copy(from: model.store)
+            finderTask = Task.detached(priority: .userInitiated) { WordFinder(source) }
             focused = true
         }
         .task(id: query) {
-            guard let finder else { return }
+            guard let finderTask else { return }
             // A short pause so related matches aren't worked out for every letter typed.
             try? await Task.sleep(for: .milliseconds(150))
             guard !Task.isCancelled else { return }
             let text = query
+            let finder = await finderTask.value
+            guard !Task.isCancelled else { return }
             let found = await Task.detached(priority: .userInitiated) { finder.search(text) }.value
             guard !Task.isCancelled else { return }
             // The child can only follow a way that starts at Home.

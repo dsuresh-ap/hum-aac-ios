@@ -38,131 +38,16 @@ struct SetupSharingView: View {
     var body: some View {
         NavigationStack {
             Form {
-                Section {
-                    Button("Send with AirDrop…", systemImage: "square.and.arrow.up", action: sendWithAirDrop)
-                        .disabled(airDropTask != nil)
-                        .accessibilityIdentifier("sendAirDrop")
-                    if airDropTask != nil {
-                        HStack(spacing: 8) {
-                            ProgressView().controlSize(.small)
-                            Text("Preparing your boards…").foregroundStyle(.secondary)
-                                .accessibilityIdentifier("airDropPreparing")
-                            Spacer()
-                            Button("Cancel", role: .cancel) {
-                                airDropTask?.cancel()
-                                airDropTask = nil
-                            }
-                            .buttonStyle(.borderless)  // its own button, not the whole row
-                            .accessibilityIdentifier("airDropCancel")
-                        }
-                    }
-                    NavigationLink {
-                        NearbySendView()
-                    } label: {
-                        Label("Send to a nearby device", systemImage: "dot.radiowaves.up.forward")
-                    }
-                    .accessibilityIdentifier("sendNearby")
-                    NavigationLink {
-                        NearbyReceiveView()
-                    } label: {
-                        Label("Receive from a nearby device", systemImage: "square.and.arrow.down")
-                    }
-                    .accessibilityIdentifier("receiveNearby")
-                } header: {
-                    Text("Send to your other devices")
-                } footer: {
-                    Text("Sends all your boards to an iPad, iPhone or Mac near you. To send without AirDrop, first open “Receive from a nearby device” in Hum on the other device. Nothing goes through the internet.")
-                }
-
-                Section {
-                    Button("Export all boards…", systemImage: "square.and.arrow.up") { export(boardID: nil) }
-                        .accessibilityIdentifier("exportAll")
-                        .disabled(preparingExport)
-                    if let id = model.editingBoardID, let board = model.fetchBoard(id) {
-                        // Not "square.and.arrow.up.on.square": on macOS 27 that symbol sits low and cuts off
-                        // the bottom of the button.
-                        Button("Export “\(board.name)” only…", systemImage: "square.and.arrow.up") { export(boardID: id, name: board.name) }
-                            .disabled(preparingExport)
-                    }
-                    if preparingExport {
-                        HStack(spacing: 8) {
-                            ProgressView().controlSize(.small)
-                            Text("Preparing your boards…").foregroundStyle(.secondary)
-                        }
-                        .accessibilityElement(children: .combine)
-                    }
-                } header: {
-                    Text("Move boards to another device")
-                } footer: {
-                    #if os(iOS)
-                    Text("Makes a Hum file with your boards and photos. You can AirDrop it, send it, or save it to Files, iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
-                    #else
-                    Text("Saves a Hum file with your boards and photos. You can AirDrop it, or put it in iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
-                    #endif
-                }
-
-                Section {
-                    Toggle("Sync with iCloud", isOn: Binding(
-                        get: { model.settings.iCloudSyncEnabled },
-                        set: { model.setICloudSync($0) }))
-                    if model.settings.iCloudSyncEnabled {
-                        SyncStatusRows()
-                    }
-                } header: {
-                    Text("Keep devices in sync")
-                } footer: {
-                    Text("Your boards are stored in your own iCloud. We never see them. Turn this on for each iPad, iPhone or Mac that should share boards. Tiles never move on their own when changes arrive from another device.")
-                }
-
-                Section {
-                    Button("Import boards from a file…", systemImage: "square.and.arrow.down") { showImporter = true }
-                        .accessibilityIdentifier("importSetup")
-                    #if os(macOS)
-                    Text("You can also drag a Hum file onto this window.")
-                        .font(.footnote).foregroundStyle(.secondary)
-                    #endif
-                } footer: {
-                    Text("You'll see what changes before anything happens. Tiles already on your boards never move.")
-                }
-
-                Section {
-                    LabeledContent("Backups") {
-                        if backups.count == 0 {
-                            Text("None")
-                        } else {
-                            Text(verbatim: "\(backups.count) · \(backups.bytes.formatted(.byteCount(style: .file)))")
-                        }
-                    }
-                    .accessibilityIdentifier("backupsSummary")
-                    Button("Delete backups", systemImage: "trash", role: .destructive) { confirmDeleteBackups = true }
-                        .disabled(backups.count == 0)
-                        .accessibilityIdentifier("deleteBackups")
-                } footer: {
-                    Text("Before “Replace everything”, Hum saves a backup of your boards on this device. It keeps the \(ImportService.backupsToKeep) newest backups.")
-                }
-                .confirmationDialog("Delete all backups?", isPresented: $confirmDeleteBackups, titleVisibility: .visible) {
-                    Button("Delete", role: .destructive, action: deleteBackups)
-                    Button("Cancel", role: .cancel) {}
-                } message: {
-                    Text("You can't undo this.")
-                }
-
+                nearbySection
+                exportSection
+                ICloudSyncSection()
+                importSection
+                backupsSection
                 // Hidden entirely on devices without Apple Intelligence.
                 if AIHelper.isSupportedOnThisDevice {
-                    Section {
-                        Button("Help me set up", systemImage: "sparkles") { showAI = true }
-                    } footer: {
-                        Text("Describe what your child needs, or paste phrases they say. Hum suggests tiles for you to preview. This stays off until you turn it on.")
-                    }
+                    aiHelperSection
                 }
-
-                Section {
-                    Button("Make boards with an AI assistant", systemImage: "doc.text") {
-                        openURL(HumLinks.configGuide)
-                    }
-                } footer: {
-                    Text("How Hum files are written is public, so you or an AI assistant can write boards on a computer and import them here. The guide opens in your web browser.")
-                }
+                configGuideSection
             }
             .formStyle(.grouped)
             .navigationTitle("Share & sync")
@@ -181,12 +66,12 @@ struct SetupSharingView: View {
             }
             #endif
             .fileExporter(isPresented: $showExporter, document: exportDocument, contentType: .humPackage, defaultFilename: exportName) { result in
-                if case .failure(let error) = result { errorMessage = error.localizedDescription }
+                if case .failure(let error) = result { errorMessage = friendlyMessage(for: error) }
             }
             .fileImporter(isPresented: $showImporter, allowedContentTypes: [.humPackage, .json, .zip]) { result in
                 switch result {
                 case .success(let url): model.requestImport(url: url)
-                case .failure(let error): errorMessage = error.localizedDescription
+                case .failure(let error): errorMessage = friendlyMessage(for: error)
                 }
             }
             .alert("Something went wrong", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
@@ -203,6 +88,138 @@ struct SetupSharingView: View {
         .onDisappear { model.importHostedBySheet = false }
     }
 
+    // MARK: Sections
+
+    /// AirDrop, or straight to Hum on another device in the room.
+    private var nearbySection: some View {
+        Section {
+            Button("Send with AirDrop…", systemImage: "square.and.arrow.up", action: sendWithAirDrop)
+                .disabled(airDropTask != nil)
+                .accessibilityIdentifier("sendAirDrop")
+            if airDropTask != nil {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Preparing your boards…").foregroundStyle(.secondary)
+                        .accessibilityIdentifier("airDropPreparing")
+                    Spacer()
+                    Button("Cancel", role: .cancel) {
+                        airDropTask?.cancel()
+                        airDropTask = nil
+                    }
+                    .buttonStyle(.borderless)  // its own button, not the whole row
+                    .accessibilityIdentifier("airDropCancel")
+                }
+            }
+            NavigationLink {
+                NearbySendView()
+            } label: {
+                Label("Send to a nearby device", systemImage: "dot.radiowaves.up.forward")
+            }
+            .accessibilityIdentifier("sendNearby")
+            NavigationLink {
+                NearbyReceiveView()
+            } label: {
+                Label("Receive from a nearby device", systemImage: "square.and.arrow.down")
+            }
+            .accessibilityIdentifier("receiveNearby")
+        } header: {
+            Text("Send to your other devices")
+        } footer: {
+            Text("Sends all your boards to an iPad, iPhone or Mac near you. To send without AirDrop, first open “Receive from a nearby device” in Hum on the other device. Nothing goes through the internet.")
+        }
+    }
+
+    /// All the boards, or only the one being edited, as a Hum file.
+    private var exportSection: some View {
+        Section {
+            Button("Export all boards…", systemImage: "square.and.arrow.up") { export(boardID: nil) }
+                .accessibilityIdentifier("exportAll")
+                .disabled(preparingExport)
+            if let id = model.editingBoardID, let board = model.fetchBoard(id) {
+                // Not "square.and.arrow.up.on.square": on macOS 27 that symbol sits low and cuts off
+                // the bottom of the button.
+                Button("Export “\(board.name)” only…", systemImage: "square.and.arrow.up") { export(boardID: id, name: board.name) }
+                    .disabled(preparingExport)
+            }
+            if preparingExport {
+                HStack(spacing: 8) {
+                    ProgressView().controlSize(.small)
+                    Text("Preparing your boards…").foregroundStyle(.secondary)
+                }
+                .accessibilityElement(children: .combine)
+            }
+        } header: {
+            Text("Move boards to another device")
+        } footer: {
+            #if os(iOS)
+            Text("Makes a Hum file with your boards and photos. You can AirDrop it, send it, or save it to Files, iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
+            #else
+            Text("Saves a Hum file with your boards and photos. You can AirDrop it, or put it in iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
+            #endif
+        }
+    }
+
+    /// Reads a Hum file; the preview shows what would change first.
+    private var importSection: some View {
+        Section {
+            Button("Import boards from a file…", systemImage: "square.and.arrow.down") { showImporter = true }
+                .accessibilityIdentifier("importSetup")
+            #if os(macOS)
+            Text("You can also drag a Hum file onto this window.")
+                .font(.footnote).foregroundStyle(.secondary)
+            #endif
+        } footer: {
+            Text("You'll see what changes before anything happens. Tiles already on your boards never move.")
+        }
+    }
+
+    /// The backups made before "Replace everything", and a way to delete them.
+    private var backupsSection: some View {
+        Section {
+            LabeledContent("Backups") {
+                if backups.count == 0 {
+                    Text("None")
+                } else {
+                    Text(verbatim: "\(backups.count) · \(backups.bytes.formatted(.byteCount(style: .file)))")
+                }
+            }
+            .accessibilityIdentifier("backupsSummary")
+            Button("Delete backups", systemImage: "trash", role: .destructive) { confirmDeleteBackups = true }
+                .disabled(backups.count == 0)
+                .accessibilityIdentifier("deleteBackups")
+        } footer: {
+            Text("Before “Replace everything”, Hum saves a backup of your boards on this device. It keeps the \(ImportService.backupsToKeep) newest backups.")
+        }
+        .confirmationDialog("Delete all backups?", isPresented: $confirmDeleteBackups, titleVisibility: .visible) {
+            Button("Delete", role: .destructive, action: deleteBackups)
+            Button("Cancel", role: .cancel) {}
+        } message: {
+            Text("You can't undo this.")
+        }
+    }
+
+    /// The AI helper, which opens as its own sheet.
+    private var aiHelperSection: some View {
+        Section {
+            Button("Help me set up", systemImage: "sparkles") { showAI = true }
+        } footer: {
+            Text("Describe what your child needs, or paste phrases they say. Hum suggests tiles for you to preview. This stays off until you turn it on.")
+        }
+    }
+
+    /// The public guide to how Hum files are written.
+    private var configGuideSection: some View {
+        Section {
+            Button("Make boards with an AI assistant", systemImage: "doc.text") {
+                openURL(HumLinks.configGuide)
+            }
+        } footer: {
+            Text("How Hum files are written is public, so you or an AI assistant can write boards on a computer and import them here. The guide opens in your web browser.")
+        }
+    }
+
+    // MARK: Actions
+
     private func refreshBackups() async {
         backups = await Task.detached(priority: .utility) { ImportService.backupsSummary() }.value
     }
@@ -213,7 +230,7 @@ struct SetupSharingView: View {
             do {
                 try await Task.detached(priority: .userInitiated) { try ImportService.deleteBackups() }.value
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = friendlyMessage(for: error)
             }
             await refreshBackups()
         }
@@ -243,7 +260,7 @@ struct SetupSharingView: View {
                 #endif
             } catch is CancellationError {
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = friendlyMessage(for: error)
             }
         }
     }
@@ -268,98 +285,29 @@ struct SetupSharingView: View {
                 showExporter = true
                 #endif
             } catch {
-                errorMessage = error.localizedDescription
+                errorMessage = friendlyMessage(for: error)
             }
         }
     }
 }
 
-/// An export written to a temporary folder for the share sheet, under its real name
-/// ("Hum setup 2026-10-12.hum"), so AirDrop and Messages show that name and Hum opens it on arrival.
-nonisolated struct SharedFile: Identifiable, Sendable {
-    let url: URL
-    var id: URL { url }
+/// Turns iCloud sync on or off, and shows how it's going.
+private struct ICloudSyncSection: View {
+    @Environment(AppModel.self) private var model
 
-    init(data: Data, name: String, in directory: URL = HumTemporaryFiles.directory) throws {
-        let folder = try HumTemporaryFiles.makeFolder(prefix: HumTemporaryFiles.exportPrefix, in: directory)
-        url = folder.appendingPathComponent(name)
-        do {
-            try data.write(to: url, options: .atomic)
-        } catch {
-            try? FileManager.default.removeItem(at: folder)
-            throw error
+    var body: some View {
+        Section {
+            Toggle("Sync with iCloud", isOn: Binding(
+                get: { model.settings.iCloudSyncEnabled },
+                set: { model.setICloudSync($0) }))
+            if model.settings.iCloudSyncEnabled {
+                SyncStatusRows()
+            }
+        } header: {
+            Text("Keep devices in sync")
+        } footer: {
+            Text("Your boards are stored in your own iCloud. We never see them. Turn this on for each iPad, iPhone or Mac that should share boards. Tiles never move on their own when changes arrive from another device.")
         }
-    }
-
-    /// Writes it off the main actor (a big setup takes a moment).
-    static func write(_ data: Data, name: String) async throws -> SharedFile {
-        try await Task.detached(priority: .userInitiated) { try SharedFile(data: data, name: name) }.value
-    }
-
-    /// Deletes the temporary copy once the share sheet has closed.
-    func remove() {
-        try? FileManager.default.removeItem(at: url.deletingLastPathComponent())
-    }
-}
-
-#if os(iOS)
-
-/// The system share sheet for one file. `finished` runs when sharing ends, sent or cancelled.
-struct ShareSheet: UIViewControllerRepresentable {
-    let url: URL
-    var finished: () -> Void = {}
-
-    func makeUIViewController(context: Context) -> UIActivityViewController {
-        let controller = UIActivityViewController(activityItems: [url], applicationActivities: nil)
-        let finished = finished
-        controller.completionWithItemsHandler = { _, _, _, _ in finished() }
-        return controller
-    }
-
-    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
-}
-#endif
-
-#if os(macOS)
-/// AirDrop on the Mac for one exported file, which is deleted when AirDrop ends (sent, failed or
-/// cancelled). AppKit calls the delegate on the main thread.
-final class MacAirDrop: NSObject, NSSharingServiceDelegate {
-    private let file: SharedFile
-    private let service: NSSharingService
-
-    init?(file: SharedFile) {
-        guard let service = NSSharingService(named: .sendViaAirDrop), service.canPerform(withItems: [file.url]) else { return nil }
-        self.file = file
-        self.service = service
-        super.init()
-        service.delegate = self
-    }
-
-    func start() { service.perform(withItems: [file.url]) }
-
-    nonisolated func sharingService(_ sharingService: NSSharingService, didShareItems items: [Any]) {
-        file.remove()
-    }
-
-    nonisolated func sharingService(_ sharingService: NSSharingService, didFailToShareItems items: [Any], error: Error) {
-        file.remove()
-    }
-}
-#endif
-
-/// Wraps `.hum` bytes for `fileExporter` (Mac).
-nonisolated struct HumFileDocument: FileDocument {
-    static let readableContentTypes: [UTType] = [.humPackage]
-    var data: Data
-
-    init(data: Data) { self.data = data }
-
-    init(configuration: ReadConfiguration) throws {
-        data = configuration.file.regularFileContents ?? Data()
-    }
-
-    func fileWrapper(configuration: WriteConfiguration) throws -> FileWrapper {
-        FileWrapper(regularFileWithContents: data)
     }
 }
 

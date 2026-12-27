@@ -5,7 +5,8 @@ import Foundation
 import Observation
 
 /// Measures tap-to-sound latency on real devices. Kept in memory only; nothing in the app shows it since
-/// the developer screen was removed (BUGS.md, HUM-022).
+/// the developer screen was removed (BUGS.md, HUM-022). So it's off unless a developer sets `isMeasuring`:
+/// waiting for the render thread's stamp wakes the processor a few times after every tap.
 ///
 /// latency = (render cycle that started the clip − touch time) + one I/O buffer + output latency.
 /// Only the last 200 samples are kept, in memory. Nothing is stored or sent anywhere; this is not analytics.
@@ -18,8 +19,8 @@ final class LatencyProbe {
         let cached: Bool
     }
 
+    @ObservationIgnored var isMeasuring = false
     private(set) var samples: [Sample] = []
-    @ObservationIgnored private var uncachedCount = 0
     private(set) var uncachedTaps = 0
 
     private static let timebase: mach_timebase_info_data_t = {
@@ -33,6 +34,7 @@ final class LatencyProbe {
     }
 
     func track(token: UInt64, tapTime: UInt64, sampler: VoiceSampler, outputLatency: TimeInterval, cached: Bool) {
+        guard isMeasuring else { return }
         Task { @MainActor in
             // Poll briefly for the render thread's stamp (it arrives within a few milliseconds).
             for _ in 0..<50 {
@@ -47,7 +49,7 @@ final class LatencyProbe {
         }
     }
 
-    func recordUncached(tapTime: UInt64) {
+    func recordUncached() {
         uncachedTaps += 1
     }
 

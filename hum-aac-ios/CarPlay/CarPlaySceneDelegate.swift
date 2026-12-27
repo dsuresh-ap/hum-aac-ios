@@ -5,7 +5,6 @@
 import CarPlay
 import SwiftData
 import CoreData
-import ImageIO
 
 /// Hum on a car's screen. Each car board (CarBoard.swift) is a tab with a grid of up to 8 tiles; a
 /// folder tile on a tab opens its folder. Until boards are chosen in Settings, a message says so. Tapping a tile says its phrase through the car's speakers.
@@ -301,7 +300,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         model.speech.prepare(tiles.map(\.spokenText).filter { !$0.isEmpty })
         model.speech.prepareRecordings(tiles.compactMap { tile in
             tile.audioData.map { (AppModel.recordingKey(tile.id, $0), $0) }
-        })
+        }, onScreen: false)
     }
 
     // MARK: Show
@@ -418,7 +417,7 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
             side = 60
         }
         let size = CGSize(width: side, height: side)
-        if let data = tile.imageData, let photo = Self.decode(data, maxPixels: Int(side * scale)) {
+        if let data = tile.imageData, let photo = ImageProcessing.thumbnail(data, maxPixels: Int(side * scale)) {
             return UIImage(cgImage: photo, scale: scale, orientation: .up)
         }
         let format = UIGraphicsImageRendererFormat()
@@ -433,16 +432,6 @@ final class CarPlaySceneDelegate: UIResponder, CPTemplateApplicationSceneDelegat
         }
         if tile.linkedBoardID != nil { return UIImage(systemName: "folder.fill") ?? UIImage() }
         return UIImage(systemName: "text.bubble.fill") ?? UIImage()
-    }
-
-    private static func decode(_ data: Data, maxPixels: Int) -> CGImage? {
-        guard let source = CGImageSourceCreateWithData(data as CFData, nil) else { return nil }
-        let options: [CFString: Any] = [
-            kCGImageSourceCreateThumbnailFromImageAlways: true,
-            kCGImageSourceCreateThumbnailWithTransform: true,
-            kCGImageSourceThumbnailMaxPixelSize: maxPixels,
-        ]
-        return CGImageSourceCreateThumbnailAtIndex(source, 0, options as CFDictionary)
     }
 }
 #endif

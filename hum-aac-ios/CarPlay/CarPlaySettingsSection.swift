@@ -30,8 +30,7 @@ struct CarPlaySettingsSection: View {
     /// Boards that could still be added, Home first, then A→Z, like the board list.
     private var addable: [Board] {
         let picked = Set(model.settings.carBoardIDs)
-        return boards.filter { !picked.contains($0.id) }
-            .sorted { ($0.isHome ? 0 : 1, $0.name.lowercased()) < ($1.isHome ? 0 : 1, $1.name.lowercased()) }
+        return boards.filter { !picked.contains($0.id) }.homeFirst()
     }
 
     private var openable: Set<UUID> { Set(boards.filter { !CarBoard.tiles(on: $0).isEmpty }.map(\.id)) }

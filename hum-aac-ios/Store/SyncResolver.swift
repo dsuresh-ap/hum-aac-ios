@@ -35,8 +35,23 @@ enum SyncResolver {
         var report = Report()
         let boards = (try? context.fetch(FetchDescriptor<Board>())) ?? []
         let tiles = (try? context.fetch(FetchDescriptor<Tile>())) ?? []
+        // Keep every tile alive to the end. The context lets go of tiles nobody holds, and `board.tiles`
+        // would then load them all again, pictures included, one board at a time.
+        defer { withExtendedLifetime(tiles) {} }
 
-        // 1. Duplicates by stable id.
+        removeDuplicates(boards, tiles, in: context, report: &report)
+        var liveBoards = ((try? context.fetch(FetchDescriptor<Board>())) ?? []).filter { !$0.isDeleted }
+        keepOneHome(liveBoards, in: context, report: &report)
+        liveBoards.removeAll { $0.isDeleted }
+
+        keepOneTilePerSpot(liveBoards, report: &report)
+
+        if !report.isEmpty { try? context.save() }
+        return report
+    }
+
+    /// 1. Duplicates by stable id.
+    private static func removeDuplicates(_ boards: [Board], _ tiles: [Tile], in context: ModelContext, report: inout Report) {
         for group in Dictionary(grouping: boards, by: \.id).values where group.count > 1 {
             let sorted = group.sorted(by: older)
             guard let kept = sorted.first else { continue }
@@ -53,19 +68,20 @@ enum SyncResolver {
                 report.removedDuplicates += 1
             }
         }
+    }
 
-        // 2. One Home.
-        var liveBoards = ((try? context.fetch(FetchDescriptor<Board>())) ?? []).filter { !$0.isDeleted }
-        let homes = liveBoards.filter(\.isHome).sorted(by: preferredHome)
+    /// 2. One Home. Can delete some of `boards` (untouched starter boards).
+    private static func keepOneHome(_ boards: [Board], in context: ModelContext, report: inout Report) {
+        let homes = boards.filter(\.isHome).sorted(by: preferredHome)
         for extra in homes.dropFirst() {
             extra.isHome = false
             report.fixedHomes += 1
             if StarterBoard.isUntouched(extra) {
                 // The starter's folders go too, if they're untouched and nothing else opens them.
                 let folderIDs = Set((extra.tiles ?? []).compactMap(\.linkedBoardID))
-                let otherLinks = Set(liveBoards.filter { $0 !== extra }.flatMap { $0.tiles ?? [] }
+                let otherLinks = Set(boards.filter { $0 !== extra }.flatMap { $0.tiles ?? [] }
                     .filter { !$0.isDeleted }.compactMap(\.linkedBoardID))
-                let folders = liveBoards.filter {
+                let folders = boards.filter {
                     folderIDs.contains($0.id) && !otherLinks.contains($0.id) && !$0.isHome && StarterBoard.isUntouched($0)
                 }
                 for board in [extra] + folders {
@@ -75,10 +91,11 @@ enum SyncResolver {
                 }
             }
         }
-        liveBoards.removeAll { $0.isDeleted }
+    }
 
-        // 3. One tile per spot. (No force-unwraps: this runs on data from other devices.)
-        for board in liveBoards {
+    /// 3. One tile per spot. (No force-unwraps: this runs on data from other devices.)
+    private static func keepOneTilePerSpot(_ boards: [Board], report: inout Report) {
+        for board in boards {
             var bySpot: [String: [Tile]] = [:]
             for tile in board.tiles ?? [] where !tile.isDeleted {
                 guard let row = tile.row, let column = tile.column else { continue }
@@ -104,9 +121,6 @@ enum SyncResolver {
                 }
             }
         }
-
-        if !report.isEmpty { try? context.save() }
-        return report
     }
 
     // Only synced values are compared, so every device makes the same choice.

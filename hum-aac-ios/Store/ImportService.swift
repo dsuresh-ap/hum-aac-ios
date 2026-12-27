@@ -245,24 +245,28 @@ struct ImportService {
     /// WebKit, so imported SVGs are converted to JPEG just after the import. It also runs at launch, which
     /// repairs SVGs saved by older builds of Hum or synced from another device. Not an undo step of its
     /// own: undoing the import removes these tiles anyway.
-    private static func liveTile(_ id: UUID, in context: ModelContext) -> Tile? {
-        var descriptor = FetchDescriptor<Tile>(predicate: #Predicate { $0.id == id })
-        descriptor.fetchLimit = 1
-        return (try? context.fetch(descriptor))?.first
-    }
-
     static func renderImportedSVGs(_ model: AppModel) async {
-        guard !model.isConvertingSVGs else { return }
+        guard !model.isConvertingSVGs else {
+            // An import finished while an earlier run was busy: that run looks once more at the end.
+            model.needsAnotherSVGCheck = true
+            return
+        }
         model.isConvertingSVGs = true
         defer { model.isConvertingSVGs = false }
-        let ids = ((try? model.context.fetch(FetchDescriptor<Tile>())) ?? [])
-            .filter { $0.imageData.map(ImageProcessing.isSVG) ?? false }.map(\.id)
+        repeat {
+            model.needsAnotherSVGCheck = false
+            await convertSVGs(model)
+        } while model.needsAnotherSVGCheck
+    }
+
+    private static func convertSVGs(_ model: AppModel) async {
+        let ids = await tilesWithSVGs(in: model.context)
         for (i, id) in ids.enumerated() {
             // Fetched again at every step: while a picture is drawn, an import or a synced change can
             // delete the tile, and reading a deleted tile's picture crashes SwiftData.
-            guard let svg = liveTile(id, in: model.context)?.imageData, ImageProcessing.isSVG(svg) else { continue }
+            guard let svg = model.store.liveTile(id)?.imageData, ImageProcessing.isSVG(svg) else { continue }
             let jpeg = await ImageProcessing.tileImageDataAllowingSVG(from: svg)
-            guard let tile = liveTile(id, in: model.context) else { continue }
+            guard let tile = model.store.liveTile(id) else { continue }
             // Saved at once and kept off the undo stack: Undo right after an import must undo the import.
             model.store.withoutUndo {
                 tile.imageData = jpeg  // nil if it can't be drawn: no picture beats a broken one
@@ -273,6 +277,21 @@ struct ImportService {
             await Task.yield()
         }
         if !ids.isEmpty { model.scheduleSnapshotRefresh() }
+    }
+
+    /// The IDs of the tiles whose picture is still an SVG. Every photo has to be loaded to see that, so
+    /// this takes a few tiles at a time and lets taps through in between: it runs just after launch.
+    private static func tilesWithSVGs(in context: ModelContext) async -> [UUID] {
+        let all = (try? context.fetchIdentifiers(FetchDescriptor<Tile>())) ?? []
+        var found: [UUID] = []
+        for start in stride(from: 0, to: all.count, by: 50) {
+            // Fetched here, not held across the pause: a tile can be deleted during it.
+            let batch = Array(all[start..<min(start + 50, all.count)])
+            let tiles = (try? context.fetch(FetchDescriptor<Tile>(predicate: #Predicate { batch.contains($0.persistentModelID) }))) ?? []
+            found += tiles.filter { $0.imageData.map(ImageProcessing.isSVG) ?? false }.map(\.id)
+            await Task.yield()
+        }
+        return found
     }
 
     // MARK: Suggested tiles

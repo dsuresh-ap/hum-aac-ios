@@ -94,6 +94,12 @@ struct MergePlannerTests {
         // Merging the same file again adds no second folder tile.
         let again = MergePlanner.plan(existing: plan.result, incoming: HumDocument(boards: [theirHome]), mode: .merge, name: "Express2")
         #expect(again.summary.newTiles == 0 && again.summary.homeFolderName == nil)
+        #expect(again.result == plan.result, "the folder keeps its name, so there's still one board called Home")
+        // Also after the parent renamed the folder.
+        var renamed = plan.result
+        renamed.boards[1].name = "Old boards"
+        let third = MergePlanner.plan(existing: renamed, incoming: HumDocument(boards: [theirHome]), mode: .merge)
+        #expect(third.result == renamed)
     }
 
     /// HUM-001: with a full Home, the folder tile waits in the "needs a spot" tray.
@@ -122,5 +128,63 @@ struct MergePlannerTests {
         #expect(plan.summary.movedTiles == 1)
         #expect(plan.summary.changedTiles == 0)
         #expect(plan.result == incoming)
+    }
+
+    /// Everything a file can change on a tile that is already there, and what it can't: its place, its
+    /// board, and a picture or recording the file doesn't have.
+    @Test func mergeUpdatesWhatATileSaysAndLooksLike() throws {
+        var mine = existing()
+        mine.boards[0].tiles[0].imageCredit = "Mine"
+        mine.boards[0].tiles[0].audio = "media/a.m4a"
+        mine.boards[0].tiles[0].extra = ["kept": .bool(true), "note": .string("old")]
+        let folder = UUID()
+        let theirs = HumTile(id: a, label: "no", spokenText: "No!", row: 1, column: 1, function: .regulation, color: "#112233",
+                             linkedBoardID: folder, hidden: true, symbol: "✋", imageCredit: "Theirs", extra: ["note": .string("new")])
+        // The file has the tile on another board: it is updated where it is, not added there.
+        let incoming = HumDocument(boards: [HumBoard(name: "Other", rows: 2, columns: 2, tiles: [theirs])])
+
+        let plan = MergePlanner.plan(existing: mine, incoming: incoming, mode: .merge)
+        #expect(plan.result.boards[0].tiles[0] == HumTile(
+            id: a, label: "no", spokenText: "No!", row: 0, column: 0, function: .regulation, color: "#112233",
+            linkedBoardID: folder, hidden: true, image: "media/a.jpg", audio: "media/a.m4a", symbol: "✋", imageCredit: "Mine",
+            extra: ["kept": .bool(true), "note": .string("new")]))
+        #expect(plan.result.boards[1].tiles.isEmpty)
+        #expect(plan.changedTileIDs == [a] && plan.newTileIDs.isEmpty)
+
+        // A new picture brings its own credit, even when that is none.
+        var pictured = incoming
+        pictured.boards[0].tiles[0].image = "media/new.jpg"
+        pictured.boards[0].tiles[0].imageCredit = nil
+        let tile = MergePlanner.plan(existing: mine, incoming: pictured, mode: .merge).result.boards[0].tiles[0]
+        #expect(tile.image == "media/new.jpg" && tile.imageCredit == nil)
+    }
+
+    @Test func mergeRenamesABoardAndKeepsItsUnknownFields() {
+        var mine = existing()
+        mine.boards[0].extra = ["kept": .bool(true), "note": .string("old")]
+        var incoming = existing()
+        incoming.boards[0].name = "Start"
+        incoming.boards[0].isHome = false
+        incoming.boards[0].extra = ["note": .string("new")]
+        incoming.settings = HumSettings(showLabels: false)
+        let result = MergePlanner.plan(existing: mine, incoming: incoming, mode: .merge).result
+        #expect(result.boards[0].name == "Start" && result.boards[0].isHome)
+        #expect(result.boards[0].extra == ["kept": .bool(true), "note": .string("new")])
+        #expect(result.settings == incoming.settings, "used only because the setup had none")
+        mine.settings = HumSettings(showLabels: true)
+        #expect(MergePlanner.plan(existing: mine, incoming: incoming, mode: .merge).result.settings == mine.settings)
+    }
+
+    @Test func replaceTellsNewChangedAndMovedApart() {
+        let foodID = UUID()
+        var mine = existing()
+        mine.boards.append(HumBoard(id: foodID, name: "Food", rows: 2, columns: 2))
+        var incoming = mine
+        incoming.boards[1].tiles = [incoming.boards[0].tiles.removeLast()]  // the same spot, on another board
+        incoming.boards[0].tiles[0].label = "stop it"
+        incoming.boards.append(HumBoard(name: "New", rows: 1, columns: 2, tiles: [HumTile(id: c, label: "up", spokenText: "Up!", row: 0, column: 0)]))
+        let plan = MergePlanner.plan(existing: mine, incoming: incoming, mode: .replace)
+        #expect(plan.summary.newBoards == 1 && plan.summary.movedTiles == 1 && plan.summary.removedTiles == 0)
+        #expect(plan.changedTileIDs == [a] && plan.newTileIDs == [c])
     }
 }

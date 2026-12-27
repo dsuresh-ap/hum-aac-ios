@@ -157,7 +157,7 @@ struct NearbySendView: View {
             prepareError = error.message
             preparing = false
         } catch {
-            prepareError = error.localizedDescription
+            prepareError = friendlyMessage(for: error)
             preparing = false
         }
     }

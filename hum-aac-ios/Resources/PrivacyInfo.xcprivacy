@@ -36,7 +36,8 @@
 			</array>
 		</dict>
 		<dict>
-			<!-- Creation dates of Hum's own temporary files, so launch deletes only ones left by an earlier run. -->
+			<!-- Creation dates of Hum's own temporary files, so launch deletes only ones left by an earlier run.
+			     Modification dates of Hum's saved speech files, so ones unused for a month are deleted. -->
 			<key>NSPrivacyAccessedAPIType</key>
 			<string>NSPrivacyAccessedAPICategoryFileTimestamp</string>
 			<key>NSPrivacyAccessedAPITypeReasons</key>

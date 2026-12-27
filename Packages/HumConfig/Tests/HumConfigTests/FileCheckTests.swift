@@ -57,7 +57,7 @@ struct FileCheckTests {
             {"id": "22222222-2222-2222-2222-222222222222", "label": "dog", "spokenText": "Dog!", "row": 0, "column": 0,
              "image": "media/dog.jpg"}
             """)).document
-        let loaded = try HumConfigLoader.load(ZipArchive.write([.init(path: "hum.json", data: try document.encodedJSON())]))
+        let loaded = try HumConfigLoader.load(try ZipArchive.write([.init(path: "hum.json", data: try document.encodedJSON())]))
         #expect(loaded.warnings.map(\.problem) == [.missingMedia(tile: "dog", path: "media/dog.jpg")])
     }
 

@@ -36,8 +36,7 @@ struct TileQuery: EntityStringQuery {
 
     @MainActor
     func entities(for identifiers: [UUID]) async throws -> [TileEntity] {
-        let wanted = Set(identifiers)
-        return try IntentStore.tiles(model.context).filter { wanted.contains($0.id) }.map(TileEntity.init)
+        try IntentStore.tiles(model.context, ids: identifiers).map(TileEntity.init)
     }
 
     @MainActor
@@ -148,8 +147,8 @@ enum IntentStore {
         return boards.filter(\.isHome) + boards.filter { !$0.isHome }
     }
 
-    static func tiles(_ context: ModelContext) throws -> [Tile] {
-        try context.fetch(FetchDescriptor<Tile>())
+    static func tiles(_ context: ModelContext, ids: [UUID]) throws -> [Tile] {
+        try context.fetch(FetchDescriptor<Tile>(predicate: #Predicate { ids.contains($0.id) }))
     }
 
     /// Tiles on a board that say something, in board order (Home first) and reading order.

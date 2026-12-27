@@ -50,6 +50,7 @@ public enum HumPackage {
 
     /// Writes a `.hum` zip. Only media referenced by the document is included, plus `CREDITS.txt` when
     /// a tile's picture has a credit (symbol licences ask for the credit to travel with the pictures).
+    /// Throws `HumConfigError.tooBigToExport` rather than make a file Hum couldn't open again.
     public static func write(_ document: HumDocument, media: [String: Data]) throws -> Data {
         var entries = [ZipArchive.Entry(path: jsonName, data: try document.encodedJSON())]
         if let credits = creditsText(for: document) {
@@ -59,7 +60,11 @@ public enum HumPackage {
         for path in referenced.sorted() where isSafe(path) {
             if let data = media[path] { entries.append(.init(path: path, data: data)) }
         }
-        return ZipArchive.write(entries)
+        do {
+            return try ZipArchive.write(entries)
+        } catch ZipArchive.WriteError.tooBig {
+            throw HumConfigError.tooBigToExport
+        }
     }
 
     /// One line per different credit, then a short note. Nil when no tile has a credit.

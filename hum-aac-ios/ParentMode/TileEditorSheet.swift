@@ -6,9 +6,6 @@ import SwiftData
 import PhotosUI
 import UniformTypeIdentifiers
 import HumConfig
-#if canImport(ImagePlayground)
-import ImagePlayground
-#endif
 
 /// Add or edit one tile (or a folder). The everyday fields come first:
 /// Picture → What it says → Label → Folder. Color, hide and delete wait under "More options".
@@ -151,28 +148,10 @@ struct TileEditorSheet: View {
                 Text("Its spot will be empty. Other tiles stay where they are. You can undo this.")
             }
             .onAppear(perform: load)
-            .onChange(of: photoItem) { _, item in
-                guard let item else { return }
-                Task {
-                    if let data = try? await item.loadTransferable(type: Data.self) {
-                        setPhoto(ImageProcessing.tileImageData(from: data))
-                    }
-                }
-            }
-            .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.image]) { result in
-                guard case .success(let url) = result else { return }
-                let access = url.startAccessingSecurityScopedResource()
-                defer { if access { url.stopAccessingSecurityScopedResource() } }
-                if let data = try? Data(contentsOf: url) { setPhoto(ImageProcessing.tileImageData(from: data)) }
-            }
+            .onChange(of: photoItem) { _, item in loadPhoto(item) }
+            .fileImporter(isPresented: $showFileImporter, allowedContentTypes: [.image], onCompletion: importPhotoFile)
             .sheet(item: $pickerSource) { source in
-                EmojiPickerView(selection: Binding(get: { shownSymbol }, set: {
-                    symbol = $0
-                    symbolTouched = true
-                    // A photo always wins over an emoji, so choosing an emoji means "use this instead".
-                    if source == .emoji { setPicture(nil) }
-                }),
-                                label: label, spokenText: spokenText,
+                EmojiPickerView(selection: pickedEmoji(from: source), label: label, spokenText: spokenText,
                                 onSymbol: { setPicture($0, credit: $1) },
                                 source: source)
             }
@@ -219,71 +198,8 @@ struct TileEditorSheet: View {
     private var pictureSection: some View {
         Section {
             HStack(alignment: .top, spacing: 16) {
-                Group {
-                    if let imageData, let image = PlatformImage.thumbnail(imageData, maxPixels: 300) {
-                        Image(decorative: image, scale: 1).resizable().scaledToFit()
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Theme.chrome)
-                    } else {
-                        Text(shownSymbol.isEmpty ? "📷" : shownSymbol).font(.system(size: 44))
-                            .frame(maxWidth: .infinity, maxHeight: .infinity)
-                            .background(Theme.chrome)
-                    }
-                }
-                .frame(width: 96, height: 96)
-                .clipShape(.rect(cornerRadius: 14))
-                .dropDestination(for: ImagePayload.self) { items, _ in
-                    guard let data = items.first?.data, let processed = ImageProcessing.tileImageData(from: data) else { return false }
-                    setPhoto(processed)
-                    return true
-                }
-                .accessibilityLabel(pictureAccessibilityLabel)
-
-                VStack(alignment: .leading, spacing: 8) {
-                    #if os(iOS)
-                    if UIImagePickerController.isSourceTypeAvailable(.camera) {
-                        Button("Take photo", systemImage: "camera") { showCamera = true }
-                    }
-                    #endif
-                    PhotosPicker(selection: $photoItem, matching: .images) {
-                        Label("Choose photo", systemImage: "photo.on.rectangle")
-                    }
-                    #if os(macOS)
-                    Button("Choose file…", systemImage: "folder") { showFileImporter = true }
-                    #endif
-                    PasteButton(payloadType: ImagePayload.self) { items in
-                        if let data = items.first?.data, let processed = ImageProcessing.tileImageData(from: data) {
-                            setPhoto(processed)
-                        }
-                    }
-                    .labelStyle(.titleAndIcon)
-                    .controlSize(.small)
-                    CreateImageButton { showImagePlayground = true }
-                    Button("Find a symbol…", systemImage: "square.grid.3x3.square") {
-                        pickerSource = .symbols
-                    }
-                    if let webSearchURL {
-                        Button("Search Google Images…", systemImage: "globe") { showWebSearch = true }
-                            .accessibilityIdentifier("tileEditor.webSearch")
-                            .alert("Search Google Images", isPresented: $showWebSearch) {
-                                Button("Open browser") { openURL(webSearchURL) }
-                                Button("Cancel", role: .cancel) {}
-                            } message: {
-                                #if os(macOS)
-                                Text("Your browser opens and sends this tile's words to Google. Control-click a picture and copy the image. Then come back here and click Paste. Many pictures online are copyrighted, so check before you share a board.")
-                                #else
-                                Text("Your browser opens and sends this tile's words to Google. Touch and hold a picture, then tap Copy. Then come back here and tap Paste. Many pictures online are copyrighted, so check before you share a board.")
-                                #endif
-                            }
-                    }
-                    Button(imageData == nil ? "Choose emoji…" : "Use an emoji instead…", systemImage: "face.smiling") {
-                        pickerSource = .emoji
-                    }
-                    if imageData != nil {
-                        Button("Remove photo", systemImage: "xmark.circle", role: .destructive) { setPicture(nil) }
-                    }
-                }
-                .buttonStyle(.borderless)
+                picturePreview
+                pictureButtons
             }
             if imageData != nil, let imageCredit {
                 Text(imageCredit)
@@ -295,31 +211,109 @@ struct TileEditorSheet: View {
             if imageData != nil, !photoIdeas.names.isEmpty {
                 objectIdeasRow
             }
-            if imageData == nil {
-                let ideas = EmojiSuggester.suggestions(label: label, spokenText: spokenText, limit: 6)
-                if !ideas.isEmpty {
-                    HStack(spacing: 6) {
-                        Text("Ideas:").font(.callout).foregroundStyle(.secondary)
-                        ForEach(ideas, id: \.self) { emoji in
-                            Button {
-                                symbol = emoji
-                                symbolTouched = true
-                            } label: {
-                                Text(emoji).font(.title2)
-                                    .padding(4)
-                                    .background(emoji == shownSymbol ? Color.accentColor.opacity(0.25) : .clear, in: .rect(cornerRadius: 8))
-                            }
-                            .buttonStyle(.plain)
-                        }
-                    }
-                }
-            }
+            emojiIdeasRow
         } header: {
             Text("Picture")
         } footer: {
             Text(imageData == nil
                  ? "Hum picks an emoji from the words until you add a photo. Real photos often work better than drawings. You can also drag a picture onto the square."
                  : "Real photos often work better than drawings.")
+        }
+    }
+
+    /// The picture as the tile shows it: the photo, or the emoji. A picture can be dropped on it.
+    private var picturePreview: some View {
+        Group {
+            if let imageData, let image = PlatformImage.cachedThumbnail(imageData) {
+                Image(decorative: image, scale: 1).resizable().scaledToFit()
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.chrome)
+            } else {
+                Text(shownSymbol.isEmpty ? "📷" : shownSymbol).font(.system(size: 44))
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .background(Theme.chrome)
+            }
+        }
+        .frame(width: 96, height: 96)
+        .clipShape(.rect(cornerRadius: 14))
+        .dropDestination(for: ImagePayload.self) { items, _ in
+            guard let data = items.first?.data, let processed = ImageProcessing.tileImageData(from: data) else { return false }
+            setPhoto(processed)
+            return true
+        }
+        .accessibilityLabel(pictureAccessibilityLabel)
+    }
+
+    /// Every way to get a picture.
+    private var pictureButtons: some View {
+        VStack(alignment: .leading, spacing: 8) {
+            #if os(iOS)
+            if UIImagePickerController.isSourceTypeAvailable(.camera) {
+                Button("Take photo", systemImage: "camera") { showCamera = true }
+            }
+            #endif
+            PhotosPicker(selection: $photoItem, matching: .images) {
+                Label("Choose photo", systemImage: "photo.on.rectangle")
+            }
+            #if os(macOS)
+            Button("Choose file…", systemImage: "folder") { showFileImporter = true }
+            #endif
+            PasteButton(payloadType: ImagePayload.self) { items in
+                if let data = items.first?.data, let processed = ImageProcessing.tileImageData(from: data) {
+                    setPhoto(processed)
+                }
+            }
+            .labelStyle(.titleAndIcon)
+            .controlSize(.small)
+            CreateImageButton { showImagePlayground = true }
+            Button("Find a symbol…", systemImage: "square.grid.3x3.square") {
+                pickerSource = .symbols
+            }
+            if let webSearchURL {
+                Button("Search Google Images…", systemImage: "globe") { showWebSearch = true }
+                    .accessibilityIdentifier("tileEditor.webSearch")
+                    .alert("Search Google Images", isPresented: $showWebSearch) {
+                        Button("Open browser") { openURL(webSearchURL) }
+                        Button("Cancel", role: .cancel) {}
+                    } message: {
+                        #if os(macOS)
+                        Text("Your browser opens and sends this tile's words to Google. Control-click a picture and copy the image. Then come back here and click Paste. Many pictures online are copyrighted, so check before you share a board.")
+                        #else
+                        Text("Your browser opens and sends this tile's words to Google. Touch and hold a picture, then tap Copy. Then come back here and tap Paste. Many pictures online are copyrighted, so check before you share a board.")
+                        #endif
+                    }
+            }
+            Button(imageData == nil ? "Choose emoji…" : "Use an emoji instead…", systemImage: "face.smiling") {
+                pickerSource = .emoji
+            }
+            if imageData != nil {
+                Button("Remove photo", systemImage: "xmark.circle", role: .destructive) { setPicture(nil) }
+            }
+        }
+        .buttonStyle(.borderless)
+    }
+
+    /// Emoji guessed from the words, while the tile has no photo.
+    @ViewBuilder
+    private var emojiIdeasRow: some View {
+        if imageData == nil {
+            let ideas = EmojiSuggester.suggestions(label: label, spokenText: spokenText, limit: 6)
+            if !ideas.isEmpty {
+                HStack(spacing: 6) {
+                    Text("Ideas:").font(.callout).foregroundStyle(.secondary)
+                    ForEach(ideas, id: \.self) { emoji in
+                        Button {
+                            symbol = emoji
+                            symbolTouched = true
+                        } label: {
+                            Text(emoji).font(.title2)
+                                .padding(4)
+                                .background(emoji == shownSymbol ? Color.accentColor.opacity(0.25) : .clear, in: .rect(cornerRadius: 8))
+                        }
+                        .buttonStyle(.plain)
+                    }
+                }
+            }
         }
     }
 
@@ -552,6 +546,34 @@ struct TileEditorSheet: View {
         Task { await photoIdeas.guess(data, using: model.objectClassifier) }
     }
 
+    /// The photo chosen in the Photos picker.
+    private func loadPhoto(_ item: PhotosPickerItem?) {
+        guard let item else { return }
+        Task {
+            if let data = try? await item.loadTransferable(type: Data.self) {
+                setPhoto(ImageProcessing.tileImageData(from: data))
+            }
+        }
+    }
+
+    /// The picture file chosen on the Mac.
+    private func importPhotoFile(_ result: Result<URL, any Error>) {
+        guard case .success(let url) = result else { return }
+        let access = url.startAccessingSecurityScopedResource()
+        defer { if access { url.stopAccessingSecurityScopedResource() } }
+        if let data = try? Data(contentsOf: url) { setPhoto(ImageProcessing.tileImageData(from: data)) }
+    }
+
+    /// What the emoji picker shows as chosen, and what choosing one does.
+    private func pickedEmoji(from source: EmojiPickerView.Source) -> Binding<String> {
+        Binding(get: { shownSymbol }, set: {
+            symbol = $0
+            symbolTouched = true
+            // A photo always wins over an emoji, so choosing an emoji means "use this instead".
+            if source == .emoji { setPicture(nil) }
+        })
+    }
+
     /// Fills the label, and the phrase too while it's empty or still an earlier guess. The parent's own
     /// words are kept.
     private func useObjectName(_ name: String) {
@@ -608,56 +630,6 @@ struct TileEditorSheet: View {
     }
 }
 
-/// "Create image": Apple's Image Playground, starting from the tile's words. Only shown on devices that
-/// support it. Styles are limited to Apple's own (no outside image services).
-private struct CreateImageButton: View {
-    let action: () -> Void
-
-    var body: some View {
-        #if canImport(ImagePlayground)
-        if #available(iOS 18.4, macOS 15.4, *) {
-            Available(action: action)
-        }
-        #endif
-    }
-
-    #if canImport(ImagePlayground)
-    @available(iOS 18.4, macOS 15.4, *)
-    private struct Available: View {
-        let action: () -> Void
-        @Environment(\.supportsImagePlayground) private var supported
-
-        var body: some View {
-            if supported {
-                Button("Create image…", systemImage: "wand.and.sparkles", action: action)
-            }
-        }
-    }
-    #endif
-}
-
-private struct ImagePlaygroundSheet: ViewModifier {
-    @Binding var isPresented: Bool
-    let concept: String
-    let onImage: (Data) -> Void
-
-    func body(content: Content) -> some View {
-        #if canImport(ImagePlayground)
-        if #available(iOS 18.4, macOS 15.4, *) {
-            content
-                .imagePlaygroundSheet(isPresented: $isPresented, concept: concept) { url in
-                    if let data = try? Data(contentsOf: url) { onImage(data) }
-                }
-                .imagePlaygroundGenerationStyle(.illustration, in: [.illustration, .animation, .sketch])
-        } else {
-            content
-        }
-        #else
-        content
-        #endif
-    }
-}
-
 extension Color {
     /// "#RRGGBB" for storing a parent's custom color.
     var hexString: String? {
@@ -669,62 +641,5 @@ extension Color {
         let (r, g, b) = (c.redComponent, c.greenComponent, c.blueComponent)
         #endif
         return String(format: "#%02X%02X%02X", Int(round(r * 255)), Int(round(g * 255)), Int(round(b * 255)))
-    }
-}
-
-#if os(iOS)
-/// Camera capture (iOS/iPadOS). Asks for camera permission only when the parent taps "Take photo".
-struct CameraPicker: UIViewControllerRepresentable {
-    let onFinish: (Data?) -> Void
-
-    func makeUIViewController(context: Context) -> UIImagePickerController {
-        let picker = UIImagePickerController()
-        picker.sourceType = .camera
-        picker.delegate = context.coordinator
-        return picker
-    }
-
-    func updateUIViewController(_ controller: UIImagePickerController, context: Context) {}
-    func makeCoordinator() -> Coordinator { Coordinator(onFinish: onFinish) }
-
-    final class Coordinator: NSObject, UIImagePickerControllerDelegate, UINavigationControllerDelegate {
-        let onFinish: (Data?) -> Void
-        init(onFinish: @escaping (Data?) -> Void) { self.onFinish = onFinish }
-
-        func imagePickerController(_ picker: UIImagePickerController, didFinishPickingMediaWithInfo info: [UIImagePickerController.InfoKey: Any]) {
-            let image = info[.originalImage] as? UIImage
-            onFinish(image?.jpegData(compressionQuality: 0.9))
-            picker.dismiss(animated: true)
-        }
-
-        func imagePickerControllerDidCancel(_ picker: UIImagePickerController) {
-            onFinish(nil)
-            picker.dismiss(animated: true)
-        }
-    }
-}
-#endif
-
-extension View {
-    /// Keeps a sheet's top bar (Cancel, Save, Done) on screen while its form scrolls. On the iPhone Duo's
-    /// outer screen, iOS 27.1 shrinks the bar away on any scroll, the keyboard's too, and its buttons go
-    /// with it. Put it inside the NavigationStack: outside the stack it does nothing. (A pushed screen's
-    /// Back sits beside the bar there, so it stays.)
-    func keepsBarWhileScrolling() -> some View { modifier(KeepsBarWhileScrolling()) }
-}
-
-private struct KeepsBarWhileScrolling: ViewModifier {
-    func body(content: Content) -> some View {
-        // Bar minimizing came with the iOS 27 SDK (SwiftUICore 8.0.85.29 is 27.1, like the fold lookup).
-        // Older SDKs, like CI's Xcode 26, build without it: their bars never minimize.
-        #if os(iOS) && canImport(SwiftUICore, _version: 8.0.85.29)
-        if #available(iOS 27.0, *) {
-            content.toolbarMinimizationBehavior(.never, for: .navigationBar)
-        } else {
-            content
-        }
-        #else
-        content
-        #endif
     }
 }

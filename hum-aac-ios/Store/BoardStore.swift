@@ -68,9 +68,7 @@ final class BoardStore {
     /// survive this one on iOS 26 and earlier (a redo took an untouched tile off its board).
     func change(_ name: LocalizedStringResource, restoring tileIDs: Set<UUID>, boards boardIDs: Set<UUID>, mediaOf: Set<UUID> = [],
                 redo: @escaping @MainActor (BoardStore) -> Void, _ body: () throws -> Void) rethrows {
-        let before = Snapshot(tiles: allTiles().filter { tileIDs.contains($0.id) }.map { TileState($0, keepMedia: mediaOf.contains($0.id)) },
-                              boards: boards().filter { boardIDs.contains($0.id) }.map(BoardState.init))
-        let (tilesBefore, boardsBefore) = (Set(allTiles().map(\.id)), Set(boards().map(\.id)))
+        let (before, tilesBefore, boardsBefore) = stateBefore(tileIDs, boardIDs, mediaOf: mediaOf)
         // Only what `body` makes is deleted by Undo, not tiles that sync brings in later.
         let made = MadeIDs()
         try change(name, undo: { store in
@@ -82,7 +80,24 @@ final class BoardStore {
         }
     }
 
+    /// The given tiles and boards as they are now, and the IDs of every tile and board there is.
+    /// Loading all tiles is slow (their photos come along), so this does it only once.
+    private func stateBefore(_ tileIDs: Set<UUID>, _ boardIDs: Set<UUID>, mediaOf: Set<UUID>)
+        -> (snapshot: Snapshot, tileIDs: Set<UUID>, boardIDs: Set<UUID>) {
+        let (tiles, boards) = (allTiles(), boards())
+        let snapshot = Snapshot(tiles: tiles.filter { tileIDs.contains($0.id) }.map { TileState($0, keepMedia: mediaOf.contains($0.id)) },
+                                boards: boards.filter { boardIDs.contains($0.id) }.map(BoardState.init))
+        return (snapshot, Set(tiles.map(\.id)), Set(boards.map(\.id)))
+    }
+
+    /// Every tile, photos and recordings included. Slow with many tiles: fetch only the ones you need if you can.
     private func allTiles() -> [Tile] { (try? context.fetch(FetchDescriptor<Tile>())) ?? [] }
+
+    /// The folder tiles that open this board, on any board. Unsaved changes count.
+    private func tiles(linkedTo boardID: UUID) -> [Tile] {
+        let id: UUID? = boardID
+        return (try? context.fetch(FetchDescriptor<Tile>(predicate: #Predicate { $0.linkedBoardID == id }))) ?? []
+    }
 
     private func restore(_ snapshot: Snapshot, deleting made: MadeIDs) {
         let boardsByID = Dictionary(boards().map { ($0.id, $0) }, uniquingKeysWith: { first, _ in first })
@@ -121,9 +136,14 @@ final class BoardStore {
         (try? context.fetch(FetchDescriptor<Board>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
     }
 
-    func board(_ id: UUID) -> Board? { boards().first { $0.id == id } }
+    /// The board with this ID; the oldest, if sync made copies.
+    func board(_ id: UUID) -> Board? {
+        let descriptor = FetchDescriptor<Board>(predicate: #Predicate { $0.id == id }, sortBy: [SortDescriptor(\.createdAt)])
+        return try? context.fetch(descriptor).first
+    }
 
-    func tile(_ id: UUID) -> Tile? {
+    /// The tile with this ID, if it still exists.
+    func liveTile(_ id: UUID) -> Tile? {
         var descriptor = FetchDescriptor<Tile>(predicate: #Predicate { $0.id == id })
         descriptor.fetchLimit = 1
         return try? context.fetch(descriptor).first
@@ -203,7 +223,7 @@ final class BoardStore {
         let (tileID, targetID) = (tile.id, target.id)
         let boardIDs = Set([tile.board?.id, target.id].compactMap { $0 })
         change("Move to Folder", restoring: [tileID], boards: boardIDs, redo: { store in
-            guard let tile = store.tile(tileID), let target = store.board(targetID) else { return }
+            guard let tile = store.liveTile(tileID), let target = store.board(targetID) else { return }
             store.moveToBoard(tile, target)
         }) {
             let now = Date.now
@@ -226,18 +246,23 @@ final class BoardStore {
         let copy = Tile(label: tile.label, spokenText: tile.spokenText, row: spot?.row, column: spot?.column)
         change("Duplicate Tile") {
             context.insert(copy)
-            copy.functionRaw = tile.functionRaw
-            copy.colorHex = tile.colorHex
-            copy.linkedBoardID = tile.linkedBoardID
-            copy.isHidden = tile.isHidden
-            copy.symbol = tile.symbol
-            copy.imageData = tile.imageData
-            copy.imageCredit = tile.imageCredit
-            copy.audioData = tile.audioData
+            copyDetails(of: tile, to: copy)
             copy.board = board
             board.updatedAt = .now
         }
         return copy
+    }
+
+    /// What a copied tile gets besides its words and spot: picture, recording, color and so on.
+    private func copyDetails(of source: Tile, to copy: Tile) {
+        copy.functionRaw = source.functionRaw
+        copy.colorHex = source.colorHex
+        copy.linkedBoardID = source.linkedBoardID
+        copy.isHidden = source.isHidden
+        copy.symbol = source.symbol
+        copy.imageData = source.imageData
+        copy.imageCredit = source.imageCredit
+        copy.audioData = source.audioData
     }
 
     func setHidden(_ tile: Tile, _ hidden: Bool) {
@@ -266,33 +291,77 @@ final class BoardStore {
         }
     }
 
-    func liveTile(_ id: UUID) -> Tile? {
-        var descriptor = FetchDescriptor<Tile>(predicate: #Predicate { $0.id == id })
-        descriptor.fetchLimit = 1
-        return try? context.fetch(descriptor).first
-    }
-
     /// Saves edits from the tile editor as one undo step.
     ///
     /// A folder's board is named after its tile. If the parent renames the tile and the board still has
     /// the tile's old name, the board is renamed with it, so the folder title the child sees matches.
-    /// `newFolderName` also makes a new folder board for the tile, in the same undo step.
-    func update(_ tile: Tile, newFolderName: String? = nil, rows: Int = 3, columns: Int = 3, _ edit: (Tile) -> Void) {
-        change("Edit Tile") {
-            let oldLabel = tile.label
-            edit(tile)
+    /// `newFolderName` also makes a new folder board for the tile, in the same undo step (or in one of its
+    /// own, when the edit replaces the picture or recording).
+    func update(_ tile: Tile, newFolderName: String? = nil, rows: Int = 3, columns: Int = 3, _ edit: @escaping (Tile) -> Void) {
+        if let edited = replacesMedia(of: tile, edit) {
+            replaceMedia(of: tile, linkedAfter: edited.linkedBoardID, edit)
             if let newFolderName {
-                let board = Board(name: newFolderName, rows: rows, columns: columns, isHome: false)
-                context.insert(board)
-                tile.linkedBoardID = board.id
-            } else if let id = tile.linkedBoardID, oldLabel != tile.label, let folder = board(id),
-                      folder.name.localizedCaseInsensitiveCompare(oldLabel) == .orderedSame, !tile.label.isEmpty {
-                folder.name = Self.folderName(from: tile.label)
-                folder.updatedAt = .now
+                change("New Folder") { addLinkedFolder(to: tile, named: newFolderName, rows: rows, columns: columns) }
             }
-            tile.updatedAt = .now
-            tile.board?.updatedAt = .now
+            return
         }
+        change("Edit Tile") {
+            apply(edit, to: tile)
+            if let newFolderName { addLinkedFolder(to: tile, named: newFolderName, rows: rows, columns: columns) }
+        }
+    }
+
+    private func apply(_ edit: (Tile) -> Void, to tile: Tile) {
+        let oldLabel = tile.label
+        edit(tile)
+        if let id = tile.linkedBoardID, oldLabel != tile.label, let folder = board(id),
+           folder.name.localizedCaseInsensitiveCompare(oldLabel) == .orderedSame, !tile.label.isEmpty {
+            folder.name = Self.folderName(from: tile.label)
+            folder.updatedAt = .now
+        }
+        tile.updatedAt = .now
+        tile.board?.updatedAt = .now
+    }
+
+    private func addLinkedFolder(to tile: Tile, named name: String, rows: Int, columns: Int) {
+        let folder = Board(name: name, rows: rows, columns: columns, isHome: false)
+        context.insert(folder)
+        tile.linkedBoardID = folder.id
+    }
+
+    /// SwiftData's undo keeps the new picture or recording when it replaced another, and one that was
+    /// removed stays lost. So Undo puts the tile back itself, along with the boards the edit can touch.
+    private func replaceMedia(of tile: Tile, linkedAfter: UUID?, _ edit: @escaping (Tile) -> Void) {
+        let boards = Set([tile.board?.id, tile.linkedBoardID, linkedAfter].compactMap { $0 }).compactMap(board)
+        let (tileBefore, boardsBefore) = (TileState(tile, keepMedia: true), boards.map(BoardState.init))
+        let tileID = tile.id
+        change("Edit Tile", undo: { store in
+            guard let tile = store.liveTile(tileID) else { return }
+            store.change("Edit Tile", undo: { store in
+                guard let tile = store.liveTile(tileID) else { return }
+                store.replaceMedia(of: tile, linkedAfter: linkedAfter, edit)
+            }) {
+                let boards = boardsBefore.compactMap { state in store.board(state.id).map { (state, $0) } }
+                for (state, board) in boards { state.apply(to: board) }
+                tileBefore.apply(to: tile, boards: Dictionary(uniqueKeysWithValues: boards.map { ($0.id, $1) }))
+            }
+        }) {
+            apply(edit, to: tile)
+        }
+    }
+
+    /// The tile as `edit` would leave it, if SwiftData can't be trusted to undo what that does to its
+    /// picture or recording. Else nil, and older undo steps are kept.
+    private func replacesMedia(of tile: Tile, _ edit: (Tile) -> Void) -> SavedTile? {
+        let (image, audio) = (tile.imageData, tile.audioData)
+        let draft = SavedTile(tile).make()  // never inserted, so nothing is saved
+        edit(draft)
+        // From iOS 27 on, SwiftData does undo adding a first picture. iOS 18 forgets it after a redo.
+        var undoesAdding = false
+        if #available(iOS 27, macOS 27, *) { undoesAdding = true }
+        let replaced = (draft.imageData != image && !(image == nil && undoesAdding))
+            || (draft.audioData != audio && !(audio == nil && undoesAdding))
+        return replaced ? SavedTile(draft) : nil
     }
 
     /// Adds a new tile from the tile editor, and its folder board if asked. One undo step.
@@ -306,9 +375,7 @@ final class BoardStore {
             growRows(board, toFit: row)
             edit(tile)
             if let newFolderName {
-                let folder = Board(name: newFolderName, rows: rows, columns: columns, isHome: false)
-                context.insert(folder)
-                tile.linkedBoardID = folder.id
+                addLinkedFolder(to: tile, named: newFolderName, rows: rows, columns: columns)
             }
             board.updatedAt = .now
         }
@@ -356,9 +423,8 @@ final class BoardStore {
             let oldName = board.name
             board.name = name
             board.updatedAt = .now
-            let id = board.id
-            for tile in (try? context.fetch(FetchDescriptor<Tile>())) ?? []
-            where tile.linkedBoardID == id && tile.label.localizedCaseInsensitiveCompare(oldName) == .orderedSame {
+            for tile in tiles(linkedTo: board.id)
+            where tile.label.localizedCaseInsensitiveCompare(oldName) == .orderedSame {
                 tile.label = name
                 tile.updatedAt = .now
             }
@@ -380,14 +446,7 @@ final class BoardStore {
             for source in board.tiles ?? [] {
                 let tile = Tile(label: source.label, spokenText: source.spokenText, row: source.row, column: source.column)
                 context.insert(tile)
-                tile.functionRaw = source.functionRaw
-                tile.colorHex = source.colorHex
-                tile.linkedBoardID = source.linkedBoardID
-                tile.isHidden = source.isHidden
-                tile.symbol = source.symbol
-                tile.imageData = source.imageData
-                tile.imageCredit = source.imageCredit
-                tile.audioData = source.audioData
+                copyDetails(of: source, to: tile)
                 tile.board = copy
             }
         }
@@ -398,12 +457,10 @@ final class BoardStore {
     func delete(_ board: Board) throws {
         if board.isHome && boards().count > 1 { throw StoreError.cannotDeleteHome }
         let saved = SavedBoard(board)
-        let id = board.id
-        let links = ((try? context.fetch(FetchDescriptor<Tile>())) ?? []).filter { $0.linkedBoardID == id }.map(\.id)
+        let folderTiles = tiles(linkedTo: board.id)
+        let links = folderTiles.map(\.id)
         change("Delete Board", undo: { $0.restore(saved, links: links) }) {
-            for tile in (try? context.fetch(FetchDescriptor<Tile>())) ?? [] where tile.linkedBoardID == id {
-                tile.linkedBoardID = nil
-            }
+            for tile in folderTiles { tile.linkedBoardID = nil }
             context.delete(board)
         }
     }

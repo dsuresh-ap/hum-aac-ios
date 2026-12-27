@@ -146,6 +146,17 @@ struct ValidationTests {
         }
     }
 
+    /// The messages come in the same order on every run: by field name, tile by tile.
+    @Test func errorsKeepTheirOrder() {
+        let fields = ["zebra", "apple", "mango", "kiwi", "fig", "banana", "cherry", "grape"]
+        let value = JSONValue.object(["formatVersion": .number(1), "boards": .array([])]
+            .merging(fields.map { ($0, JSONValue.object(["b": .bool(true), "a": .bool(true)])) }) { a, _ in a })
+        let schema = JSONValue.object(["properties": .object(["formatVersion": .object([:]), "boards": .object([:])]),
+                                       "additionalProperties": .object(["additionalProperties": .bool(false)])])
+        let paths = SchemaValidator(schema: schema).validate(value).map(\.path)
+        #expect(paths == fields.sorted().flatMap { ["/\($0)/a", "/\($0)/b"] })
+    }
+
     @Test func garbageNeverCrashes() {
         for input in ["", "nope", "[]", "{}", #"{"formatVersion": "1"}"#, "PK\u{3}\u{4}garbage"] {
             #expect(!HumConfigLoader.validate(json(input)).isEmpty)
@@ -322,8 +333,8 @@ struct ZipTests {
         #expect(HumPackage.isSafe("media/photo 1.jpg"))
     }
 
-    @Test func zipWithoutHumJSONIsFriendlyError() {
-        let zip = ZipArchive.write([.init(path: "other.txt", data: json("x"))])
+    @Test func zipWithoutHumJSONIsFriendlyError() throws {
+        let zip = try ZipArchive.write([.init(path: "other.txt", data: json("x"))])
         #expect(throws: HumConfigError.badPackage(.noConfig)) { try HumConfigLoader.load(zip) }
     }
 }

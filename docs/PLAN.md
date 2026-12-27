@@ -148,7 +148,7 @@ Images are downscaled on import/capture (ImageIO, HEIC where supported, JPEG fal
 Design: a tiny **sampler** instead of player nodes, so retrigger, fades and overlap are sample-accurate.
 
 ```
-AVAudioEngine (started once, kept running while foreground)
+AVAudioEngine (kept running while Hum is used; rests after a minute without a tap)
   └─ AVAudioSourceNode "VoiceSampler"  (mono Float32 @ hardware rate)
         └─ mainMixerNode → outputNode
 ```
@@ -165,15 +165,18 @@ AVAudioEngine (started once, kept running while foreground)
   and concatenates the callback buffers into one clip. Rendering order: current board → boards one link
   away. Cache key = `sha256(spokenText|voiceID|rate|pitch)`. **Memory LRU** (cap ~64 MB ≈ 10+ minutes of mono
   float audio) + **disk cache** in `Caches/Speech/` (raw float32 files, auto-rebuildable, excluded from
-  backup). Voice/rate/pitch change → keys change → re-render in the background.
+  backup; files unused for 30 days, or beyond 500 MB, are deleted after launch). Voice/rate/pitch change → keys change → re-render in the background.
 - **Fallback:** uncached tap → speak live with a separate `AVSpeechSynthesizer` immediately (target
   < 150 ms) and render the clip in the background for next time.
 - **Session (iOS):** `.playback`, mode `.default`, `setPreferredIOBufferDuration(0.005)`, activate once at
   launch, never deactivate between taps. Background → `engine.pause()`; foreground → restart.
   Interruption-ended / route-change / media-services-reset → rebuild + restart immediately.
   macOS has no AVAudioSession; `AVAudioEngineConfigurationChange` handles device changes.
+- **Resting:** a minute after the last tap the engine pauses, since playing silence uses battery and keeps
+  a Mac awake (`docs/PERFORMANCE.md`). The session stays active. The next tap or board change wakes it
+  first. System events never wake a resting engine; they only make the next wake do the full setup.
 - **Recorded audio (M3):** decoded with `AVAudioFile` into a `PCMClip` when the board loads. Recording
-  plays if present, else TTS.
+  plays if present, else TTS. About 32 MB of them stay in memory; the board on screen always does.
 - **Latency probe:** the touch handler stamps `mach_absolute_time()`; the render callback stamps the host time
   of the first rendered sample of that clip; latency = render time − touch time + `outputLatency` + IO buffer.
   Last 200 samples kept in memory only, not shown in the app (the developer screen was removed, BUGS.md HUM-022). Nothing stored.
@@ -343,7 +346,7 @@ screen (hands in sight) instead of reaching for a phone. Code: `hum-aac-ios/CarP
 - **Audio.** CarPlay asks apps not to hold the audio while quiet. While CarPlay is connected the session
   ducks other audio (`.duckOthers`) and is released about a second after a phrase ends
   (`SpeechService.sharesOutput`). The next tap starts it again, a little slower than a tap on the board.
-  When the car disconnects Hum goes back to its usual always-on session (§5).
+  When the car disconnects Hum goes back to its usual session (§5).
 - **No network.** Nothing new leaves the device.
 - **Testing.** Device Hub has no CarPlay window for simulators. Use Apple's CarPlay Simulator app
   ("Additional Tools for Xcode") with a real iPhone on USB, or a car. Also test with the iPhone locked:
@@ -354,8 +357,9 @@ screen (hands in sight) instead of reaching for a phone. Code: `hum-aac-ios/CarP
 `PrivacyInfo.xcprivacy`: `NSPrivacyTracking = false`, no tracking domains, no collected data types.
 Required-reason APIs actually used: `UserDefaults` (CA92.1 — app's own data), `mach_absolute_time()`
 for the tap-to-sound latency probe and `systemUptime` for the lock's hold (35F9.1), and the creation
-date of Hum's own temporary files, so launch cleans up only leftovers from an earlier run (file
-timestamp, C617.1). Re-checked 2026-11-01.
+date of Hum's own temporary files, so launch cleans up only leftovers from an earlier run,
+and the modification date of its saved speech files, so ones unused for a month are deleted (file
+timestamp, C617.1). Re-checked 2026-12-26.
 Re-audited each milestone.
 
 ## 10. CI
