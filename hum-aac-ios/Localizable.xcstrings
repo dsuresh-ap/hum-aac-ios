@@ -2,6 +2,211 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {},
+    "Open browser" : {
+      "comment" : "Button that opens the parent's web browser at a picture search.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir navegador"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Ouvrir le navigateur"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Browser öffnen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Abrir navegador"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Apri il browser"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "打开浏览器"
+          }
+        }
+      }
+    },
+    "Search Google Images" : {
+      "comment" : "Title of the message shown before the web browser opens.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar en Google Imágenes"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans Google Images"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Google Bilder suchen"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar no Google Imagens"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca su Google Immagini"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Google 图片中搜索"
+          }
+        }
+      }
+    },
+    "Search Google Images…" : {
+      "comment" : "Opens the parent's web browser at Google Images. Google Images is a product name.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar en Google Imágenes…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Rechercher dans Google Images…"
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "In Google Bilder suchen …"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Buscar no Google Imagens…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Cerca su Google Immagini…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "在 Google 图片中搜索…"
+          }
+        }
+      }
+    },
+    "Your browser opens and sends this tile's words to Google. Control-click a picture and copy the image. Then come back here and click Paste. Many pictures online are copyrighted, so check before you share a board." : {
+      "comment" : "Mac.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre tu navegador y envía a Google las palabras de esta casilla. Haz Control-clic en una imagen y cópiala. Luego vuelve aquí y haz clic en Pegar. Muchas imágenes de internet tienen derechos de autor: compruébalo antes de compartir un tablero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre navigateur s'ouvre et envoie les mots de cette case à Google. Cliquez sur une image en maintenant la touche Contrôle enfoncée et copiez l'image. Revenez ensuite ici et cliquez sur Coller. Beaucoup d'images en ligne sont protégées par le droit d'auteur : vérifiez avant de partager un tableau."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Browser öffnet sich und sendet die Wörter dieses Felds an Google. Klicke bei gedrückter Control-Taste auf ein Bild und kopiere es. Komm dann hierher zurück und klicke auf „Einsetzen“. Viele Bilder im Internet sind urheberrechtlich geschützt. Prüfe das, bevor du eine Tafel teilst."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu navegador abre e envia as palavras deste cartão ao Google. Clique em uma imagem com a tecla Control pressionada e copie a imagem. Depois volte aqui e clique em Colar. Muitas imagens da internet têm direitos autorais, então verifique antes de compartilhar uma prancha."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si apre il browser e invia a Google le parole di questa casella. Fai clic su un'immagine tenendo premuto Control e copiala. Torna qui e fai clic su Incolla. Molte immagini online sono protette da copyright: controlla prima di condividere una tabella."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览器会打开，并把这张卡片上的文字发送给 Google。按住 Control 键点按一张图片，然后拷贝图片。再回到这里点按“粘贴”。网上很多图片受版权保护，分享沟通板之前请先确认。"
+          }
+        }
+      }
+    },
+    "Your browser opens and sends this tile's words to Google. Touch and hold a picture, then tap Copy. Then come back here and tap Paste. Many pictures online are copyrighted, so check before you share a board." : {
+      "comment" : "iPhone and iPad. Copy and Paste are the system's button names.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Se abre tu navegador y envía a Google las palabras de esta casilla. Mantén pulsada una imagen y toca Copiar. Luego vuelve aquí y toca Pegar. Muchas imágenes de internet tienen derechos de autor: compruébalo antes de compartir un tablero."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Votre navigateur s'ouvre et envoie les mots de cette case à Google. Touchez une image de façon prolongée, puis touchez Copier. Revenez ensuite ici et touchez Coller. Beaucoup d'images en ligne sont protégées par le droit d'auteur : vérifiez avant de partager un tableau."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Dein Browser öffnet sich und sendet die Wörter dieses Felds an Google. Halte ein Bild gedrückt und tippe auf „Kopieren“. Komm dann hierher zurück und tippe auf „Einsetzen“. Viele Bilder im Internet sind urheberrechtlich geschützt. Prüfe das, bevor du eine Tafel teilst."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Seu navegador abre e envia as palavras deste cartão ao Google. Toque e segure uma imagem e toque em Copiar. Depois volte aqui e toque em Colar. Muitas imagens da internet têm direitos autorais, então verifique antes de compartilhar uma prancha."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "Si apre il browser e invia a Google le parole di questa casella. Tieni premuta un'immagine, poi tocca Copia. Torna qui e tocca Incolla. Molte immagini online sono protette da copyright: controlla prima di condividere una tabella."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "浏览器会打开，并把这张卡片上的文字发送给 Google。按住一张图片，然后轻点“拷贝”。再回到这里轻点“粘贴”。网上很多图片受版权保护，分享沟通板之前请先确认。"
+          }
+        }
+      }
+    },
     "“What is it for?” only sets the color. A hidden tile keeps its spot as empty space, so nothing else moves." : {
       "comment" : "The text that appears under the toggle to hide a tile.",
       "isCommentAutoGenerated" : true,
@@ -253,6 +458,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "%@（打开文件夹）"
+          }
+        }
+      }
+    },
+    "%@ didn't answer, so its symbols are missing. Try again in a moment." : {
+      "comment" : "The argument is a symbol library's name, like ARASAAC. Symbols from the other library are shown.",
+      "localizations" : {
+        "es" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ no respondió, así que faltan sus símbolos. Vuelve a intentarlo en un momento."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ n'a pas répondu, ses symboles manquent donc. Réessayez dans un instant."
+          }
+        },
+        "de" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ hat nicht geantwortet, daher fehlen die Symbole von dort. Versuch es gleich noch einmal."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ não respondeu, então faltam os símbolos dessa biblioteca. Tente de novo daqui a pouco."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ non ha risposto, quindi mancano i suoi simboli. Riprova tra un momento."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "translated",
+            "value" : "%@ 没有响应，因此缺少它的符号。请稍后再试。"
           }
         }
       }
@@ -16805,44 +17051,44 @@
         }
       }
     },
-    "No symbols for “%@”. Try a simpler word, like “drink” instead of “let's have juice”, or the other symbol set." : {
+    "No symbols for “%@”. Try a simpler word, like “drink” instead of “let's have juice”." : {
       "comment" : "A message that appears when the search for symbols returns no results. The argument is the string “”.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "No hay símbolos para «%@». Prueba una palabra más sencilla, como «beber» en vez de «vamos a tomar jugo», o el otro conjunto de símbolos."
+            "value" : "No hay símbolos para «%@». Prueba una palabra más sencilla, como «beber» en vez de «vamos a tomar jugo»."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Aucun symbole pour « %@ ». Essayez un mot plus simple, comme « boire » au lieu de « on prend du jus », ou l'autre ensemble de symboles."
+            "value" : "Aucun symbole pour « %@ ». Essayez un mot plus simple, comme « boire » au lieu de « on prend du jus »."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Keine Symbole für „%@“. Versuch ein einfacheres Wort, wie „trinken“ statt „wir trinken Saft“, oder die andere Symbolsammlung."
+            "value" : "Keine Symbole für „%@“. Versuch ein einfacheres Wort, wie „trinken“ statt „wir trinken Saft“."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Não há símbolos para “%@”. Tente uma palavra mais simples, como “beber” em vez de “vamos tomar suco”, ou o outro conjunto de símbolos."
+            "value" : "Não há símbolos para “%@”. Tente uma palavra mais simples, como “beber” em vez de “vamos tomar suco”."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "Nessun simbolo per «%@». Prova una parola più semplice, come «bere» invece di «prendiamo il succo», o l'altra raccolta di simboli."
+            "value" : "Nessun simbolo per «%@». Prova una parola più semplice, come «bere» invece di «prendiamo il succo»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "没有“%@”的符号。试试更简单的词，比如用“喝”代替“我们喝果汁吧”，或换另一套符号。"
+            "value" : "没有“%@”的符号。试试更简单的词，比如用“喝”代替“我们喝果汁吧”。"
           }
         }
       }
@@ -23824,48 +24070,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "AI 助手的建议"
-          }
-        }
-      }
-    },
-    "Symbol set" : {
-      "comment" : "A label for the symbol set picker.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conjunto de símbolos"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ensemble de symboles"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Symbolsammlung"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conjunto de símbolos"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raccolta di simboli"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "符号集"
           }
         }
       }

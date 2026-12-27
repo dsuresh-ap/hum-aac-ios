@@ -2,9 +2,10 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import Foundation
+import HumConfig
 
-/// Online AAC symbol search for the parent's picture picker: ARASAAC pictograms, or Mulberry symbols
-/// through Global Symbols.
+/// Online AAC symbol search for the parent's picture picker: ARASAAC pictograms and Mulberry symbols
+/// (through Global Symbols), searched together.
 ///
 /// The one network use outside iCloud and Private Cloud Compute, and only when a parent searches:
 /// the search word is sent, nothing else (no IDs, no boards, no cookies). A chosen symbol is saved
@@ -36,6 +37,8 @@ enum SymbolLibrary {
 
     struct Symbol: Identifiable, Hashable, Sendable {
         let id: String
+        /// The set it came from, for its credit.
+        let source: Source
         let keyword: String
         let thumbnailURL: URL
         let imageURL: URL
@@ -67,7 +70,54 @@ enum SymbolLibrary {
 
     // MARK: Search
 
-    /// Symbols for a word or short phrase, best match first. Searches in the device's language; when that
+    /// What a search of every set found.
+    struct Found {
+        var symbols: [Symbol] = []
+        /// Sets that didn't answer, while another one did.
+        var missing: [Source] = []
+    }
+
+    /// Searches every set at once. A whole phrase rarely matches, so when nothing does, tries its most
+    /// picture-able word. Throws only when there is nothing to show and a set didn't answer.
+    static func searchAll(_ text: String) async throws -> Found {
+        async let arasaac = answer(text, from: .arasaac)
+        async let mulberry = answer(text, from: .mulberry)
+        var answers = await [arasaac, mulberry]
+        if answers.allSatisfy({ (try? $0.result.get())?.isEmpty ?? true }), text.contains(" "),
+           let word = EmojiSuggester.tokens(text).max(by: { $0.count < $1.count }) {
+            for (index, old) in answers.enumerated() {
+                // Don't wait again for a set that just failed.
+                if case .success = old.result { answers[index] = await answer(word, from: old.source) }
+            }
+        }
+        return try combine(answers)
+    }
+
+    typealias Answer = (source: Source, result: Result<[Symbol], any Error>)
+
+    private static func answer(_ text: String, from source: Source) async -> Answer {
+        do { return (source, .success(try await search(text, in: source))) } catch { return (source, .failure(error)) }
+    }
+
+    /// One list, taking turns between the sets so each one's best matches come first.
+    static func combine(_ answers: [Answer]) throws -> Found {
+        var found = Found(), lists: [[Symbol]] = [], firstError: (any Error)?
+        for answer in answers {
+            switch answer.result {
+            case .success(let symbols): lists.append(symbols)
+            case .failure(let error):
+                found.missing.append(answer.source)
+                firstError = firstError ?? error
+            }
+        }
+        for index in 0..<(lists.map(\.count).max() ?? 0) {
+            found.symbols += lists.compactMap { index < $0.count ? $0[index] : nil }
+        }
+        if found.symbols.isEmpty, let firstError { throw firstError }
+        return found
+    }
+
+    /// One set's symbols for a word or short phrase, best match first. Searches in the device's language; when that
     /// finds nothing, tries English too (a parent may type an English word, and some sets are English only).
     static func search(_ text: String, in source: Source) async throws -> [Symbol] {
         let query = text.trimmingCharacters(in: .whitespacesAndNewlines)
@@ -128,7 +178,7 @@ enum SymbolLibrary {
         return items.filter { $0.violence != true }.prefix(60).compactMap { item in
             let base = "https://static.arasaac.org/pictograms/\(item._id)/\(item._id)"
             guard let thumb = URL(string: base + "_300.png"), let full = URL(string: base + "_500.png") else { return nil }
-            return Symbol(id: "arasaac-\(item._id)", keyword: item.keywords?.first?.keyword ?? "", thumbnailURL: thumb, imageURL: full)
+            return Symbol(id: "arasaac-\(item._id)", source: .arasaac, keyword: item.keywords?.first?.keyword ?? "", thumbnailURL: thumb, imageURL: full)
         }
     }
 
@@ -146,7 +196,7 @@ enum SymbolLibrary {
         var seen = Set<Int>()
         return items.compactMap { item in
             guard seen.insert(item.picto.id).inserted, let url = URL(string: item.picto.image_url), url.scheme == "https" else { return nil }
-            return Symbol(id: "gs-\(item.picto.id)", keyword: item.text, thumbnailURL: url, imageURL: url)
+            return Symbol(id: "gs-\(item.picto.id)", source: .mulberry, keyword: item.text, thumbnailURL: url, imageURL: url)
         }
     }
 

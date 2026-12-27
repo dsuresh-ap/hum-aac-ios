@@ -253,8 +253,18 @@ AVAudioEngine (kept running while Hum is used; rests after a minute without a ta
 - Second set: **Mulberry** (CC BY-SA 4.0) through the Global Symbols API (`globalsymbols.com`,
   `symbolset=mulberry`). Its pictures are SVG: macOS draws them with `NSImage`; iOS with an off-screen
   `WKWebView` (JavaScript off, non-persistent data store, CSP `default-src 'none'`), see `SVGRenderer`.
+- Both sets are searched together and shown as one list (2026-12-26, replacing a tab for each), so every
+  search word goes to both services. Each symbol keeps its own set's credit.
 - Every picture is flattened onto white before JPEG encoding (symbol PNGs are transparent; JPEG would
   turn the background black).
+
+**Google Images (through the parent's browser) — agreed 2026-12-26.** "Search Google Images…" in the tile
+editor opens `google.com/search` in the parent's own browser with the label and SafeSearch requested
+(`WebImageSearch`). The parent copies a picture and uses the editor's Paste button. Hum makes no request itself.
+Not an in-app browser, on purpose: Apple rates "unrestricted web access" 16+, Google may answer a
+web view with a CAPTCHA, and taking pictures out of Google's page with a script would be fragile and hard to
+defend in review (guideline 5.2.2). Google's Custom Search API is closed to new customers and ends 2027-01-01.
+A share extension ("Add to Hum") is a possible next step.
 
 ## 8c. Nearby transfer (local, parent-started device-to-device) — added 2026-10-18 at the owner's request
 

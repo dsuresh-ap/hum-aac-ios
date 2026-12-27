@@ -4,14 +4,13 @@
 import SwiftUI
 import HumConfig
 
-/// Searches the online symbol libraries and shows the results as a grid. Searching is the only thing
+/// Searches the online symbol libraries together and shows the results as one grid. Searching is the only thing
 /// that uses the network, and only the search word is sent.
 struct SymbolSearchView: View {
     let initialQuery: String
     /// The picture and the credit of the set it came from.
     let onPick: (Data, String) -> Void
 
-    @AppStorage("symbolSource") private var source: SymbolLibrary.Source = .arasaac
     @State private var query = ""
     @State private var results: [SymbolLibrary.Symbol] = []
     @State private var searched = false
@@ -33,11 +32,6 @@ struct SymbolSearchView: View {
                     .keyboardShortcut(.defaultAction)
                     .disabled(query.trimmingCharacters(in: .whitespaces).isEmpty || working)
             }
-            Picker("Symbol set", selection: $source) {
-                ForEach(SymbolLibrary.Source.allCases) { Text($0.name).tag($0) }
-            }
-            .pickerStyle(.segmented)
-            .onChange(of: source) { Task { await runSearch() } }
             if let errorMessage {
                 Label(errorMessage, systemImage: "wifi.exclamationmark").foregroundStyle(.secondary)
             }
@@ -45,7 +39,7 @@ struct SymbolSearchView: View {
                 if working && results.isEmpty {
                     ProgressView().frame(maxWidth: .infinity).padding()
                 } else if searched && results.isEmpty && errorMessage == nil {
-                    Text("No symbols for “\(query)”. Try a simpler word, like “drink” instead of “let's have juice”, or the other symbol set.")
+                    Text("No symbols for “\(query)”. Try a simpler word, like “drink” instead of “let's have juice”.")
                         .foregroundStyle(.secondary).padding(.vertical)
                 }
                 LazyVGrid(columns: columns, spacing: 10) {
@@ -66,14 +60,17 @@ struct SymbolSearchView: View {
                         .buttonStyle(.plain)
                         .disabled(downloading != nil)
                         .accessibilityLabel("Symbol: \(symbol.keyword)")
+                        .accessibilityValue(symbol.source.name)
                     }
                 }
+                // After the results, so two credits don't crowd them out above the keyboard.
+                Text(SymbolLibrary.credits)
+                    .font(.caption2).foregroundStyle(.secondary)
+                    .frame(maxWidth: .infinity, alignment: .leading)
+                    .padding(.top, 8)
             }
-            VStack(alignment: .leading, spacing: 2) {
-                Text("Searching sends only your search word to \(source.name). The symbol you pick is saved in the tile, so it works offline.")
-                Text(source.credit)
-            }
-            .font(.caption2).foregroundStyle(.secondary)
+            Text("Searching sends only your search word to \(Self.setNames). The symbol you pick is saved in the tile, so it works offline.")
+                .font(.caption2).foregroundStyle(.secondary)
         }
         .padding()
         .task {
@@ -84,16 +81,19 @@ struct SymbolSearchView: View {
         }
     }
 
+    private static var setNames: String { SymbolLibrary.Source.allCases.map(\.name).formatted(.list(type: .and)) }
+
     private func runSearch() async {
         guard !query.trimmingCharacters(in: .whitespaces).isEmpty else { return }
         working = true
         errorMessage = nil
         defer { working = false; searched = true }
         do {
-            results = try await SymbolLibrary.search(query, in: source)
-            // A whole phrase rarely matches: fall back to its most picture-able word.
-            if results.isEmpty, query.contains(" "), let word = EmojiSuggester.tokens(query).max(by: { $0.count < $1.count }) {
-                results = try await SymbolLibrary.search(word, in: source)
+            let found = try await SymbolLibrary.searchAll(query)
+            results = found.symbols
+            if let missing = found.missing.first {
+                errorMessage = String(localized: "\(missing.name) didn't answer, so its symbols are missing. Try again in a moment.",
+                                      comment: "The argument is a symbol library's name, like ARASAAC. Symbols from the other library are shown.")
             }
         } catch {
             results = []
@@ -104,12 +104,10 @@ struct SymbolSearchView: View {
     private func pick(_ symbol: SymbolLibrary.Symbol) async {
         downloading = symbol.id
         defer { downloading = nil }
-        // The set the symbol came from, even if the parent switches sets while it downloads.
-        let credit = source.credit
         do {
             let raw = try await SymbolLibrary.download(symbol)
             guard let picture = await ImageProcessing.tileImageDataAllowingSVG(from: raw) else { throw SymbolLibrary.SearchError.failed }
-            onPick(picture, credit)
+            onPick(picture, symbol.source.credit)
         } catch {
             errorMessage = error.localizedDescription
         }

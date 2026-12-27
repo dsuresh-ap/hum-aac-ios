@@ -10,8 +10,10 @@ import AppKit
 /// Choose a tile's picture: an emoji (offline: suggestions from the tile's words, AAC-focused
 /// categories, search, any emoji from the keyboard) or an AAC symbol from the online library.
 struct EmojiPickerView: View {
-    enum Source: String, CaseIterable {
+    enum Source: String, CaseIterable, Identifiable {
         case emoji, symbols
+
+        var id: String { rawValue }
 
         var title: String {
             switch self {
