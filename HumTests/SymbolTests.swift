@@ -20,6 +20,7 @@ struct SymbolTests {
         let symbols = try SymbolLibrary.parse(Data(json.utf8))
         #expect(symbols.map(\.id) == ["arasaac-11461", "arasaac-7"])
         #expect(symbols.first?.keyword == "juice")
+        #expect(symbols.allSatisfy { $0.source == .arasaac })
         #expect(symbols.first?.imageURL.absoluteString == "https://static.arasaac.org/pictograms/11461/11461_500.png")
         #expect(throws: SymbolLibrary.SearchError.self) { try SymbolLibrary.parse(Data("not json".utf8)) }
     }
@@ -33,6 +34,30 @@ struct SymbolTests {
         let symbols = try SymbolLibrary.parseGlobalSymbols(Data(json.utf8))
         #expect(symbols.map(\.keyword) == ["Apple"])  // only https images
         #expect(symbols.first?.imageURL.pathExtension == "svg")
+        #expect(symbols.first?.source == .mulberry)
+    }
+
+    @Test func bothSetsShareOneListAndKeepTheirCredit() throws {
+        let found = try SymbolLibrary.combine([(.arasaac, .success([symbol("a1", .arasaac), symbol("a2", .arasaac), symbol("a3", .arasaac)])),
+                                               (.mulberry, .success([symbol("m1", .mulberry)]))])
+        #expect(found.symbols.map(\.id) == ["a1", "m1", "a2", "a3"])
+        #expect(found.symbols[1].source.credit.contains("Mulberry"))
+        #expect(found.missing.isEmpty)
+    }
+
+    @Test func oneSetFailingStillShowsTheOther() throws {
+        let down: SymbolLibrary.Answer = (.arasaac, .failure(SymbolLibrary.SearchError.failed))
+        let found = try SymbolLibrary.combine([down, (.mulberry, .success([symbol("m1", .mulberry)]))])
+        #expect(found.symbols.map(\.id) == ["m1"])
+        #expect(found.missing == [.arasaac])
+        // Nothing to show and a set didn't answer: an error, not "no symbols".
+        #expect(throws: SymbolLibrary.SearchError.self) { try SymbolLibrary.combine([down, (.mulberry, .success([]))]) }
+        #expect(try SymbolLibrary.combine([(.arasaac, .success([])), (.mulberry, .success([]))]).symbols.isEmpty)
+    }
+
+    private func symbol(_ id: String, _ source: SymbolLibrary.Source) -> SymbolLibrary.Symbol {
+        let url = URL(string: "https://example.invalid/\(id).png")!
+        return .init(id: id, source: source, keyword: id, thumbnailURL: url, imageURL: url)
     }
 
     /// A symbol PNG with a see-through background must not turn black as a JPEG.

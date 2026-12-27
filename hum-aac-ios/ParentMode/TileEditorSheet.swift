@@ -17,6 +17,7 @@ struct TileEditorSheet: View {
 
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
+    @Environment(\.openURL) private var openURL
     @Query(sort: \Board.createdAt) private var boards: [Board]
 
     /// What a tile does when tapped, besides speaking.
@@ -58,9 +59,10 @@ struct TileEditorSheet: View {
     @State private var photoItem: PhotosPickerItem?
     @State private var showCamera = false
     @State private var showFileImporter = false
-    @State private var showEmojiPicker = false
-    @State private var pickerSource = EmojiPickerView.Source.emoji
+    /// The picture picker, open at this tab. One value, so the sheet can't open at the previous tab.
+    @State private var pickerSource: EmojiPickerView.Source?
     @State private var showImagePlayground = false
+    @State private var showWebSearch = false
     @State private var showMore = false
     @State private var confirmDelete = false
     @State private var confirmDiscard = false
@@ -163,16 +165,16 @@ struct TileEditorSheet: View {
                 defer { if access { url.stopAccessingSecurityScopedResource() } }
                 if let data = try? Data(contentsOf: url) { setPhoto(ImageProcessing.tileImageData(from: data)) }
             }
-            .sheet(isPresented: $showEmojiPicker) {
+            .sheet(item: $pickerSource) { source in
                 EmojiPickerView(selection: Binding(get: { shownSymbol }, set: {
                     symbol = $0
                     symbolTouched = true
                     // A photo always wins over an emoji, so choosing an emoji means "use this instead".
-                    if pickerSource == .emoji { setPicture(nil) }
+                    if source == .emoji { setPicture(nil) }
                 }),
                                 label: label, spokenText: spokenText,
                                 onSymbol: { setPicture($0, credit: $1) },
-                                source: pickerSource)
+                                source: source)
             }
             .modifier(ImagePlaygroundSheet(isPresented: $showImagePlayground, concept: playgroundConcept) { data in
                 setPicture(ImageProcessing.tileImageData(from: data))
@@ -259,11 +261,23 @@ struct TileEditorSheet: View {
                     CreateImageButton { showImagePlayground = true }
                     Button("Find a symbol…", systemImage: "square.grid.3x3.square") {
                         pickerSource = .symbols
-                        showEmojiPicker = true
+                    }
+                    if let webSearchURL {
+                        Button("Search Google Images…", systemImage: "globe") { showWebSearch = true }
+                            .accessibilityIdentifier("tileEditor.webSearch")
+                            .alert("Search Google Images", isPresented: $showWebSearch) {
+                                Button("Open browser") { openURL(webSearchURL) }
+                                Button("Cancel", role: .cancel) {}
+                            } message: {
+                                #if os(macOS)
+                                Text("Your browser opens and sends this tile's words to Google. Control-click a picture and copy the image. Then come back here and click Paste. Many pictures online are copyrighted, so check before you share a board.")
+                                #else
+                                Text("Your browser opens and sends this tile's words to Google. Touch and hold a picture, then tap Copy. Then come back here and tap Paste. Many pictures online are copyrighted, so check before you share a board.")
+                                #endif
+                            }
                     }
                     Button(imageData == nil ? "Choose emoji…" : "Use an emoji instead…", systemImage: "face.smiling") {
                         pickerSource = .emoji
-                        showEmojiPicker = true
                     }
                     if imageData != nil {
                         Button("Remove photo", systemImage: "xmark.circle", role: .destructive) { setPicture(nil) }
@@ -484,6 +498,9 @@ struct TileEditorSheet: View {
         let words = spokenText.trimmingCharacters(in: .whitespacesAndNewlines)
         return words.isEmpty ? label : words
     }
+
+    /// Nil until the tile has words to search for.
+    private var webSearchURL: URL? { WebImageSearch.googleImagesURL(label: label, spokenText: spokenText) }
 
     /// A short label from a long phrase: the first few words, without trailing punctuation.
     static func suggestLabel(_ phrase: String) -> String {

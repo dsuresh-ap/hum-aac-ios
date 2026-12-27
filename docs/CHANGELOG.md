@@ -1,5 +1,13 @@
 # Changelog
 
+## Unreleased
+
+- **Search Google Images** (tile editor → Picture): opens your browser with a picture search for the
+  tile's words. Copy a picture there, come back and Paste. Hum itself doesn't load anything from Google.
+- **One symbol search:** "Find a symbol…" searches ARASAAC and Mulberry together and shows one list,
+  instead of a tab for each. If one library doesn't answer, the other's symbols still show.
+- **Fixed:** "Find a symbol…" could open the Emoji tab instead of the symbol search.
+
 ## 1.1.0
 
 iPhone, iPad and Mac. CarPlay is iPhone only.
