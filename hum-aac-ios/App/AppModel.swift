@@ -486,18 +486,10 @@ final class AppModel {
         history.add(label: text, spokenText: text, function: nil, colorHex: nil)
     }
 
-    /// Says a history entry again from outside the board (CarPlay's Say again): the tile's recording if
-    /// it has one, else the words. Like the history box, it doesn't add another entry.
+    /// Says a history entry again from outside the board (CarPlay's Say again), and returns once it plays.
     func sayAgain(_ entry: SpeechHistory.Entry) async {
-        lastTouch = .now
         speech.start()
-        if let id = entry.tileID, let tile = fetchTile(id), let audio = tile.audioData, tile.spokenText == entry.spokenText {
-            let key = Self.recordingKey(tile.id, audio)
-            await speech.loadRecording(id: key, data: audio)
-            speech.speak(entry.spokenText, recordingID: key)
-        } else {
-            speech.speak(entry.spokenText)
-        }
+        await replay(entry)?.value
     }
 
     /// Shows a board from Shortcuts or Siri. While a grown-up is editing, the editor jumps to it instead.
@@ -637,18 +629,73 @@ final class AppModel {
     // MARK: Sentence strip (off by default; for NLA Stage 3+)
 
     /// Tiles tapped while the strip is on. Each tile still speaks on its own when tapped.
-    var strip: [BoardSnapshot.Cell] = []
+    var strip: [BoardSnapshot.Cell] = [] {
+        didSet { prepareStrip(hadRecording: oldValue.contains { $0.recordingKey != nil }) }
+    }
+    @ObservationIgnored private var stripPreparation: Task<Void, Never>?
 
-    func speakStrip() {
-        guard !strip.isEmpty else { return }
-        lastTouch = .now
-        speech.speak(strip.map(\.spokenText).filter { !$0.isEmpty }.joined(separator: " "))
+    /// Gets a strip with recordings ready, so a tap on it sounds at once. In a task: the tile tap that
+    /// changed the strip doesn't wait for it.
+    private func prepareStrip(hadRecording: Bool) {
+        stripPreparation?.cancel()
+        guard hadRecording || strip.contains(where: { $0.recordingKey != nil }) else { return }
+        stripPreparation = Task {
+            guard !Task.isCancelled else { return }
+            await speech.prepareSentence(stripParts() ?? [])
+        }
     }
 
-    /// Says a history entry again (tapping it in the history box).
-    func replay(_ entry: SpeechHistory.Entry) {
+    /// Says the whole strip: one phrase, or its parts in order if a tile on it has a recording. Returns
+    /// the wait if a part wasn't ready yet.
+    @discardableResult
+    func speakStrip() -> Task<Void, Never>? {
+        guard !strip.isEmpty else { return nil }
         lastTouch = .now
+        if let parts = stripParts() { return speech.speak(parts) }
+        speech.speak(strip.map(\.spokenText).filter { !$0.isEmpty }.joined(separator: " "))
+        return nil
+    }
+
+    /// The strip as recordings and the words between them (neighbors without a recording are one phrase,
+    /// which sounds more natural). Nil if there's no recording to play.
+    func stripParts() -> [SpeechService.Part]? {
+        var parts: [SpeechService.Part] = []
+        var words: [String] = []
+        var hasRecording = false
+        func endPhrase() {
+            if !words.isEmpty { parts.append(.words(words.joined(separator: " "))) }
+            words = []
+        }
+        for cell in strip {
+            if cell.recordingKey != nil, let recording = recording(tileID: cell.id, saying: cell.spokenText) {
+                endPhrase()
+                parts.append(recording)
+                hasRecording = true
+            } else if !cell.spokenText.isEmpty {
+                words.append(cell.spokenText)
+            }
+        }
+        endPhrase()
+        return hasRecording ? parts : nil
+    }
+
+    /// A tile's recording, if it still has one and its words are still `text` (the tile may have been
+    /// changed or deleted since it was tapped).
+    private func recording(tileID: UUID, saying text: String) -> SpeechService.Part? {
+        guard let tile = fetchTile(tileID), let audio = tile.audioData, tile.spokenText == text else { return nil }
+        return .recording(id: Self.recordingKey(tile.id, audio), data: audio, words: text)
+    }
+
+    /// Says a history entry again: the tile's recording if it has one, else the words. It doesn't add
+    /// another entry. Returns the wait if the recording had to be loaded first.
+    @discardableResult
+    func replay(_ entry: SpeechHistory.Entry) -> Task<Void, Never>? {
+        lastTouch = .now
+        if let id = entry.tileID, let recording = recording(tileID: id, saying: entry.spokenText) {
+            return speech.speak([recording])
+        }
         speech.speak(entry.spokenText)
+        return nil
     }
 
     func clearStrip() { strip.removeAll() }
