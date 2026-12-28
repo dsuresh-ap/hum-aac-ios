@@ -41,25 +41,32 @@ public struct HumDocument: Equatable, Sendable {
     public func board(withID id: UUID) -> HumBoard? { boards.first { $0.id == id } }
 }
 
-/// One grid of tiles.
+/// One grid of tiles, or a photo scene: a photo whose areas are tiles.
 public struct HumBoard: Equatable, Sendable, Identifiable {
     public var id: UUID
     public var name: String
     public var rows: Int
     public var columns: Int
     public var isHome: Bool
+    /// Relative path of the scene's photo, e.g. "media/park.jpg". A board with a photo is a photo scene:
+    /// the child taps things in the photo (each tile's `area`). Home is never shown as a scene.
+    public var photo: String?
+    /// True when a scene shows only its photo, without the areas' outlines and labels. They still work.
+    public var hideOutlines: Bool
     public var tiles: [HumTile]
     public var extra: [String: JSONValue]
 
     public init(
         id: UUID = UUID(), name: String, rows: Int, columns: Int, isHome: Bool = false,
-        tiles: [HumTile] = [], extra: [String: JSONValue] = [:]
+        photo: String? = nil, hideOutlines: Bool = false, tiles: [HumTile] = [], extra: [String: JSONValue] = [:]
     ) {
         self.id = id
         self.name = name
         self.rows = rows
         self.columns = columns
         self.isHome = isHome
+        self.photo = photo
+        self.hideOutlines = hideOutlines
         self.tiles = tiles
         self.extra = extra
     }
@@ -98,13 +105,16 @@ public struct HumTile: Equatable, Sendable, Identifiable {
     public var symbol: String?
     /// Credit and licence of the picture (e.g. a symbol set's attribution). Travels with the picture.
     public var imageCredit: String?
+    /// Where the tile is in the photo, on a photo scene. It keeps its `row` and `column` too: versions of
+    /// Hum without scenes, and CarPlay, show the same tiles as a grid.
+    public var area: HumArea?
     public var extra: [String: JSONValue]
 
     public init(
         id: UUID = UUID(), label: String, spokenText: String, row: Int, column: Int,
         function: TileFunction? = nil, color: String? = nil, linkedBoardID: UUID? = nil,
         hidden: Bool = false, image: String? = nil, audio: String? = nil, symbol: String? = nil,
-        imageCredit: String? = nil, extra: [String: JSONValue] = [:]
+        imageCredit: String? = nil, area: HumArea? = nil, extra: [String: JSONValue] = [:]
     ) {
         self.id = id
         self.label = label
@@ -119,6 +129,7 @@ public struct HumTile: Equatable, Sendable, Identifiable {
         self.audio = audio
         self.symbol = symbol
         self.imageCredit = imageCredit
+        self.area = area
         self.extra = extra
     }
 }
@@ -203,7 +214,7 @@ extension HumDocument: Codable {
 }
 
 extension HumBoard: Codable {
-    static let knownKeys: Set<String> = ["id", "name", "rows", "columns", "isHome", "tiles"]
+    static let knownKeys: Set<String> = ["id", "name", "rows", "columns", "isHome", "photo", "hideOutlines", "tiles"]
 
     public init(from decoder: any Decoder) throws {
         let c = try decoder.container(keyedBy: AnyKey.self)
@@ -212,6 +223,8 @@ extension HumBoard: Codable {
         rows = try c.decode(Int.self, forKey: AnyKey("rows"))
         columns = try c.decode(Int.self, forKey: AnyKey("columns"))
         isHome = try c.decodeIfPresent(Bool.self, forKey: AnyKey("isHome")) ?? false
+        photo = try c.decodeIfPresent(String.self, forKey: AnyKey("photo"))
+        hideOutlines = try c.decodeIfPresent(Bool.self, forKey: AnyKey("hideOutlines")) ?? false
         tiles = try c.decodeIfPresent([HumTile].self, forKey: AnyKey("tiles")) ?? []
         extra = try c.unknownFields(excluding: Self.knownKeys)
     }
@@ -224,6 +237,8 @@ extension HumBoard: Codable {
         try c.encode(rows, forKey: AnyKey("rows"))
         try c.encode(columns, forKey: AnyKey("columns"))
         if isHome { try c.encode(true, forKey: AnyKey("isHome")) }
+        try c.encodeIfPresent(photo, forKey: AnyKey("photo"))
+        if hideOutlines { try c.encode(true, forKey: AnyKey("hideOutlines")) }
         try c.encode(tiles, forKey: AnyKey("tiles"))
     }
 }
@@ -231,7 +246,7 @@ extension HumBoard: Codable {
 extension HumTile: Codable {
     static let knownKeys: Set<String> = [
         "id", "label", "spokenText", "row", "column", "function", "color", "linkedBoardID",
-        "hidden", "image", "audio", "symbol", "imageCredit",
+        "hidden", "image", "audio", "symbol", "imageCredit", "area",
     ]
 
     public init(from decoder: any Decoder) throws {
@@ -250,6 +265,7 @@ extension HumTile: Codable {
         audio = try c.decodeIfPresent(String.self, forKey: AnyKey("audio"))
         symbol = try c.decodeIfPresent(String.self, forKey: AnyKey("symbol"))
         imageCredit = try c.decodeIfPresent(String.self, forKey: AnyKey("imageCredit"))
+        area = try c.decodeIfPresent(HumArea.self, forKey: AnyKey("area"))
         extra = try c.unknownFields(excluding: Self.knownKeys)
     }
 
@@ -269,6 +285,7 @@ extension HumTile: Codable {
         try c.encodeIfPresent(audio, forKey: AnyKey("audio"))
         try c.encodeIfPresent(symbol, forKey: AnyKey("symbol"))
         try c.encodeIfPresent(imageCredit, forKey: AnyKey("imageCredit"))
+        try c.encodeIfPresent(area, forKey: AnyKey("area"))
     }
 }
 
@@ -322,6 +339,36 @@ extension HumVoice: Codable {
         try c.encodeIfPresent(pitch, forKey: AnyKey("pitch"))
         try c.encodeIfPresent(volume, forKey: AnyKey("volume"))
     }
+}
+
+// MARK: - Fields an older Hum kept as unknown
+
+extension HumBoard {
+    /// An older Hum keeps fields it doesn't know in `extra`. Once Hum knows them, they move to their own
+    /// place. A value that can't be read is dropped.
+    public func readingKnownExtras() -> HumBoard {
+        guard !Self.knownKeys.isDisjoint(with: extra.keys) else { return self }
+        if let read = reread(self) { return read }
+        var copy = self
+        copy.extra = extra.filter { !Self.knownKeys.contains($0.key) }
+        return copy
+    }
+}
+
+extension HumTile {
+    /// Like `HumBoard.readingKnownExtras`.
+    public func readingKnownExtras() -> HumTile {
+        guard !Self.knownKeys.isDisjoint(with: extra.keys) else { return self }
+        if let read = reread(self) { return read }
+        var copy = self
+        copy.extra = extra.filter { !Self.knownKeys.contains($0.key) }
+        return copy
+    }
+}
+
+/// Written out and read again: unknown fields go into the same JSON object as the known ones.
+private func reread<T: Codable>(_ value: T) -> T? {
+    (try? JSONEncoder().encode(value)).flatMap { try? JSONDecoder().decode(T.self, from: $0) }
 }
 
 // MARK: - Encoding helpers

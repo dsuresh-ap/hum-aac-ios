@@ -28,6 +28,10 @@ public enum HumValidator {
             if board.rows * board.columns < 2 {
                 issues.append(.init(.error, .boardTooSmall(bName), path: bPath))
             }
+            // Only a warning: an older Hum can make a scene Home, and that setup must still open.
+            if board.isHome && board.photo != nil {
+                issues.append(.init(.warning, .homeIsAScene(bName), path: bPath + "/photo"))
+            }
 
             var occupied: [String: HumTile] = [:]
             for (t, tile) in board.tiles.enumerated() {
@@ -55,6 +59,11 @@ public enum HumValidator {
                     } else {
                         occupied[slot] = tile
                     }
+                }
+                if let area = tile.area, !area.isInsidePhoto {
+                    issues.append(.init(.error, .areaOutsidePhoto(tName), path: tPath + "/area"))
+                } else if tile.area == nil && board.photo != nil && !board.isHome {
+                    issues.append(.init(.warning, .noArea(tName, board: bName), path: tPath))
                 }
                 if let link = tile.linkedBoardID, doc.board(withID: link) == nil {
                     // A warning, not an error: a single-board export may link to boards in the full setup.

@@ -136,6 +136,12 @@ final class BoardStore {
         (try? context.fetch(FetchDescriptor<Board>(sortBy: [SortDescriptor(\.createdAt)]))) ?? []
     }
 
+    /// True if any board is a photo scene. Counts in the store, so no photo is loaded.
+    var hasScenes: Bool {
+        let scenes = FetchDescriptor<Board>(predicate: #Predicate { $0.photoData != nil && !$0.isHome })
+        return ((try? context.fetchCount(scenes)) ?? 0) > 0
+    }
+
     /// The board with this ID; the oldest, if sync made copies.
     func board(_ id: UUID) -> Board? {
         let descriptor = FetchDescriptor<Board>(predicate: #Predicate { $0.id == id }, sortBy: [SortDescriptor(\.createdAt)])
@@ -198,6 +204,7 @@ final class BoardStore {
             }
             tile.row = row
             tile.column = column
+            if tile.board?.id != board.id { tile.area = nil }  // it was a place in the other board's photo
             tile.board = board
             tile.positionUpdatedAt = now
             growRows(board, toFit: row)
@@ -228,6 +235,7 @@ final class BoardStore {
         }) {
             let now = Date.now
             tile.board?.updatedAt = now
+            tile.area = nil  // it was a place in the other board's photo
             tile.board = target
             tile.row = spot?.row
             tile.column = spot?.column
@@ -263,6 +271,7 @@ final class BoardStore {
         copy.imageData = source.imageData
         copy.imageCredit = source.imageCredit
         copy.audioData = source.audioData
+        copy.areaJSON = source.areaJSON
     }
 
     func setHidden(_ tile: Tile, _ hidden: Bool) {
@@ -431,7 +440,9 @@ final class BoardStore {
         }
     }
 
+    /// Not for a photo scene: Home is always a grid.
     func setHome(_ board: Board) {
+        guard !board.isScene else { return }
         change("Set Home Board") {
             for other in boards() { other.isHome = (other.id == board.id) }
         }
@@ -443,6 +454,8 @@ final class BoardStore {
         let copy = Board(name: String(localized: "\(board.name) copy", comment: "The name of a copied board."), rows: board.rows, columns: board.columns)
         change("Duplicate Board") {
             context.insert(copy)
+            copy.photoData = board.photoData
+            copy.hideOutlines = board.hideOutlines
             for source in board.tiles ?? [] {
                 let tile = Tile(label: source.label, spokenText: source.spokenText, row: source.row, column: source.column)
                 context.insert(tile)
@@ -471,6 +484,8 @@ final class BoardStore {
         }) {
             let board = Board(id: saved.id, name: saved.name, rows: saved.rows, columns: saved.columns, isHome: saved.isHome)
             board.createdAt = saved.createdAt
+            board.photoData = saved.photoData
+            board.hideOutlines = saved.hideOutlines
             board.extraJSON = saved.extraJSON
             context.insert(board)
             for savedTile in saved.tiles {
@@ -574,7 +589,7 @@ struct SavedTile {
     var isHidden: Bool
     var row, column: Int?
     var positionUpdatedAt, createdAt: Date
-    var imageData, audioData, extraJSON: Data?
+    var imageData, audioData, areaJSON, extraJSON: Data?
     var imageCredit: String?
 
     @MainActor
@@ -595,6 +610,7 @@ struct SavedTile {
         imageData = tile.imageData
         imageCredit = tile.imageCredit
         audioData = tile.audioData
+        areaJSON = tile.areaJSON
         extraJSON = tile.extraJSON
     }
 
@@ -611,6 +627,7 @@ struct SavedTile {
         tile.imageData = imageData
         tile.imageCredit = imageCredit
         tile.audioData = audioData
+        tile.areaJSON = areaJSON
         tile.extraJSON = extraJSON
         return tile
     }
@@ -623,6 +640,8 @@ struct SavedBoard {
     var rows, columns: Int
     var isHome: Bool
     var createdAt: Date
+    var photoData: Data?
+    var hideOutlines: Bool
     var extraJSON: Data?
     var tiles: [SavedTile]
 
@@ -634,6 +653,8 @@ struct SavedBoard {
         columns = board.columns
         isHome = board.isHome
         createdAt = board.createdAt
+        photoData = board.photoData
+        hideOutlines = board.hideOutlines
         extraJSON = board.extraJSON
         tiles = (board.tiles ?? []).map(SavedTile.init)
     }
@@ -654,7 +675,7 @@ private final class MadeIDs {
 private struct TileState {
     let id: UUID, boardID: UUID?
     let label: String, spokenText: String, functionRaw: String?, colorHex: String?
-    let linkedBoardID: UUID?, isHidden: Bool, symbol: String?, extraJSON: Data?
+    let linkedBoardID: UUID?, isHidden: Bool, symbol: String?, areaJSON: Data?, extraJSON: Data?
     let row: Int?, column: Int?, positionUpdatedAt: Date
     let updatedAt: Date
     let media: (image: Data?, credit: String?, audio: Data?)?
@@ -662,7 +683,8 @@ private struct TileState {
     init(_ tile: Tile, keepMedia: Bool) {
         id = tile.id; boardID = tile.board?.id
         label = tile.label; spokenText = tile.spokenText; functionRaw = tile.functionRaw; colorHex = tile.colorHex
-        linkedBoardID = tile.linkedBoardID; isHidden = tile.isHidden; symbol = tile.symbol; extraJSON = tile.extraJSON
+        linkedBoardID = tile.linkedBoardID; isHidden = tile.isHidden; symbol = tile.symbol
+        areaJSON = tile.areaJSON; extraJSON = tile.extraJSON
         row = tile.row; column = tile.column; positionUpdatedAt = tile.positionUpdatedAt
         updatedAt = tile.updatedAt
         media = keepMedia ? (tile.imageData, tile.imageCredit, tile.audioData) : nil
@@ -671,7 +693,8 @@ private struct TileState {
     func apply(to tile: Tile, boards: [UUID: Board]) {
         if tile.board?.id != boardID { tile.board = boardID.flatMap { boards[$0] } }
         tile.label = label; tile.spokenText = spokenText; tile.functionRaw = functionRaw; tile.colorHex = colorHex
-        tile.linkedBoardID = linkedBoardID; tile.isHidden = isHidden; tile.symbol = symbol; tile.extraJSON = extraJSON
+        tile.linkedBoardID = linkedBoardID; tile.isHidden = isHidden; tile.symbol = symbol
+        tile.areaJSON = areaJSON; tile.extraJSON = extraJSON
         tile.row = row; tile.column = column; tile.positionUpdatedAt = positionUpdatedAt
         tile.updatedAt = updatedAt
         if let media { tile.imageData = media.image; tile.imageCredit = media.credit; tile.audioData = media.audio }
@@ -680,15 +703,19 @@ private struct TileState {
 
 private struct BoardState {
     let id: UUID, name: String, rows: Int, columns: Int, isHome: Bool, extraJSON: Data?, updatedAt: Date
+    let photoData: Data?, hideOutlines: Bool
 
     init(_ board: Board) {
         id = board.id; name = board.name; rows = board.rows; columns = board.columns
         isHome = board.isHome; extraJSON = board.extraJSON; updatedAt = board.updatedAt
+        photoData = board.photoData; hideOutlines = board.hideOutlines
     }
 
     func apply(to board: Board) {
         board.name = name; board.rows = rows; board.columns = columns
         board.isHome = isHome; board.extraJSON = extraJSON; board.updatedAt = updatedAt
+        if board.photoData != photoData { board.photoData = photoData }
+        board.hideOutlines = hideOutlines
     }
 }
 

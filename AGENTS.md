@@ -12,7 +12,8 @@ agents asked by a parent to **write or edit a Hum setup** (`hum.json` / `.hum`).
    `label` is a short version shown on the tile.
 3. **Keep IDs and positions stable.** When you edit an existing file, never change an existing tile's
    `id`, `row` or `column` unless the parent explicitly asked to move it. The child has learned where
-   every tile is (motor planning). New tiles get a fresh random UUID and an **empty** spot.
+   every tile is (motor planning). On a photo scene the same goes for the board's `photo` and each tile's
+   `area`. New tiles get a fresh random UUID and an **empty** spot.
 4. **Never add praise, reward or compliance phrases**: no "good job", "well done", "quiet hands",
    "look at me", "first work then…", stickers, tokens or stars. Tiles are the child's voice.
 5. **Protest and regulation tiles are first-class.** "No thank you", "Stop!", "All done",

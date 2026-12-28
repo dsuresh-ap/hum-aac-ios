@@ -57,7 +57,9 @@ struct BoardManagerView: View {
                             }
                             Button("Duplicate", systemImage: "plus.square.on.square") { model.store.duplicate(board) }
                             if !board.isHome {
-                                Button("Make Home board", systemImage: "house") { model.store.setHome(board) }
+                                if !board.isScene {
+                                    Button("Make Home board", systemImage: "house") { model.store.setHome(board) }
+                                }
                                 Button("Delete…", systemImage: "trash", role: .destructive) { boardToDelete = board }
                             }
                         }
@@ -178,7 +180,7 @@ private struct BoardDetailView: View {
             Section {
                 if board.isHome {
                     Label("This is the Home board. It opens first.", systemImage: "house.fill")
-                } else {
+                } else if !board.isScene {  // Home is always a grid
                     Button("Make this the Home board", systemImage: "house", action: onMakeHome)
                 }
                 Button("Duplicate", systemImage: "plus.square.on.square") { model.store.duplicate(board) }

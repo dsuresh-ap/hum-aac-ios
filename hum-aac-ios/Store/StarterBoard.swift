@@ -91,7 +91,7 @@ enum StarterBoard {
     }
 
     private static func isUntouched(_ board: Board, starter: HumBoard, media: [String: Data]) -> Bool {
-        guard board.rows == starter.rows, board.columns == starter.columns else { return false }
+        guard board.rows == starter.rows, board.columns == starter.columns, board.photoData == nil else { return false }
         let tiles = (board.tiles ?? []).filter { !$0.isDeleted }
         guard tiles.count == starter.tiles.count else { return false }
         let expected = Dictionary(uniqueKeysWithValues: starter.tiles.map { ($0.id, $0) })

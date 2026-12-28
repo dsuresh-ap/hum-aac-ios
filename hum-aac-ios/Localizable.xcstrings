@@ -2,6 +2,211 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {},
+    "%@ has a scene photo, but it is marked as Home. Home is always a grid, so the photo only shows if this board isn't Home." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat ein Szenenfoto, ist aber als Starttafel markiert. Die Starttafel ist immer ein Raster. Das Foto erscheint nur, wenn diese Tafel nicht die Starttafel ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tiene una foto de escena, pero está marcado como Inicio. Inicio siempre es una cuadrícula, así que la foto solo aparece si este tablero no es el de Inicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a une photo de scène, mais c'est le tableau d'Accueil. L'Accueil est toujours une grille : la photo n'apparaît que si ce tableau n'est pas l'Accueil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha una foto della scena, ma è impostata come Home. La Home è sempre una griglia, quindi la foto appare solo se questa tabella non è la Home."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tem uma foto de cena, mas está marcada como Início. O Início é sempre uma grade, então a foto só aparece se esta prancha não for a de Início."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 有场景照片，但被设为主页。主页始终是网格，因此只有当它不是主页时才会显示照片。"
+          }
+        }
+      }
+    },
+    "%@ has an area that goes outside the photo." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat einen Bereich, der über das Foto hinausgeht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tiene una zona que se sale de la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a une zone qui dépasse de la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha un'area che esce dalla foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tem uma área que sai da foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 的区域超出了照片。"
+          }
+        }
+      }
+    },
+    "%@ has no area in the photo. Your child can't tap it there. (%@)" : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ hat keinen Bereich im Foto. Ihr Kind kann es dort nicht antippen. (%2$@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ no tiene una zona en la foto. Tu hijo no puede tocarla ahí. (%2$@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ n'a pas de zone dans la photo. Votre enfant ne peut pas la toucher. (%2$@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ non ha un'area nella foto. Il bambino non può toccarla lì. (%2$@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ não tem uma área na foto. A criança não consegue tocar nele ali. (%2$@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ 在照片中没有区域，孩子无法在照片中点按它。（%2$@）"
+          }
+        }
+      }
+    },
+    "%@ needs the photo “%@”, which isn't in the file. Its tiles will show as a grid." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ braucht das Foto „%2$@“, das nicht in der Datei ist. Die Felder werden als Raster angezeigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ necesita la foto “%2$@”, que no está en el archivo. Sus casillas se mostrarán como una cuadrícula."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ a besoin de la photo « %2$@ », qui n'est pas dans le fichier. Ses cases s'afficheront en grille."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ha bisogno della foto “%2$@”, che non è nel file. Le sue caselle verranno mostrate come griglia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ precisa da foto “%2$@”, que não está no arquivo. Os cartões vão aparecer em grade."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ 需要照片“%2$@”，但文件中没有这张照片。其中的卡片会以网格显示。"
+          }
+        }
+      }
+    },
+    "Older versions of Hum show a photo scene as a grid of tiles, without its photo." : {
+      "comment" : "Below the export buttons, when a board is a photo scene (a photo whose parts the child taps).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ältere Versionen von Hum zeigen eine Fotoszene als Raster aus Feldern, ohne das Foto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las versiones anteriores de Hum muestran una escena con foto como una cuadrícula de casillas, sin la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les anciennes versions de Hum affichent une scène photo comme une grille de cases, sans la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le versioni precedenti di Hum mostrano una scena fotografica come una griglia di caselle, senza la foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versões anteriores do Hum mostram uma cena com foto como uma grade de cartões, sem a foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "旧版 Hum 会将照片场景显示为卡片网格，不显示照片。"
+          }
+        }
+      }
+    },
     "Open browser" : {
       "comment" : "Button that opens the parent's web browser at a picture search.",
       "localizations" : {

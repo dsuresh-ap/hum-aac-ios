@@ -12,15 +12,21 @@ import UIKit
 import AppKit
 #endif
 
-/// Prepares photos for tiles: downscale to at most 1024 px on the long edge, fix rotation, and store as
-/// JPEG. JPEG (not HEIC) keeps `.hum` and `.obz` exports readable by every other tool.
+/// Prepares photos: downscale to at most 1024 px on the long edge (2048 for a photo scene, which fills the
+/// screen), fix rotation, and store as JPEG. JPEG (not HEIC) keeps `.hum` and `.obz` exports readable by every other tool.
 nonisolated enum ImageProcessing {
     static let maxPixelSize = 1024
+    static let maxScenePixelSize = 2048
 
     /// Photos, symbols (PNG with transparency) and SVG symbols all end up as a JPEG on white.
-    static func tileImageData(from data: Data) -> Data? {
+    static func tileImageData(from data: Data) -> Data? { imageData(from: data, maxPixels: maxPixelSize) }
+
+    /// The photo of a photo scene.
+    static func scenePhotoData(from data: Data) -> Data? { imageData(from: data, maxPixels: maxScenePixelSize) }
+
+    private static func imageData(from data: Data, maxPixels: Int) -> Data? {
         if let source = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceGetCount(source) > 0 {
-            guard let image = thumbnail(source, maxPixels: maxPixelSize) else { return nil }
+            guard let image = thumbnail(source, maxPixels: maxPixels) else { return nil }
             return jpegData(onWhite(image))
         }
         // ImageIO doesn't read SVG (Mulberry symbols); the platform image classes can.
@@ -45,18 +51,18 @@ nonisolated enum ImageProcessing {
     /// exports) is kept byte for byte, so round trips don't lose quality. Anything else (big photos,
     /// transparent PNGs, HEIC, SVG on macOS) is processed like a new photo. Nil when it can't be read
     /// here, e.g. SVG on iOS (see `ImportService.renderImportedSVGs`) or a file that isn't a picture.
-    static func normalizedImportImage(_ data: Data) -> Data? {
+    static func normalizedImportImage(_ data: Data, maxPixels: Int = maxPixelSize) -> Data? {
         if let source = CGImageSourceCreateWithData(data as CFData, nil), CGImageSourceGetCount(source) > 0,
            CGImageSourceGetType(source) as String? == UTType.jpeg.identifier,
            let properties = CGImageSourceCopyPropertiesAtIndex(source, 0, nil) as? [CFString: Any] {
             let width = properties[kCGImagePropertyPixelWidth] as? Int ?? .max
             let height = properties[kCGImagePropertyPixelHeight] as? Int ?? .max
             let orientation = properties[kCGImagePropertyOrientation] as? Int ?? 1
-            if max(width, height) <= maxPixelSize, orientation == 1, properties[kCGImagePropertyGPSDictionary] == nil {
+            if max(width, height) <= maxPixels, orientation == 1, properties[kCGImagePropertyGPSDictionary] == nil {
                 return data
             }
         }
-        return tileImageData(from: data)
+        return imageData(from: data, maxPixels: maxPixels)
     }
 
     static func isSVG(_ data: Data) -> Bool {

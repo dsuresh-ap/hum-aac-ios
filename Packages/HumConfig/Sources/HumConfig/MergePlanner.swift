@@ -8,6 +8,7 @@ import Foundation
 /// This is where the motor-plan rule is enforced for imports, AI proposals and App Intents:
 /// - **Merge** (default): add new boards and tiles, update matching IDs, and never move or delete
 ///   anything. A new tile whose spot is taken becomes *unplaced*; it never pushes another tile.
+///   A photo scene that is already in Hum keeps its photo, and its tiles keep their areas in it.
 /// - **Replace everything**: the incoming file becomes the setup. The app makes a backup first.
 public enum MergePlanner {
     public enum Mode: Sendable { case merge, replace }
@@ -99,6 +100,8 @@ public enum MergePlanner {
 
         for incomingBoard in incoming.boards {
             let boardPosition: Int
+            // The board is becoming a scene with this file's photo, so the file's areas fit it.
+            var takesPhoto = false
             if let existingIndex = result.boards.firstIndex(where: { $0.id == incomingBoard.id }) {
                 boardPosition = existingIndex
                 // Rename is fine, unless this is the file's Home and yours is another board: it came in as
@@ -110,6 +113,12 @@ public enum MergePlanner {
                 result.boards[existingIndex].rows = max(result.boards[existingIndex].rows, incomingBoard.rows)
                 result.boards[existingIndex].columns = max(result.boards[existingIndex].columns, incomingBoard.columns)
                 result.boards[existingIndex].extra.merge(incomingBoard.extra) { _, new in new }
+                // Another photo would put other things under the areas the child knows. And Home stays a grid.
+                if result.boards[existingIndex].photo == nil, !result.boards[existingIndex].isHome, incomingBoard.photo != nil {
+                    takesPhoto = true
+                    result.boards[existingIndex].photo = incomingBoard.photo
+                    result.boards[existingIndex].hideOutlines = incomingBoard.hideOutlines
+                }
             } else {
                 var newBoard = incomingBoard
                 newBoard.tiles = []
@@ -129,7 +138,9 @@ public enum MergePlanner {
                 if let (b, t) = tileIndex[incomingTile.id] {
                     // Existing tile: update what it says and looks like, keep where it is.
                     let before = result.boards[b].tiles[t]
-                    let updated = updatedTile(before, from: incomingTile)
+                    var updated = updatedTile(before, from: incomingTile)
+                    // The area is a place, like the spot on the grid: the tile keeps the one it has.
+                    if b == boardPosition, takesPhoto || before.area == nil { updated.area = incomingTile.area }
                     if updated != before {
                         result.boards[b].tiles[t] = updated
                         changed.insert(updated.id)
@@ -207,11 +218,13 @@ public enum MergePlanner {
             for tile in board.tiles {
                 seen.insert(tile.id)
                 guard let (before, oldBoardID) = old[tile.id] else { added.insert(tile.id); continue }
-                if before.row != tile.row || before.column != tile.column || oldBoardID != board.id {
+                let areaMoved = before.area != nil && tile.area != nil && before.area != tile.area
+                if before.row != tile.row || before.column != tile.column || oldBoardID != board.id || areaMoved {
                     summary.movedTiles += 1
                 }
                 var a = before, b = tile
                 (a.row, a.column, b.row, b.column) = (0, 0, 0, 0)
+                if areaMoved { a.area = b.area }
                 if a != b { changed.insert(tile.id) }
             }
         }
