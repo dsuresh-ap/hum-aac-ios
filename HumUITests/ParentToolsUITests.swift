@@ -190,7 +190,7 @@ final class ParentToolsUITests: XCTestCase {
         let app = launchHum(["-skipFirstRun", "-startInParent"])
         tapToolbar(app, "settings", label: "Settings")
         let row = el(app, "settings.pronunciation")
-        scrollTo(app, row)
+        scrollClearOfBottomBar(app, row)
         row.tap()
         XCTAssertTrue(el(app, "pronunciation.add").waitForExistence(timeout: 5))
         el(app, "pronunciation.add").tap()
