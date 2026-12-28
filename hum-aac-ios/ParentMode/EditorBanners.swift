@@ -10,6 +10,8 @@ struct EditBand: View {
     let parentName: String?
     let onBack: () -> Void
     let onGridSize: () -> Void
+    let onChangePhoto: () -> Void
+    @Environment(AppModel.self) private var model
     @Environment(\.horizontalSizeClass) private var sizeClass
     #if os(iOS)
     @Environment(\.verticalSizeClass) private var verticalSizeClass
@@ -37,7 +39,13 @@ struct EditBand: View {
                     .font(.system(.title3, design: .serif, weight: .semibold))
                     .lineLimit(1).minimumScaleFactor(0.7)
                 // iPhone: one short line, so the grid keeps the room (BUGS.md, HUM-010).
-                if tight {
+                // A scene's help is under the photo.
+                if board.isScene {
+                    if !tight {
+                        Text("Your child taps these parts of the photo. Your child sees changes when you tap Done.")
+                            .font(.callout).foregroundStyle(.secondary)
+                    }
+                } else if tight {
                     if parentName == nil {
                         Text("Tap a tile to change it. Drag to move.")
                             .font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
@@ -49,22 +57,40 @@ struct EditBand: View {
                 }
             }
             Spacer(minLength: 0)
-            Button(action: onGridSize) {
-                HStack(spacing: 8) {
-                    Image(systemName: "square.grid.2x2")
-                    Text("\(board.columns) across").monospacedDigit()
+            if board.isScene {
+                photoMenu
+            } else {
+                Button(action: onGridSize) {
+                    HStack(spacing: 8) {
+                        Image(systemName: "square.grid.2x2")
+                        Text("\(board.columns) across").monospacedDigit()
+                    }
+                    .font(.callout.weight(.semibold))
                 }
-                .font(.callout.weight(.semibold))
+                .buttonStyle(.bordered)
+                .accessibilityLabel("Tile size: \(board.columns) across")
+                .accessibilityHint("Makes the tiles on this board bigger or smaller")
+                .accessibilityIdentifier("gridSize")
             }
-            .buttonStyle(.bordered)
-            .accessibilityLabel("Tile size: \(board.columns) across")
-            .accessibilityHint("Makes the tiles on this board bigger or smaller")
-            .accessibilityIdentifier("gridSize")
         }
         .padding(.horizontal, Theme.gridPadding + 4)
         .padding(.vertical, 12)
         .frame(maxWidth: .infinity, alignment: .leading)
         .background(Theme.editBand)
+    }
+
+    /// What a scene has in place of the tile size.
+    private var photoMenu: some View {
+        Menu {
+            Button("Change photo…", systemImage: "photo", action: onChangePhoto)
+            Toggle("Show outlines and labels", isOn: Binding(get: { !board.hideOutlines }, set: { model.store.setHideOutlines(!$0, of: board) }))
+        } label: {
+            Label("Photo", systemImage: "photo").font(.callout.weight(.semibold))
+        }
+        .menuStyle(.button)
+        .buttonStyle(.bordered)
+        .fixedSize()
+        .accessibilityIdentifier("scenePhotoMenu")
     }
 }
 

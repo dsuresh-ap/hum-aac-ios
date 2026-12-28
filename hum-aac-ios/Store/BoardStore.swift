@@ -220,6 +220,12 @@ final class BoardStore {
         return nil
     }
 
+    /// Like `firstEmptySpot`, but a full board gets one more row. For a scene: its grid only gives the
+    /// reading order (and what older versions show), so it can grow by itself. Nil at the most rows.
+    func nextSpot(on board: Board) -> (row: Int, column: Int)? {
+        firstEmptySpot(on: board) ?? (board.rows < HumValidator.rowRange.upperBound ? (board.rows, 0) : nil)
+    }
+
     /// Moves a tile into another board (a folder), keeping its ID, photo and recording. Its old spot
     /// stays empty. It goes to the first empty spot there, or the "needs a spot" tray if the board is
     /// full. Nothing else moves. Returns true when it got a spot.
@@ -250,12 +256,14 @@ final class BoardStore {
     @discardableResult
     func duplicate(_ tile: Tile) -> Tile? {
         guard let board = tile.board else { return nil }
-        let spot = firstEmptySpot(on: board)
+        let spot = board.isScene ? nextSpot(on: board) : firstEmptySpot(on: board)
         let copy = Tile(label: tile.label, spokenText: tile.spokenText, row: spot?.row, column: spot?.column)
         change("Duplicate Tile") {
             context.insert(copy)
             copyDetails(of: tile, to: copy)
+            if board.isScene { copy.area = tile.area.map(SceneEditing.nudged) }
             copy.board = board
+            if let spot { growRows(board, toFit: spot.row) }
             board.updatedAt = .now
         }
         return copy
@@ -407,6 +415,84 @@ final class BoardStore {
             host.updatedAt = .now
         }
         return folder
+    }
+
+    // MARK: Photo scenes
+
+    /// Makes a photo scene and a folder tile on `host` that opens it, with the photo as its picture. The
+    /// tile goes where `addFolder` puts it. One undo step of its own: SwiftData's redo forgets the photo.
+    /// `id` and `tileID` are for that redo.
+    @discardableResult
+    func addScene(named name: String, photo: Data, on host: Board, columns: Int, id: UUID = UUID(), tileID: UUID = UUID()) -> Board {
+        let spot = firstEmptySpot(on: host)
+        let hostID = host.id
+        let scene = Board(id: id, name: name, rows: columns == 1 ? 2 : 1, columns: columns, isHome: false)
+        change("New Photo Scene", restoring: [], boards: [hostID], redo: { store in
+            guard let host = store.board(hostID) else { return }
+            store.addScene(named: name, photo: photo, on: host, columns: columns, id: id, tileID: tileID)
+        }) {
+            context.insert(scene)
+            scene.photoData = photo
+            let tile = Tile(id: tileID, label: name, spokenText: "", row: spot?.row, column: spot?.column)
+            context.insert(tile)
+            tile.board = host
+            tile.linkedBoardID = scene.id
+            tile.symbol = EmojiSuggester.suggestion(label: name, spokenText: "") ?? "📁"
+            tile.imageData = ImageProcessing.tileImageData(from: photo)
+            host.updatedAt = .now
+        }
+        return scene
+    }
+
+    /// Changes a scene's photo. The areas stay. SwiftData can't undo a replaced picture (see
+    /// `replaceMedia`), so Undo puts the old photo back itself.
+    func setScenePhoto(_ photo: Data?, of scene: Board) {
+        let (id, before) = (scene.id, scene.photoData)
+        change("Change Photo", undo: { store in
+            if let scene = store.board(id) { store.setScenePhoto(before, of: scene) }
+        }) {
+            scene.photoData = photo
+            scene.updatedAt = .now
+        }
+    }
+
+    func setHideOutlines(_ hide: Bool, of scene: Board) {
+        change(hide ? "Hide Outlines" : "Show Outlines") {
+            scene.hideOutlines = hide
+            scene.updatedAt = .now
+        }
+    }
+
+    /// Moves or resizes a tile's area, or puts the tile in the photo. A tile without a spot on the grid gets
+    /// one. False when there is no spot left.
+    ///
+    /// A drag changes only the tile, never its board too: SwiftData's undo of a change to both can lose the
+    /// tile's board (about every second time). So a tile that needs a spot has its own undo, because the
+    /// board may grow.
+    @discardableResult
+    func setArea(_ area: HumArea, of tile: Tile) -> Bool {
+        guard let board = tile.board else { return false }
+        if tile.row != nil && tile.column != nil {
+            change("Change Area") {
+                tile.area = area
+                tile.updatedAt = .now
+            }
+            return true
+        }
+        guard let spot = nextSpot(on: board) else { return false }
+        let id = tile.id
+        change("Put in Photo", restoring: [id], boards: [board.id], redo: { store in
+            if let tile = store.liveTile(id) { store.setArea(area, of: tile) }
+        }) {
+            let now = Date.now
+            tile.area = area
+            tile.updatedAt = now
+            (tile.row, tile.column) = (spot.row, spot.column)
+            tile.positionUpdatedAt = now
+            growRows(board, toFit: spot.row)
+            board.updatedAt = now
+        }
+        return true
     }
 
     /// "snack" → "Snack": a folder title from a tile label.

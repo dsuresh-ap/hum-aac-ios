@@ -3,6 +3,7 @@
 
 import SwiftUI
 import SwiftData
+import HumConfig
 
 /// Parent (edit) mode: the same grid the child sees, with edit affordances.
 ///
@@ -13,6 +14,7 @@ struct ParentEditorView: View {
     @Query(sort: \Board.createdAt) private var boards: [Board]
 
     @State private var editor: TileEditorRequest?
+    @State private var scenePhoto: ScenePhotoSheet.Request?
     @State private var showBoards = false
     @State private var showSettings = false
     @State private var showSharing = false
@@ -30,7 +32,7 @@ struct ParentEditorView: View {
     }
 
     private var anySheet: Bool {
-        editor != nil || showBoards || showSettings || showSharing || showGridSize || showHistory || showAI || showPaste || showFinder
+        editor != nil || scenePhoto != nil || showBoards || showSettings || showSharing || showGridSize || showHistory || showAI || showPaste || showFinder
     }
 
     var body: some View {
@@ -42,18 +44,25 @@ struct ParentEditorView: View {
                             board: board,
                             parentName: model.editPath.last.flatMap { id in boards.first { $0.id == id }?.name },
                             onBack: model.backInEditor,
-                            onGridSize: { showGridSize = true })
+                            onGridSize: { showGridSize = true },
+                            onChangePhoto: { changePhoto(of: board) })
                         // Below the band, not over it.
                         if let report = model.lastImport {
                             ImportBanner(report: report,
                                          onOpen: { model.editBoard($0); model.lastImport = nil },
                                          onClose: { model.lastImport = nil })
                         }
-                        EditGrid(board: board, editor: $editor, errorMessage: $errorMessage, notice: $notice,
-                                 openFolder: model.openFolderInEditor)
-                            .padding(Theme.gridPadding)
-                        if !board.unplacedTiles.isEmpty {
-                            UnplacedTray(board: board, editor: $editor)
+                        if board.isScene {
+                            SceneEditor(board: board, editor: $editor, errorMessage: $errorMessage,
+                                        openFolder: model.openFolderInEditor, changePhoto: { changePhoto(of: board) })
+                                .id(board.id)  // another scene starts with nothing selected
+                        } else {
+                            EditGrid(board: board, editor: $editor, errorMessage: $errorMessage, notice: $notice,
+                                     openFolder: model.openFolderInEditor)
+                                .padding(Theme.gridPadding)
+                            if !board.unplacedTiles.isEmpty {
+                                UnplacedTray(board: board, editor: $editor)
+                            }
                         }
                     }
                     .overlay(alignment: .bottom) {
@@ -78,6 +87,7 @@ struct ParentEditorView: View {
             .sheet(item: $editor) { request in
                 TileEditorSheet(request: request).modifier(PageSizedSheet())
             }
+            .sheet(item: $scenePhoto) { ScenePhotoSheet(request: $0).modifier(PageSizedSheet()) }
             .sheet(isPresented: $showBoards) { BoardManagerView().modifier(PageSizedSheet()) }
             .sheet(isPresented: $showSettings) { SettingsView().modifier(PageSizedSheet()) }
             .sheet(isPresented: $showSharing) { SetupSharingView().modifier(PageSizedSheet()) }
@@ -121,9 +131,10 @@ struct ParentEditorView: View {
         EditorCommands(
             newTile: { addNew(folder: false) },
             newFolder: { addNew(folder: true) },
+            newScene: newScene,
             pastePhrases: { showPaste = true },
             aiHelper: AIHelper.isSupportedOnThisDevice ? { showAI = true } : nil,
-            gridSize: { showGridSize = true },
+            gridSize: board?.isScene == true ? nil : { showGridSize = true },
             foldersList: { showBoards = true },
             find: { showFinder = true },
             back: model.editPath.isEmpty ? nil : { model.backInEditor() },
@@ -137,11 +148,31 @@ struct ParentEditorView: View {
     /// New tile or folder in the first empty spot of this board.
     private func addNew(folder: Bool) {
         guard let board else { return }
+        if board.isScene {
+            guard let spot = model.store.nextSpot(on: board) else {
+                errorMessage = String(localized: "This photo already has as many parts as Hum can keep.")
+                return
+            }
+            // It starts in the middle of the photo; the parent then moves it.
+            editor = TileEditorRequest(kind: .new(boardID: board.id, row: spot.row, column: spot.column),
+                                       startsAsFolder: folder, area: SceneEditing.middle(.box))
+            return
+        }
         guard let spot = model.store.firstEmptySpot(on: board) else {
             errorMessage = String(localized: "\(board.name) is full. Make the tiles smaller (the size button at the top right) or hide a tile you don't need.")
             return
         }
         editor = TileEditorRequest(kind: .new(boardID: board.id, row: spot.row, column: spot.column), startsAsFolder: folder)
+    }
+
+    /// A new photo scene, with its folder tile on this board.
+    private func newScene() {
+        guard let board else { return }
+        scenePhoto = ScenePhotoSheet.Request(hostID: board.id)
+    }
+
+    private func changePhoto(of scene: Board) {
+        scenePhoto = ScenePhotoSheet.Request(sceneID: scene.id, hostID: scene.id)
     }
 
     @ToolbarContentBuilder
@@ -166,6 +197,7 @@ struct ParentEditorView: View {
             Menu {
                 Button("New tile", systemImage: "plus.square") { addNew(folder: false) }
                 Button("New folder", systemImage: "folder.badge.plus") { addNew(folder: true) }
+                Button("New photo scene…", systemImage: "photo.badge.plus", action: newScene)
                 Button("Paste phrases…", systemImage: "list.bullet.rectangle") { showPaste = true }
             } label: {
                 Label("Add", systemImage: "plus")
@@ -252,4 +284,6 @@ struct TileEditorRequest: Identifiable {
     let kind: Kind
     /// "New folder": the sheet asks for a name first and makes the folder on Save.
     var startsAsFolder = false
+    /// Where a new tile is in the scene's photo.
+    var area: HumArea?
 }

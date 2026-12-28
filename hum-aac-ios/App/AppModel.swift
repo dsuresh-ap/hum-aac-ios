@@ -248,6 +248,9 @@ final class AppModel {
     @ObservationIgnored private var lastTouch = Date.distantPast
     @ObservationIgnored private var pendingRefresh: Task<Void, Never>?
     @ObservationIgnored private let photos = TilePhotoCache()
+
+    /// The decoded photo of a scene, for the editor.
+    func scenePhoto(for board: Board) -> CGImage? { photos.scenePhoto(for: board) }
     #if os(iOS)
     @ObservationIgnored private let haptic = UIImpactFeedbackGenerator(style: .light)
     #endif

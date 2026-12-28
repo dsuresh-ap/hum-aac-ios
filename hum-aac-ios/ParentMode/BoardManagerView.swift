@@ -125,7 +125,11 @@ struct BoardManagerView: View {
                 Image(systemName: board.isHome ? "house.fill" : isInCar ? "car" : "folder")
             }
             Spacer()
-            Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
+            if board.isScene {
+                Text("Photo scene").foregroundStyle(.secondary)
+            } else {
+                Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
+            }
         }
     }
 
@@ -163,19 +167,21 @@ private struct BoardDetailView: View {
                 TextField("Name", text: $name)
                     .onSubmit { if !name.isEmpty { model.store.rename(board, to: name) } }
             }
-            Section {
-                Button {
-                    showGridSize = true
-                } label: {
-                    LabeledContent("Tile size") {
-                        HStack(spacing: 8) {
-                            Image(systemName: "square.grid.2x2")
-                            Text("\(board.columns) across").monospacedDigit()
+            if !board.isScene {  // the photo fills the screen
+                Section {
+                    Button {
+                        showGridSize = true
+                    } label: {
+                        LabeledContent("Tile size") {
+                            HStack(spacing: 8) {
+                                Image(systemName: "square.grid.2x2")
+                                Text("\(board.columns) across").monospacedDigit()
+                            }
                         }
                     }
+                } footer: {
+                    Text("Make the tiles bigger or smaller. Tiles keep their order.")
                 }
-            } footer: {
-                Text("Make the tiles bigger or smaller. Tiles keep their order.")
             }
             Section {
                 if board.isHome {

@@ -20,8 +20,7 @@ struct SceneView: View {
                 Image(decorative: scene.photo, scale: 1)
                     .resizable()
                     .clipShape(.rect(cornerRadius: SceneMetrics.photoCorner, style: .continuous))
-                    .frame(width: photo.width, height: photo.height)
-                    .offset(x: photo.minX, y: photo.minY)
+                    .placed(at: photo)
                 areas(in: photo)
             }
         }
@@ -43,8 +42,7 @@ struct SceneView: View {
                               speakOnTouchDown: settings.activation == .touchDown) { tapTime in
                     model.tap(item.cell, tapTime: tapTime)
                 }
-                .frame(width: rect.width, height: rect.height)
-                .offset(x: rect.minX, y: rect.minY)
+                .placed(at: rect)
                 .accessibilitySortPriority(-Double(item.order))
             }
             // Labels and the finder's ring lie over all areas and never take a touch.
@@ -52,15 +50,16 @@ struct SceneView: View {
                 let rect = SceneMetrics.rect(of: item.area, in: photo)
                 if scene.showsOutlines, settings.showLabels || item.cell.linkedBoardID != nil {
                     let width = SceneMetrics.labelWidth(for: rect, in: photo)
-                    SceneLabel(cell: item.cell, showsText: settings.showLabels, fontSize: SceneMetrics.labelSize(for: rect, in: photo))
+                    SceneLabel(label: item.cell.label, isFolder: item.cell.linkedBoardID != nil, function: item.cell.function,
+                               hex: item.cell.colorHex, showsText: settings.showLabels,
+                               fontSize: SceneMetrics.labelSize(for: rect, in: photo))
                         .padding(.vertical, 6)
                         .frame(width: width, height: rect.height, alignment: settings.labelPosition == .top ? .top : .bottom)
                         .offset(x: rect.midX - width / 2, y: rect.minY)
                 }
                 if hint == .tile(item.cell.id) {
                     FinderGlow(cornerRadius: SceneMetrics.corner(of: rect.size), isOval: item.area.shape == .oval)
-                        .frame(width: rect.width, height: rect.height)
-                        .offset(x: rect.minX, y: rect.minY)
+                        .placed(at: rect)
                 }
             }
             .allowsHitTesting(false)
@@ -133,19 +132,15 @@ private struct SceneAreaView: View {
     let onTap: (UInt64) -> Void
 
     @State private var pressed = false
-    @Environment(\.colorSchemeContrast) private var contrast
 
     var body: some View {
         GeometryReader { geo in
             let shape = AreaShape(isOval: isOval, cornerRadius: SceneMetrics.corner(of: geo.size))
             shape.fill(Color.white.opacity(pressed ? 0.35 : 0))
                 .overlay {
-                    // The tile's color between two dark lines, so it shows on light and dark photos. Without
-                    // outlines it still shows while a finger is on it: the child sees what they touched.
+                    // Without outlines it still shows while a finger is on it: the child sees what they touched.
                     if showsOutline || pressed {
-                        let width: CGFloat = contrast == .increased ? 6 : 4
-                        shape.strokeBorder(Color.black.opacity(0.55), lineWidth: width + 2)
-                        shape.inset(by: 1).strokeBorder(Theme.outlineColor(function: cell.function, hex: cell.colorHex), lineWidth: width)
+                        SceneOutline(shape: shape, function: cell.function, hex: cell.colorHex)
                     }
                 }
                 .contentShape(shape)
@@ -157,28 +152,54 @@ private struct SceneAreaView: View {
     }
 }
 
+/// An area's outline: the tile's color between two dark lines, so it shows on light and dark photos.
+struct SceneOutline: View {
+    let shape: AreaShape
+    let function: TileFunction?
+    let hex: String?
+    @Environment(\.colorSchemeContrast) private var contrast
+
+    var body: some View {
+        let width: CGFloat = contrast == .increased ? 6 : 4
+        shape.strokeBorder(Color.black.opacity(0.55), lineWidth: width + 2)
+            .overlay { shape.inset(by: 1).strokeBorder(Theme.outlineColor(function: function, hex: hex), lineWidth: width) }
+    }
+}
+
+extension View {
+    /// Puts the view at `rect` in a stack that starts at the top left.
+    func placed(at rect: CGRect) -> some View {
+        frame(width: rect.width, height: rect.height).offset(x: rect.minX, y: rect.minY)
+    }
+}
+
 /// An area's label, on its tile's color. A small folder mark shows that it opens another board.
-private struct SceneLabel: View {
-    let cell: BoardSnapshot.Cell
+struct SceneLabel: View {
+    let label: String
+    let isFolder: Bool
+    var isHidden = false
+    let function: TileFunction?
+    let hex: String?
     let showsText: Bool
     let fontSize: CGFloat
 
     var body: some View {
         HStack(spacing: 5) {
-            if cell.linkedBoardID != nil {
+            if isFolder {
                 Image(systemName: "folder.fill").font(.system(size: fontSize * 0.7, weight: .bold)).opacity(0.7)
             }
+            if isHidden { Image(systemName: "eye.slash").font(.system(size: fontSize * 0.7, weight: .bold)) }
             if showsText {
-                Text(cell.label)
+                Text(label)
                     .font(.system(size: fontSize, weight: .semibold, design: .rounded))
                     .lineLimit(1)
                     .minimumScaleFactor(0.6)
             }
         }
-        .foregroundStyle(Theme.tileInk(function: cell.function, hex: cell.colorHex))
+        .foregroundStyle(Theme.tileInk(function: function, hex: hex))
         .padding(.horizontal, fontSize * 0.6)
         .padding(.vertical, fontSize * 0.25)
-        .background(Theme.tileColor(function: cell.function, hex: cell.colorHex), in: .capsule)
+        .background(Theme.tileColor(function: function, hex: hex), in: .capsule)
         .overlay { Capsule().strokeBorder(Color.black.opacity(0.25), lineWidth: 1) }
     }
 }
