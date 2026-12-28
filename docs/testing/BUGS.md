@@ -22,6 +22,7 @@ or misleading) · Medium (works, but confusing or against the spec) · Low (poli
 | [HUM-052](#hum-052) | Critical | Bug | Editor, AI helper | Before iOS 27, undo after moving a tile into a folder or adding AI tiles loses tiles or crashes | Fixed |
 | [HUM-054](#hum-054) | Critical | Bug | Import, backups | A tile below row 8 on a tall board makes the setup's file unopenable (export, backup, AirDrop, nearby) | Fixed |
 | [HUM-056](#hum-056) | Critical | Bug | Launch | The first launch after a reboot can stay a blank white screen: Hum waits for Apple's speech service | Fixed |
+| [HUM-057](#hum-057) | Critical | Bug | Editor | Undo or Redo after an ordinary edit can take a tile off its board, or crash | Fixed |
 | [HUM-053](#hum-053) | High | Bug | Settings (Mac) | Clicks in Settings do nothing on the Mac: About Hum, the voice list, pop-up menus | Fixed |
 | [HUM-037](#hum-037) | High | Bug | Import (iOS) | Imported SVG symbols stay blank for minutes after import (1 of ~40 appeared in 90 s) | Fixed |
 | [HUM-038](#hum-038) | High | Bug | Import | Undo after “Replace everything” doesn't bring the old boards back | Fixed |
@@ -475,6 +476,16 @@ so this may be the panel, not Hum. Listed in the human test plan to check on a d
 A tile with no label and no words was named by its empty label: "Tile '' has no words to say." It is now
 named by its place, like the schema checks already did: "Tile 1 on 'Home' has no words to say."
 
+### HUM-057
+**Undo of an ordinary edit can lose the tile.** Critical · Bug · Editor · *Found by:* unit tests of the photo
+scene editor (2026-12-28), on iOS 18.5 and 27 simulators
+
+HUM-052 gave some changes their own undo; the others still used SwiftData's. When a change touches a tile and its
+board (new words, a move to the spare row), SwiftData's Undo could leave the tile with no board, so it is on
+no board the child can open. Redo had the same problem, and some runs crashed. It depends on what is in memory: with the
+tiles' boards already loaded, the same tests passed. In the app itself it was not reproduced: nine tries of
+“change the words, save, Undo” (eight on iOS 18.5, one on iOS 27) kept every tile.
+
 ## Fixes (2026-10-12)
 
 Decisions from the owner: a merged file's Home becomes a folder on Home, like TD Snap's “import and
@@ -487,6 +498,7 @@ warning only (HUM-040); developer screens are removed, not hidden (HUM-022, HUM-
 | HUM-053 | The bottom inset is iOS-only; the Mac shows the same words as the window subtitle. Checked with real clicks on the Mac: "Show all voices" and About Hum open. |
 | HUM-056 | No voice lookup runs on the main actor any more. `SpeechService` starts in the system voice; `AppModel.upgradeVoiceIfBetterInstalled()` finds the best voice in a background task and applies it (and re-renders the board). The renderer and the live fallback look voices up off the main actor too, and the voice lists in first run and Settings load with `VoiceCatalog.load()`. A tap before the voice is found still speaks, in the system voice. Checked on a freshly booted iOS 27 simulator: the old build stayed white after 20 s, the fixed one showed Welcome within 4 s. |
 | HUM-052 | Moving a tile to another board and merge imports (which the AI helper uses) register their own undo (`BoardStore.change(_:restoring:boards:mediaOf:redo:_:)`): it puts the touched tiles and boards back as they were and deletes what the change made. Redo does the change again. Pictures are kept only for tiles whose picture the change replaces. Like deletes, these forget older undo steps. `FolderTests.movingIntoAFolderKeepsTheTileAndMovesNothingElse` and `AIHelperTests.addingSuggestionsNeverMovesTiles` check undo and redo; all unit tests pass on iOS 18.5, 26.5 and 27. |
+| HUM-057 | SwiftData's undo is off. `BoardStore.change(_:tiles:boards:media:_:)` remembers the tiles and boards an edit touches, by ID; Undo puts those back and deletes what the edit made, and Redo makes it again with the same IDs. Moving a tile to a folder and replacing a picture no longer forget older undo steps; deletes and imports still do. `UndoTests` undoes and redoes every kind of edit, and 16 in a row, and reads the result in a separate context. |
 | HUM-002 | Deleting a tile or folder registers its own undo (`BoardStore.change(_:undo:_:)`), which rebuilds it with the same ID, spot, picture and recording. SwiftData can't undo deletes. Because Undo makes new objects, older undo steps are forgotten after a delete (they'd point at the deleted ones and crash). |
 | HUM-003 | The starter card says “A 5 × 4 board…” when a smaller size was picked, and every start choice sets the new-folder size to the picked grid. |
 | HUM-004 | “Import a setup” no longer makes a Home first; setup finishes only when the import does. The file's own Home stays Home. |

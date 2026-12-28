@@ -14,6 +14,8 @@
   parent's recording instead of the computer voice.
 - **Battery:** the audio engine rests after a minute without a tap and wakes with the next one. Hum does
   almost nothing while nobody uses it, and no longer keeps a Mac from going to sleep.
+- **Fixed:** Undo or Redo after an ordinary edit, like new words or a move, could take the tile off its board. Moving a
+  tile to a folder or replacing its picture no longer clears the earlier undo steps.
 - Undo in the editor brings back a photo or recording that was replaced or removed. Before, it put back the
   words but kept the new photo, and a removed recording was lost.
 - Importing the same file twice no longer leaves two boards called "Home": the imported folder keeps its name.

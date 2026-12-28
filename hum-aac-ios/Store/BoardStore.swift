@@ -15,57 +15,107 @@ import HumConfig
 final class BoardStore {
     let context: ModelContext
 
+    /// Hum's own. SwiftData's undo is off: it can take a tile off its board, forget pictures, or crash
+    /// (BUGS.md, HUM-002, HUM-052, HUM-057).
+    let undoManager: UndoManager? = UndoManager()
+
     init(context: ModelContext) {
         self.context = context
-        if context.undoManager == nil { context.undoManager = UndoManager() }
+        context.undoManager = nil
     }
 
-    var undoManager: UndoManager? { context.undoManager }
-
     /// Runs `body` as one undo step named `name` ("Undo Add Tile") and saves.
-    func change(_ name: LocalizedStringResource, _ body: () throws -> Void) rethrows {
+    ///
+    /// List every tile and board that `body` changes in `tiles` and `boards`: Undo puts those back as they
+    /// were, and deletes what `body` made. `UndoTests` fails if one is missing. `media` also keeps the
+    /// pictures and recordings, for a change that replaces them (they can be big).
+    ///
+    /// Steps hold IDs, never objects, so they still work after a delete made the objects anew.
+    func change(_ name: LocalizedStringResource, tiles: [Tile] = [], boards: [Board] = [], media: Bool = false, _ body: () -> Void) {
+        let before = Snapshot(tiles: tiles.map { TileState($0, keepMedia: media) }, boards: boards.map { BoardState($0, keepPhoto: media) })
+        let waiting = Set(context.insertedModelsArray.map(\.persistentModelID))
+        let made = MadeIDs()
+        record(name, undo: { $0.goBack(name, to: before, deleting: made) }) {
+            body()
+            let new = context.insertedModelsArray.filter { !waiting.contains($0.persistentModelID) }
+            made.tiles = Set(new.compactMap { ($0 as? Tile)?.id })
+            made.boards = Set(new.compactMap { ($0 as? Board)?.id })
+        }
+    }
+
+    /// Undoes a `change`. What it deletes is kept for Redo.
+    private func goBack(_ name: LocalizedStringResource, to before: Snapshot, deleting made: MadeIDs) {
+        let after = Snapshot(tiles: before.tiles.compactMap { state in liveTile(state.id).map { TileState($0, keepMedia: state.media != nil) } },
+                             boards: before.boards.compactMap { state in board(state.id).map { BoardState($0, keepPhoto: state.photo != nil) } })
+        let madeBoards = made.boards.compactMap(board)
+        // Tiles on a board that goes too are saved with it.
+        let madeTiles = made.tiles.compactMap(liveTile).filter { tile in !made.boards.contains { $0 == tile.board?.id } }
+        let (savedBoards, savedTiles) = (madeBoards.map(SavedBoard.init), madeTiles.map(SavedTile.init))
+        record(name, undo: { $0.goForward(name, to: after, making: savedBoards, savedTiles, before: before, made: made) }) {
+            apply(before)
+            for tile in madeTiles { context.delete(tile) }
+            for board in madeBoards { context.delete(board) }
+        }
+    }
+
+    /// Redoes a `change`, with the same IDs.
+    private func goForward(_ name: LocalizedStringResource, to after: Snapshot, making boards: [SavedBoard], _ tiles: [SavedTile],
+                           before: Snapshot, made: MadeIDs) {
+        record(name, undo: { $0.goBack(name, to: before, deleting: made) }) {
+            for saved in boards { insert(saved) }
+            for saved in tiles {
+                guard let id = saved.boardID, let board = board(id) else { continue }  // its board is gone
+                insert(saved, on: board)
+            }
+            apply(after)
+        }
+    }
+
+    private func insert(_ saved: SavedTile, on board: Board) {
+        let tile = saved.make()
+        context.insert(tile)
+        tile.board = board
+    }
+
+    private func insert(_ saved: SavedBoard) {
+        let board = saved.make()
+        context.insert(board)
+        for tile in saved.tiles { insert(tile, on: board) }
+    }
+
+    /// Puts tiles and boards back as they were. One that is gone (deleted on another device) stays gone.
+    private func apply(_ snapshot: Snapshot) {
+        for state in snapshot.boards { if let board = board(state.id) { state.apply(to: board) } }
+        let boardIDs = Set(snapshot.tiles.compactMap(\.boardID))
+        let boards = Dictionary(uniqueKeysWithValues: boardIDs.compactMap { id in board(id).map { (id, $0) } })
+        for state in snapshot.tiles { if let tile = liveTile(state.id) { state.apply(to: tile, boards: boards) } }
+    }
+
+    /// Runs `body` as one undo step, with `undo` as the way back, for deletes and imports. `undo` runs as a
+    /// change of its own, so whatever it registers is the redo.
+    ///
+    /// A change like this (not an undo or redo of one) forgets the older steps.
+    func change(_ name: LocalizedStringResource, undo: @escaping @MainActor (BoardStore) -> Void, _ body: () throws -> Void) rethrows {
+        if let undoManager, !undoManager.isUndoing && !undoManager.isRedoing { undoManager.removeAllActions() }
+        try record(name, undo: undo, body)
+    }
+
+    /// Runs `body`, saves, and puts one step on the undo stack.
+    private func record(_ name: LocalizedStringResource, undo: @escaping @MainActor (BoardStore) -> Void, _ body: () throws -> Void) rethrows {
         undoManager?.beginUndoGrouping()
         defer {
-            // Save *inside* the group: SwiftData records undo steps when it processes changes, so a
-            // save after closing the group would put this change into some other undo step.
             try? context.save()
+            undoManager?.registerUndo(withTarget: self) { store in MainActor.assumeIsolated { undo(store) } }
             undoManager?.setActionName(String(localized: name))
             undoManager?.endUndoGrouping()
         }
         try body()
     }
 
-    /// Runs `body` as one undo step, with `undo` as the way back instead of SwiftData's own record.
-    /// SwiftData can't undo a delete properly: the object comes back without its board, so the tile is
-    /// lost (BUGS.md, HUM-002). `undo` runs as a change of its own, so whatever it registers is the redo.
-    ///
-    /// Undo makes *new* objects with the old IDs. SwiftData's older undo steps still point at the deleted
-    /// ones and would crash, so a change like this (not an undo or redo of one) forgets the older steps.
-    func change(_ name: LocalizedStringResource, undo: @escaping @MainActor (BoardStore) -> Void, _ body: () throws -> Void) rethrows {
-        guard let undoManager else {
-            try body()
-            try? context.save()
-            return
-        }
-        if !undoManager.isUndoing && !undoManager.isRedoing { undoManager.removeAllActions() }
-        undoManager.beginUndoGrouping()
-        undoManager.disableUndoRegistration()
-        defer {
-            try? context.save()  // while registration is off, so SwiftData records nothing
-            undoManager.enableUndoRegistration()
-            undoManager.registerUndo(withTarget: self) { store in MainActor.assumeIsolated { undo(store) } }
-            undoManager.setActionName(String(localized: name))
-            undoManager.endUndoGrouping()
-        }
-        try body()
-    }
-
-    /// Runs `body` as one undo step whose Undo puts these tiles and boards back as they were and deletes
-    /// whatever `body` made. Before iOS 27, SwiftData's own undo loses a tile's board when the change
-    /// touched the board link, so the tile vanishes or the app crashes (BUGS.md, HUM-052).
-    /// `redo` does the change again. Pictures and recordings are kept only for `mediaOf` (they can be big).
-    /// Like any `change(_:undo:_:)`, it forgets older undo steps: SwiftData's own records of them don't
-    /// survive this one on iOS 26 and earlier (a redo took an untouched tile off its board).
+    /// For a merge import: Undo puts these tiles and boards back as they were and deletes whatever `body`
+    /// made, and `redo` does the change again, so the imported pictures aren't kept a second time.
+    /// Pictures and recordings are kept only for `mediaOf`. Like any `change(_:undo:_:)`, it forgets older
+    /// undo steps.
     func change(_ name: LocalizedStringResource, restoring tileIDs: Set<UUID>, boards boardIDs: Set<UUID>, mediaOf: Set<UUID> = [],
                 redo: @escaping @MainActor (BoardStore) -> Void, _ body: () throws -> Void) rethrows {
         let (before, tilesBefore, boardsBefore) = stateBefore(tileIDs, boardIDs, mediaOf: mediaOf)
@@ -86,7 +136,7 @@ final class BoardStore {
         -> (snapshot: Snapshot, tileIDs: Set<UUID>, boardIDs: Set<UUID>) {
         let (tiles, boards) = (allTiles(), boards())
         let snapshot = Snapshot(tiles: tiles.filter { tileIDs.contains($0.id) }.map { TileState($0, keepMedia: mediaOf.contains($0.id)) },
-                                boards: boards.filter { boardIDs.contains($0.id) }.map(BoardState.init))
+                                boards: boards.filter { boardIDs.contains($0.id) }.map { BoardState($0) })
         return (snapshot, Set(tiles.map(\.id)), Set(boards.map(\.id)))
     }
 
@@ -113,10 +163,8 @@ final class BoardStore {
     /// Saves changes that aren't an undo step of their own (converted pictures, phone spots), without
     /// leaving anything on the undo stack. Undo after an import must undo the import, not these.
     func withoutUndo(_ body: () -> Void) {
-        undoManager?.disableUndoRegistration()
         body()
         try? context.save()
-        undoManager?.enableUndoRegistration()
     }
 
     /// Forgets all undo steps (after first-run setup, so the starter board can't be undone away).
@@ -175,7 +223,7 @@ final class BoardStore {
     func addTile(to board: Board, row: Int, column: Int, label: String, spokenText: String) throws -> Tile {
         guard tile(on: board, row: row, column: column) == nil else { throw StoreError.slotTaken }
         let tile = Tile(label: label, spokenText: spokenText, row: row, column: column)
-        change("Add Tile") {
+        change("Add Tile", boards: [board]) {
             context.insert(tile)
             tile.board = board
             growRows(board, toFit: row)
@@ -188,9 +236,10 @@ final class BoardStore {
     func move(_ tile: Tile, to row: Int, column: Int, on board: Board) {
         guard row >= 0, column >= 0, row < Self.editorRows(board), column < board.columns else { return }
         if tile.row == row && tile.column == column && tile.board?.id == board.id { return }
-        change("Move Tile") {
+        let other = self.tile(on: board, row: row, column: column)
+        change("Move Tile", tiles: [tile, other].compactMap { $0 }, boards: distinct([tile.board, board])) {
             let now = Date.now
-            if let other = self.tile(on: board, row: row, column: column), other.id != tile.id {
+            if let other, other.id != tile.id {
                 if tile.board?.id == board.id, let fromRow = tile.row, let fromColumn = tile.column {
                     other.row = fromRow
                     other.column = fromColumn
@@ -233,12 +282,7 @@ final class BoardStore {
     func moveToBoard(_ tile: Tile, _ target: Board) -> Bool {
         guard tile.board?.id != target.id else { return tile.row != nil }
         let spot = firstEmptySpot(on: target)
-        let (tileID, targetID) = (tile.id, target.id)
-        let boardIDs = Set([tile.board?.id, target.id].compactMap { $0 })
-        change("Move to Folder", restoring: [tileID], boards: boardIDs, redo: { store in
-            guard let tile = store.liveTile(tileID), let target = store.board(targetID) else { return }
-            store.moveToBoard(tile, target)
-        }) {
+        change("Move to Folder", tiles: [tile], boards: distinct([tile.board, target])) {
             let now = Date.now
             tile.board?.updatedAt = now
             tile.area = nil  // it was a place in the other board's photo
@@ -258,7 +302,7 @@ final class BoardStore {
         guard let board = tile.board else { return nil }
         let spot = board.isScene ? nextSpot(on: board) : firstEmptySpot(on: board)
         let copy = Tile(label: tile.label, spokenText: tile.spokenText, row: spot?.row, column: spot?.column)
-        change("Duplicate Tile") {
+        change("Duplicate Tile", boards: [board]) {
             context.insert(copy)
             copyDetails(of: tile, to: copy)
             if board.isScene { copy.area = tile.area.map(SceneEditing.nudged) }
@@ -283,7 +327,7 @@ final class BoardStore {
     }
 
     func setHidden(_ tile: Tile, _ hidden: Bool) {
-        change(hidden ? "Hide Tile" : "Show Tile") {
+        change(hidden ? "Hide Tile" : "Show Tile", tiles: [tile]) {
             tile.isHidden = hidden
             tile.updatedAt = .now
         }
@@ -298,31 +342,31 @@ final class BoardStore {
 
     private func restore(_ saved: SavedTile) {
         guard let boardID = saved.boardID, let board = board(boardID) else { return }
-        let tile = saved.make()
         change("Delete Tile", undo: { store in
             if let tile = store.liveTile(saved.id) { store.delete(tile) }
         }) {
-            context.insert(tile)
-            tile.board = board
+            insert(saved, on: board)
             board.updatedAt = .now
         }
+    }
+
+    /// The boards a change touches, each once.
+    private func distinct(_ boards: [Board?]) -> [Board] {
+        var seen: Set<UUID> = []
+        return boards.compactMap { $0 }.filter { seen.insert($0.id).inserted }
     }
 
     /// Saves edits from the tile editor as one undo step.
     ///
     /// A folder's board is named after its tile. If the parent renames the tile and the board still has
     /// the tile's old name, the board is renamed with it, so the folder title the child sees matches.
-    /// `newFolderName` also makes a new folder board for the tile, in the same undo step (or in one of its
-    /// own, when the edit replaces the picture or recording).
+    /// `newFolderName` also makes a new folder board for the tile, in the same undo step.
     func update(_ tile: Tile, newFolderName: String? = nil, rows: Int = 3, columns: Int = 3, _ edit: @escaping (Tile) -> Void) {
-        if let edited = replacesMedia(of: tile, edit) {
-            replaceMedia(of: tile, linkedAfter: edited.linkedBoardID, edit)
-            if let newFolderName {
-                change("New Folder") { addLinkedFolder(to: tile, named: newFolderName, rows: rows, columns: columns) }
-            }
-            return
-        }
-        change("Edit Tile") {
+        // Tried on a copy first, to see which folder it can rename and whether a picture changes.
+        let draft = SavedTile(tile).make()  // never inserted, so nothing is saved
+        edit(draft)
+        let media = draft.imageData != tile.imageData || draft.audioData != tile.audioData || draft.imageCredit != tile.imageCredit
+        change("Edit Tile", tiles: [tile], boards: distinct([tile.board, draft.linkedBoardID.flatMap(board)]), media: media) {
             apply(edit, to: tile)
             if let newFolderName { addLinkedFolder(to: tile, named: newFolderName, rows: rows, columns: columns) }
         }
@@ -346,47 +390,12 @@ final class BoardStore {
         tile.linkedBoardID = folder.id
     }
 
-    /// SwiftData's undo keeps the new picture or recording when it replaced another, and one that was
-    /// removed stays lost. So Undo puts the tile back itself, along with the boards the edit can touch.
-    private func replaceMedia(of tile: Tile, linkedAfter: UUID?, _ edit: @escaping (Tile) -> Void) {
-        let boards = Set([tile.board?.id, tile.linkedBoardID, linkedAfter].compactMap { $0 }).compactMap(board)
-        let (tileBefore, boardsBefore) = (TileState(tile, keepMedia: true), boards.map(BoardState.init))
-        let tileID = tile.id
-        change("Edit Tile", undo: { store in
-            guard let tile = store.liveTile(tileID) else { return }
-            store.change("Edit Tile", undo: { store in
-                guard let tile = store.liveTile(tileID) else { return }
-                store.replaceMedia(of: tile, linkedAfter: linkedAfter, edit)
-            }) {
-                let boards = boardsBefore.compactMap { state in store.board(state.id).map { (state, $0) } }
-                for (state, board) in boards { state.apply(to: board) }
-                tileBefore.apply(to: tile, boards: Dictionary(uniqueKeysWithValues: boards.map { ($0.id, $1) }))
-            }
-        }) {
-            apply(edit, to: tile)
-        }
-    }
-
-    /// The tile as `edit` would leave it, if SwiftData can't be trusted to undo what that does to its
-    /// picture or recording. Else nil, and older undo steps are kept.
-    private func replacesMedia(of tile: Tile, _ edit: (Tile) -> Void) -> SavedTile? {
-        let (image, audio) = (tile.imageData, tile.audioData)
-        let draft = SavedTile(tile).make()  // never inserted, so nothing is saved
-        edit(draft)
-        // From iOS 27 on, SwiftData does undo adding a first picture. iOS 18 forgets it after a redo.
-        var undoesAdding = false
-        if #available(iOS 27, macOS 27, *) { undoesAdding = true }
-        let replaced = (draft.imageData != image && !(image == nil && undoesAdding))
-            || (draft.audioData != audio && !(audio == nil && undoesAdding))
-        return replaced ? SavedTile(draft) : nil
-    }
-
     /// Adds a new tile from the tile editor, and its folder board if asked. One undo step.
     @discardableResult
     func addTile(to board: Board, row: Int, column: Int, newFolderName: String? = nil,
                  rows: Int = 3, columns: Int = 3, _ edit: (Tile) -> Void) -> Tile {
         let tile = Tile(label: "", spokenText: "", row: row, column: column)
-        change(newFolderName == nil ? "Add Tile" : "New Folder") {
+        change(newFolderName == nil ? "Add Tile" : "New Folder", boards: [board]) {
             context.insert(tile)
             tile.board = board
             growRows(board, toFit: row)
@@ -405,7 +414,7 @@ final class BoardStore {
     func addFolder(named name: String, on host: Board, rows: Int, columns: Int) -> Board {
         let spot = firstEmptySpot(on: host)
         let folder = Board(name: name, rows: rows, columns: columns, isHome: false)
-        change("New Folder") {
+        change("New Folder", boards: [host]) {
             context.insert(folder)
             let tile = Tile(label: name, spokenText: "", row: spot?.row, column: spot?.column)
             context.insert(tile)
@@ -420,20 +429,15 @@ final class BoardStore {
     // MARK: Photo scenes
 
     /// Makes a photo scene and a folder tile on `host` that opens it, with the photo as its picture. The
-    /// tile goes where `addFolder` puts it. One undo step of its own: SwiftData's redo forgets the photo.
-    /// `id` and `tileID` are for that redo.
+    /// tile goes where `addFolder` puts it. One undo step.
     @discardableResult
-    func addScene(named name: String, photo: Data, on host: Board, columns: Int, id: UUID = UUID(), tileID: UUID = UUID()) -> Board {
+    func addScene(named name: String, photo: Data, on host: Board, columns: Int) -> Board {
         let spot = firstEmptySpot(on: host)
-        let hostID = host.id
-        let scene = Board(id: id, name: name, rows: columns == 1 ? 2 : 1, columns: columns, isHome: false)
-        change("New Photo Scene", restoring: [], boards: [hostID], redo: { store in
-            guard let host = store.board(hostID) else { return }
-            store.addScene(named: name, photo: photo, on: host, columns: columns, id: id, tileID: tileID)
-        }) {
+        let scene = Board(name: name, rows: columns == 1 ? 2 : 1, columns: columns, isHome: false)
+        change("New Photo Scene", boards: [host]) {
             context.insert(scene)
             scene.photoData = photo
-            let tile = Tile(id: tileID, label: name, spokenText: "", row: spot?.row, column: spot?.column)
+            let tile = Tile(label: name, spokenText: "", row: spot?.row, column: spot?.column)
             context.insert(tile)
             tile.board = host
             tile.linkedBoardID = scene.id
@@ -444,20 +448,16 @@ final class BoardStore {
         return scene
     }
 
-    /// Changes a scene's photo. The areas stay. SwiftData can't undo a replaced picture (see
-    /// `replaceMedia`), so Undo puts the old photo back itself.
+    /// Changes a scene's photo. The areas stay.
     func setScenePhoto(_ photo: Data?, of scene: Board) {
-        let (id, before) = (scene.id, scene.photoData)
-        change("Change Photo", undo: { store in
-            if let scene = store.board(id) { store.setScenePhoto(before, of: scene) }
-        }) {
+        change("Change Photo", boards: [scene], media: true) {
             scene.photoData = photo
             scene.updatedAt = .now
         }
     }
 
     func setHideOutlines(_ hide: Bool, of scene: Board) {
-        change(hide ? "Hide Outlines" : "Show Outlines") {
+        change(hide ? "Hide Outlines" : "Show Outlines", boards: [scene]) {
             scene.hideOutlines = hide
             scene.updatedAt = .now
         }
@@ -465,32 +465,22 @@ final class BoardStore {
 
     /// Moves or resizes a tile's area, or puts the tile in the photo. A tile without a spot on the grid gets
     /// one. False when there is no spot left.
-    ///
-    /// A drag changes only the tile, never its board too: SwiftData's undo of a change to both can lose the
-    /// tile's board (about every second time). So a tile that needs a spot has its own undo, because the
-    /// board may grow.
     @discardableResult
     func setArea(_ area: HumArea, of tile: Tile) -> Bool {
         guard let board = tile.board else { return false }
-        if tile.row != nil && tile.column != nil {
-            change("Change Area") {
-                tile.area = area
-                tile.updatedAt = .now
-            }
-            return true
-        }
-        guard let spot = nextSpot(on: board) else { return false }
-        let id = tile.id
-        change("Put in Photo", restoring: [id], boards: [board.id], redo: { store in
-            if let tile = store.liveTile(id) { store.setArea(area, of: tile) }
-        }) {
+        let isPlaced = tile.row != nil && tile.column != nil
+        let spot = isPlaced ? nil : nextSpot(on: board)
+        guard isPlaced || spot != nil else { return false }
+        change(isPlaced ? "Change Area" : "Put in Photo", tiles: [tile], boards: [board]) {
             let now = Date.now
             tile.area = area
             tile.updatedAt = now
-            (tile.row, tile.column) = (spot.row, spot.column)
-            tile.positionUpdatedAt = now
-            growRows(board, toFit: spot.row)
-            board.updatedAt = now
+            if let spot {
+                (tile.row, tile.column) = (spot.row, spot.column)
+                tile.positionUpdatedAt = now
+                growRows(board, toFit: spot.row)
+                board.updatedAt = now
+            }
         }
         return true
     }
@@ -514,12 +504,13 @@ final class BoardStore {
     /// Renames a board. Folder tiles that open it and still show its old name get the new name too,
     /// so the child sees the same word on the tile and at the top of the folder.
     func rename(_ board: Board, to name: String) {
-        change("Rename Board") {
-            let oldName = board.name
+        let oldName = board.name
+        let folderTiles = tiles(linkedTo: board.id)
+            .filter { $0.label.localizedCaseInsensitiveCompare(oldName) == .orderedSame }
+        change("Rename Board", tiles: folderTiles, boards: [board]) {
             board.name = name
             board.updatedAt = .now
-            for tile in tiles(linkedTo: board.id)
-            where tile.label.localizedCaseInsensitiveCompare(oldName) == .orderedSame {
+            for tile in folderTiles {
                 tile.label = name
                 tile.updatedAt = .now
             }
@@ -529,8 +520,9 @@ final class BoardStore {
     /// Not for a photo scene: Home is always a grid.
     func setHome(_ board: Board) {
         guard !board.isScene else { return }
-        change("Set Home Board") {
-            for other in boards() { other.isHome = (other.id == board.id) }
+        let all = boards()
+        change("Set Home Board", boards: all) {
+            for other in all { other.isHome = (other.id == board.id) }
         }
     }
 
@@ -568,17 +560,7 @@ final class BoardStore {
         change("Delete Board", undo: { store in
             if let board = store.board(saved.id) { try? store.delete(board) }
         }) {
-            let board = Board(id: saved.id, name: saved.name, rows: saved.rows, columns: saved.columns, isHome: saved.isHome)
-            board.createdAt = saved.createdAt
-            board.photoData = saved.photoData
-            board.hideOutlines = saved.hideOutlines
-            board.extraJSON = saved.extraJSON
-            context.insert(board)
-            for savedTile in saved.tiles {
-                let tile = savedTile.make()
-                context.insert(tile)
-                tile.board = board
-            }
+            insert(saved)
             for id in links { liveTile(id)?.linkedBoardID = saved.id }
         }
     }
@@ -596,7 +578,7 @@ final class BoardStore {
         guard rows * columns >= 2 else { throw StoreError.tooSmall }
         let cut = tilesCutOff(board, rows: rows, columns: columns)
         guard cut.isEmpty else { throw StoreError.wouldCutOff(cut.map(\.label)) }
-        change("Change Grid Size") {
+        change("Change Grid Size", boards: [board]) {
             board.rows = rows
             board.columns = columns
             board.updatedAt = .now
@@ -638,7 +620,7 @@ final class BoardStore {
         let (spots, needed) = reflowedSpots(board, columns: columns)
         // At least 2 spots, and at least one row.
         let rows = min(max(needed, columns == 1 ? 2 : 1), HumValidator.rowRange.upperBound)
-        change("Change Tile Size") {
+        change("Change Tile Size", tiles: board.placedTiles, boards: [board]) {
             let now = Date.now
             for tile in board.placedTiles {
                 guard let spot = spots[tile.id], spot.row != tile.row || spot.column != tile.column else { continue }
@@ -656,7 +638,7 @@ final class BoardStore {
     @discardableResult
     func makeFolder(named name: String, for tile: Tile, rows: Int, columns: Int) -> Board {
         let board = Board(name: name, rows: rows, columns: columns, isHome: false)
-        change("New Folder") {
+        change("New Folder", tiles: [tile]) {
             context.insert(board)
             tile.linkedBoardID = board.id
             tile.updatedAt = .now
@@ -744,9 +726,20 @@ struct SavedBoard {
         extraJSON = board.extraJSON
         tiles = (board.tiles ?? []).map(SavedTile.init)
     }
+
+    /// The board without its tiles.
+    @MainActor
+    func make() -> Board {
+        let board = Board(id: id, name: name, rows: rows, columns: columns, isHome: isHome)
+        board.createdAt = createdAt
+        board.photoData = photoData
+        board.hideOutlines = hideOutlines
+        board.extraJSON = extraJSON
+        return board
+    }
 }
 
-/// Tiles and boards as they were before a change, for `BoardStore.change(_:restoring:boards:mediaOf:redo:_:)`.
+/// Tiles and boards as they were before (or after) a change.
 private struct Snapshot {
     let tiles: [TileState]
     let boards: [BoardState]
@@ -789,18 +782,21 @@ private struct TileState {
 
 private struct BoardState {
     let id: UUID, name: String, rows: Int, columns: Int, isHome: Bool, extraJSON: Data?, updatedAt: Date
-    let photoData: Data?, hideOutlines: Bool
+    let hideOutlines: Bool
+    /// Only when the change can replace it: it can be big.
+    let photo: Data??
 
-    init(_ board: Board) {
+    init(_ board: Board, keepPhoto: Bool = true) {
         id = board.id; name = board.name; rows = board.rows; columns = board.columns
         isHome = board.isHome; extraJSON = board.extraJSON; updatedAt = board.updatedAt
-        photoData = board.photoData; hideOutlines = board.hideOutlines
+        hideOutlines = board.hideOutlines
+        photo = keepPhoto ? .some(board.photoData) : nil
     }
 
     func apply(to board: Board) {
         board.name = name; board.rows = rows; board.columns = columns
         board.isHome = isHome; board.extraJSON = extraJSON; board.updatedAt = updatedAt
-        if board.photoData != photoData { board.photoData = photoData }
+        if let photo, board.photoData != photo { board.photoData = photo }
         board.hideOutlines = hideOutlines
     }
 }
