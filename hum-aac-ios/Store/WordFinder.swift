@@ -106,9 +106,11 @@ nonisolated struct WordFinder: Sendable {
         Source(
             boards: boards.map { BoardEntry(id: $0.id, name: $0.name, isHome: $0.isHome) },
             tiles: boards.flatMap { board in
-                board.placedTiles.map {
+                let onlyAreas = board.showsOnlyAreas
+                return board.placedTiles.map {
                     Entry(tileID: $0.id, boardID: board.id, label: $0.label, spokenText: $0.spokenText,
-                          symbol: $0.symbol, linkedBoardID: $0.linkedBoardID, isHidden: $0.isHidden)
+                          symbol: $0.symbol, linkedBoardID: $0.linkedBoardID,
+                          isHidden: $0.isHidden || (onlyAreas && $0.area == nil))
                 }
             })
     }

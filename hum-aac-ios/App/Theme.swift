@@ -72,6 +72,13 @@ enum Theme {
         return .adaptive(light: light.edge, dark: dark.edge)
     }
 
+    /// The line around an area of a photo scene. Always the light, clear color, also in Dark Mode: the photo
+    /// under it doesn't change with the mode.
+    static func outlineColor(function: TileFunction?, hex: String?) -> Color {
+        if let hex, let value = UInt32(hex.dropFirst(), radix: 16) { return Color(hex: value) }
+        return Color(hex: palette(function).light.face)
+    }
+
     private static func palette(_ f: TileFunction?) -> (light: (face: UInt32, edge: UInt32), dark: (face: UInt32, edge: UInt32)) {
         switch f {
         case .request:    return ((0xCFE4C6, 0xA9C79C), (0x31452E, 0x22301F))  // moss

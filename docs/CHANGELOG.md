@@ -2,6 +2,10 @@
 
 ## Unreleased
 
+- **Photo scenes:** a folder can show one photo instead of a grid. The child taps the slide or the swing in
+  the photo, and it speaks like a tile. The whole photo always shows, the parts have an outline and a label
+  (a scene can hide them), and where two parts overlap, the smaller one gets the tap. For now scenes come
+  from a `.hum` file; the editor can't make them yet. Older versions of Hum show the same words as a grid.
 - **Faster boards:** the first board after launch, going Home and opening a folder take a fraction of the
   time they did with many photos (`docs/PERFORMANCE.md`). iCloud changes and the word finder cost less too.
 - **Recordings everywhere:** saying a phrase again from the history, and the sentence strip, play the

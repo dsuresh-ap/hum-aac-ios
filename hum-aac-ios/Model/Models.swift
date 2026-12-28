@@ -43,6 +43,9 @@ final class Board {
     /// (which doesn't know scenes) made a scene Home.
     var isScene: Bool { !isHome && photoData != nil }
 
+    /// True if this scene has something to tap in its photo. Then its tiles without an area don't show.
+    var showsOnlyAreas: Bool { isScene && placedTiles.contains { !$0.isHidden && $0.area != nil } }
+
     /// Tiles that have a spot on the grid.
     var placedTiles: [Tile] { (tiles ?? []).filter { $0.row != nil && $0.column != nil } }
     /// New tiles from an import, AI or sync conflict that are waiting for the parent to place them.

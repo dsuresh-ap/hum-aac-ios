@@ -529,9 +529,17 @@ final class AppModel {
             return
         }
         // Read the tiles once: SwiftData can go back to the store every time a board is asked for them.
-        let tiles = board.placedTiles.filter { !$0.isHidden }
+        var tiles = board.placedTiles.filter { !$0.isHidden }
+        // A photo that can't be read, or that has nothing to tap, would leave the child without words: such a
+        // scene shows as a grid.
+        var scene: BoardSnapshot.Scene?
+        if board.showsOnlyAreas, let photo = photos.scenePhoto(for: board) {
+            scene = .init(photo: photo, showsOutlines: !board.hideOutlines)
+            tiles.removeAll { $0.area == nil }
+        }
         let linkedIDs = existingBoards(Set(tiles.compactMap(\.linkedBoardID)))
-        let images = photos.images(for: tiles)
+        // A scene doesn't show the tiles' own pictures.
+        let images = scene == nil ? photos.images(for: tiles) : [CGImage?](repeating: nil, count: tiles.count)
         let (rows, columns) = (board.rows, board.columns)
         var cells = [[BoardSnapshot.Cell?]](repeating: [BoardSnapshot.Cell?](repeating: nil, count: columns), count: rows)
         var recordings: [(id: String, data: Data)] = []
@@ -548,10 +556,10 @@ final class AppModel {
                 colorHex: tile.colorHex, symbol: tile.symbol, image: image,
                 linkedBoardID: tile.linkedBoardID,
                 linkedBoardExists: tile.linkedBoardID.map(linkedIDs.contains) ?? false,
-                recordingKey: key)
+                recordingKey: key, area: scene == nil ? nil : tile.area)
         }
         snapshot = BoardSnapshot(boardID: board.id, name: board.name, rows: rows, columns: columns, isHome: board.isHome,
-                                 cells: cells)
+                                 cells: cells, scene: scene)
         speech.prepareRecordings(recordings, onScreen: true)
         // This board's phrases first, then the boards one link away.
         let phrases = tiles.map(\.spokenText)

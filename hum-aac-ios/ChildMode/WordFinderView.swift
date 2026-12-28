@@ -130,6 +130,8 @@ struct WordFinderView: View {
 /// (still with Reduce Motion). It never blocks a touch.
 struct FinderGlow: View {
     var cornerRadius: CGFloat = Theme.tileCorner
+    /// Around an oval area of a photo scene.
+    var isOval = false
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var pulse = false
 
@@ -137,7 +139,7 @@ struct FinderGlow: View {
     private let outset: CGFloat = 5
 
     var body: some View {
-        let shape = RoundedRectangle(cornerRadius: cornerRadius + outset, style: .continuous)
+        let shape = AreaShape(isOval: isOval, cornerRadius: cornerRadius + outset)
         ZStack {
             shape.strokeBorder(Self.color, lineWidth: 7)
             // A thin dark edge inside the yellow, so it stands out on light tiles too.

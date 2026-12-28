@@ -1,9 +1,11 @@
 // Copyright 2026 The Hum Authors
 // SPDX-License-Identifier: Apache-2.0
 
+import CoreGraphics
 import Foundation
 import HumConfig
 import os
+import SwiftData
 
 /// The launch arguments UI tests and screenshots use (docs/testing/README.md). Nothing here runs without
 /// -uiTesting, which also gives Hum an in-memory store and fresh settings.
@@ -36,6 +38,7 @@ enum UITestLaunch {
         if args.contains("-whatsThisCamera") { model.settings.whatsThisCamera = true }
         if args.contains("-showHistory") { model.settings.showHistory = true }
         if args.contains("-demoFolder") { UITestFixtures.addFoodFolder(model) }
+        if args.contains("-demoScene") { UITestFixtures.addScene(model, hideOutlines: args.contains("-hideOutlines")) }
         if args.contains("-wideHome") { UITestFixtures.widenHome(model) }
         if args.contains("-tallHome") { UITestFixtures.lengthenHome(model) }
         if args.contains("-demoHistory") { UITestFixtures.addHistory(model) }
@@ -107,6 +110,52 @@ enum UITestFixtures {
             }
         }
         model.goHome()
+    }
+
+    /// Turns "outside" into a folder that opens a photo scene: a drawn park with a big box, a small oval
+    /// inside it, and an oval beside it. Opens it.
+    static func addScene(_ model: AppModel, hideOutlines: Bool) {
+        guard let home = model.store.boards().first(where: \.isHome),
+              let outside = home.placedTiles.first(where: { $0.label == "outside" }) else { return }
+        let park = model.store.makeFolder(named: "Park", for: outside, rows: 2, columns: 2)
+        let areas: [(String, String, HumArea)] = [
+            ("tree", "Look at the tree!", HumArea(x: 0.05, y: 0.1, width: 0.4, height: 0.8)),
+            ("bird", "Tweet tweet!", HumArea(shape: .oval, x: 0.15, y: 0.2, width: 0.2, height: 0.2)),
+            ("pond", "Let's feed the ducks!", HumArea(shape: .oval, x: 0.55, y: 0.5, width: 0.4, height: 0.4)),
+        ]
+        for (i, item) in areas.enumerated() {
+            let tile = model.store.addTile(to: park, row: i / 2, column: i % 2) {
+                $0.label = item.0
+                $0.spokenText = item.1
+                $0.function = .comment
+                $0.area = item.2
+            }
+            if item.0 == "pond" { tile.function = .request }
+        }
+        park.photoData = drawnPark()
+        park.hideOutlines = hideOutlines
+        try? model.context.save()
+        model.goHome()
+        model.open(boardID: park.id)
+    }
+
+    private static func drawnPark() -> Data? {
+        guard let context = CGContext(data: nil, width: 1200, height: 900, bitsPerComponent: 8, bytesPerRow: 0,
+                                      space: CGColorSpace(name: CGColorSpace.sRGB)!,
+                                      bitmapInfo: CGImageAlphaInfo.noneSkipLast.rawValue) else { return nil }
+        // Drawn from the bottom up.
+        func fill(_ hex: UInt32, _ rect: CGRect, oval: Bool = false) {
+            context.setFillColor(CGColor(red: CGFloat(hex >> 16 & 255) / 255, green: CGFloat(hex >> 8 & 255) / 255,
+                                         blue: CGFloat(hex & 255) / 255, alpha: 1))
+            if oval { context.fillEllipse(in: rect) } else { context.fill(rect) }
+        }
+        fill(0x9CC9E8, CGRect(x: 0, y: 0, width: 1200, height: 900))
+        fill(0x7FB069, CGRect(x: 0, y: 0, width: 1200, height: 500))
+        fill(0x7A5230, CGRect(x: 260, y: 110, width: 80, height: 350))
+        fill(0x3F7D3A, CGRect(x: 90, y: 330, width: 420, height: 450), oval: true)
+        fill(0xD9483B, CGRect(x: 240, y: 570, width: 120, height: 100), oval: true)
+        fill(0x3B7EA1, CGRect(x: 670, y: 100, width: 460, height: 330), oval: true)
+        return context.makeImage().flatMap { ImageProcessing.jpegData($0) }
     }
 
     /// An import of one new tile ("All aboard!") into Home's free spot, waiting for the preview.

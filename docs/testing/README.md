@@ -16,7 +16,7 @@ The big-import tests need a real family setup that is **not in git**: put a `.hu
 
 Every launch uses `-uiTesting` (in-memory store, fresh settings). Extra launch arguments, all test-only:
 `-skipFirstRun`, `-startInParent`, `-demoFolder`, `-demoHistory`, `-demoPendingImport`, `-wideHome`,
-`-darkMode`,
+`-demoScene` (opens a photo scene), `-hideOutlines` (with `-demoScene`), `-darkMode`,
 `-importFile <path>` (as if the file arrived through “Open in Hum”).
 
 ### Known bugs inside tests

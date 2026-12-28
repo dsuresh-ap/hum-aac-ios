@@ -54,38 +54,10 @@ struct TileView: View {
             }
             .frame(width: geo.size.width, height: geo.size.height)
             .contentShape(.rect(cornerRadius: Theme.tileCorner, style: .continuous))
-            .modifier(TouchHandling(inScrollView: inScrollView, pressed: $pressed, gesture: touchGesture(size: geo.size)) {
-                onTap(mach_absolute_time())
-            })
+            .modifier(TouchToSpeak(speakOnTouchDown: speakOnTouchDown, inScrollView: inScrollView, pressed: $pressed,
+                                   contains: { CGRect(origin: .zero, size: geo.size).contains($0) }, onTap: onTap))
         }
-        .accessibilityElement()
-        .accessibilityLabel(accessibilityText)
-        .accessibilityAddTraits(.isButton)
-        .accessibilityHint(cell.linkedBoardID != nil ? Text("Opens a folder") : Text(verbatim: ""))
-        .accessibilityAction { onTap(mach_absolute_time()) }
-        .accessibilityIdentifier("tile.\(cell.label)")
-    }
-
-    /// What VoiceOver reads: the phrase, or for a silent tile its label (and "folder" only if it opens one).
-    private var accessibilityText: String {
-        if !cell.spokenText.isEmpty { return cell.spokenText }
-        return cell.linkedBoardID != nil ? String(localized: "\(cell.label), folder") : cell.label
-    }
-
-    private func touchGesture(size: CGSize) -> some Gesture {
-        DragGesture(minimumDistance: 0, coordinateSpace: .local)
-            .onChanged { _ in
-                guard !pressed else { return }
-                let now = mach_absolute_time()
-                if speakOnTouchDown { onTap(now) }
-                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.06)) { pressed = true }
-            }
-            .onEnded { value in
-                if !speakOnTouchDown, CGRect(origin: .zero, size: size).contains(value.location) {
-                    onTap(mach_absolute_time())
-                }
-                withAnimation(reduceMotion ? nil : Theme.pressAnimation) { pressed = false }
-            }
+        .modifier(TileAccessibility(cell: cell, onTap: onTap))
     }
 
     @ViewBuilder
@@ -155,20 +127,60 @@ struct TileView: View {
     }
 }
 
-/// A drag gesture that speaks on touch-down, or (inside a scroll view) a button the scroll can cancel.
-private struct TouchHandling<G: Gesture>: ViewModifier {
-    let inScrollView: Bool
+/// How tiles, and the areas of a photo scene, take a touch: a drag gesture that speaks on touch-down (or on
+/// lift), or, inside a scroll view, a button the scroll can cancel.
+struct TouchToSpeak: ViewModifier {
+    let speakOnTouchDown: Bool
+    var inScrollView = false
     @Binding var pressed: Bool
-    let gesture: G
-    let action: () -> Void
+    /// Whether a point is on the tile. Lifting the finger anywhere else doesn't speak.
+    let contains: (CGPoint) -> Bool
+    let onTap: (UInt64) -> Void
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
 
     func body(content: Content) -> some View {
         if inScrollView {
-            Button(action: action) { content }
+            Button { onTap(mach_absolute_time()) } label: { content }
                 .buttonStyle(PressReporting(pressed: $pressed))
         } else {
-            content.gesture(gesture)
+            content.gesture(touch)
         }
+    }
+
+    private var touch: some Gesture {
+        DragGesture(minimumDistance: 0, coordinateSpace: .local)
+            .onChanged { _ in
+                guard !pressed else { return }
+                let now = mach_absolute_time()
+                if speakOnTouchDown { onTap(now) }
+                withAnimation(reduceMotion ? nil : .easeOut(duration: 0.06)) { pressed = true }
+            }
+            .onEnded { value in
+                if !speakOnTouchDown, contains(value.location) { onTap(mach_absolute_time()) }
+                withAnimation(reduceMotion ? nil : Theme.pressAnimation) { pressed = false }
+            }
+    }
+}
+
+/// How VoiceOver, Switch Control and the tests see a tile, or an area of a photo scene.
+struct TileAccessibility: ViewModifier {
+    let cell: BoardSnapshot.Cell
+    let onTap: (UInt64) -> Void
+
+    func body(content: Content) -> some View {
+        content
+            .accessibilityElement()
+            .accessibilityLabel(text)
+            .accessibilityAddTraits(.isButton)
+            .accessibilityHint(cell.linkedBoardID != nil ? Text("Opens a folder") : Text(verbatim: ""))
+            .accessibilityAction { onTap(mach_absolute_time()) }
+            .accessibilityIdentifier("tile.\(cell.label)")
+    }
+
+    /// What VoiceOver reads: the phrase, or for a silent tile its label (and "folder" only if it opens one).
+    private var text: String {
+        if !cell.spokenText.isEmpty { return cell.spokenText }
+        return cell.linkedBoardID != nil ? String(localized: "\(cell.label), folder") : cell.label
     }
 }
 

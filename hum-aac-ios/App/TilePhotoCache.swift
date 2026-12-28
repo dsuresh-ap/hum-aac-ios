@@ -50,6 +50,16 @@ final class TilePhotoCache {
         return images
     }
 
+    /// The photo of a photo scene, big enough to fill the screen. Nil if it can't be read.
+    func scenePhoto(for board: Board) -> CGImage? {
+        guard let data = board.photoData else { return nil }
+        if let cached = cache.object(forKey: board.id as NSUUID), cached.data == data { return cached.image }
+        guard let image = ImageProcessing.thumbnail(data, maxPixels: ImageProcessing.maxScenePixelSize) else { return nil }
+        cache.setObject(CachedImage(data: data, image: image), forKey: board.id as NSUUID,
+                        cost: image.bytesPerRow * image.height + data.count)
+        return image
+    }
+
     /// Decodes photos (≤ 512 px) on all cores at once, and waits: a board shows with all its pictures.
     private nonisolated static func decode(_ photos: [Data]) -> [CGImage?] {
         let images = OSAllocatedUnfairLock(initialState: [CGImage?](repeating: nil, count: photos.count))
