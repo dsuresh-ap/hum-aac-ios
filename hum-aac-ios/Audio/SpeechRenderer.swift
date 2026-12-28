@@ -57,7 +57,7 @@ final class SpeechRenderer {
 
     /// A nil voice speaks in the system's default voice for the device's language.
     static func utterance(for key: SpeechKey, voice: AVSpeechSynthesisVoice?) -> AVSpeechUtterance {
-        let utterance = AVSpeechUtterance(string: key.text)
+        let utterance = AVSpeechUtterance(string: key.spoken)
         utterance.voice = voice
         utterance.rate = Float(AVSpeechUtteranceMinimumSpeechRate
             + (AVSpeechUtteranceMaximumSpeechRate - AVSpeechUtteranceMinimumSpeechRate) * Float(key.rate))

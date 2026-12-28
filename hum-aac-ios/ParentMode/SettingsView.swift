@@ -28,6 +28,7 @@ struct SettingsView: View {
                 VoiceStyleSection()
                 voiceSection
                 FineTuneSection()
+                PronunciationSection()
                 TappingSection()
                 TilesSection()
                 WhatsThisSection(cameraDenied: $cameraDenied)
@@ -138,8 +139,8 @@ struct SettingsView: View {
     }
 }
 
-private extension AppModel {
-    /// After the voice or how it sounds changes: uses it from now on, and re-renders the current board with it.
+extension AppModel {
+    /// After the voice, how it sounds or the pronunciation list changes: uses it from now on, and re-renders the current board with it.
     func applyVoiceChange() {
         applySpeechSettings()
         rebuildSnapshot()

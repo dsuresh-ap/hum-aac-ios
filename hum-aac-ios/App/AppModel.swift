@@ -329,6 +329,7 @@ final class AppModel {
         speech.update(voice: .init(
             identifier: settings.voiceIdentifier ?? defaultVoiceIdentifier ?? "",
             rate: settings.rate, pitch: settings.pitch, volume: settings.volume))
+        speech.update(pronunciations: settings.pronunciations)
         switch settings.retrigger {
         case .restart: speech.retrigger = .restart
         case .finish: speech.retrigger = .finish
