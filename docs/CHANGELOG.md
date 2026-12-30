@@ -4,6 +4,8 @@
 
 - **Faster boards:** the first board after launch, going Home and opening a folder take a fraction of the
   time they did with many photos (`docs/PERFORMANCE.md`). iCloud changes and the word finder cost less too.
+- **Recordings everywhere:** saying a phrase again from the history, and the sentence strip, play the
+  parent's recording instead of the computer voice.
 - **Battery:** the audio engine rests after a minute without a tap and wakes with the next one. Hum does
   almost nothing while nobody uses it, and no longer keeps a Mac from going to sleep.
 - Undo in the editor brings back a photo or recording that was replaced or removed. Before, it put back the

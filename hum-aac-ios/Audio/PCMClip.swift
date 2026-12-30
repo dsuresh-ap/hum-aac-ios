@@ -27,6 +27,18 @@ nonisolated final class PCMClip: @unchecked Sendable {
         self.init(copying: array.withUnsafeBufferPointer { $0 })
     }
 
+    /// Several clips one after another, with `gap` silent frames between them.
+    init(joining clips: [PCMClip], gap: Int) {
+        let total = clips.reduce(0) { $0 + $1.frameCount } + gap * max(clips.count - 1, 0)
+        samples = .allocate(capacity: max(total, 1))
+        samples.initialize(repeating: 0)
+        var start = 0
+        for clip in clips {
+            if let from = clip.samples.baseAddress { samples.baseAddress!.advanced(by: start).update(from: from, count: clip.frameCount) }
+            start += clip.frameCount + gap
+        }
+    }
+
     deinit { samples.deallocate() }
 
     // MARK: Building clips

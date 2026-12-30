@@ -311,7 +311,7 @@ private struct SentenceStrip: View {
                 .background(Theme.chrome, in: .rect(cornerRadius: 14))
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Say them all: \(model.strip.map(\.spokenText).joined(separator: " "))")
+            .accessibilityLabel("Say them all: \(model.strip.map { $0.spokenText.isEmpty ? $0.label : $0.spokenText }.joined(separator: " "))")
 
             Button {
                 model.clearStrip()

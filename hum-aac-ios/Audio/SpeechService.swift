@@ -65,6 +65,7 @@ final class SpeechService {
         releaseTask?.cancel()
         restTask?.cancel()
         restTask = nil
+        forgetWaitingSentence()
         engine.pause()
         liveSynth.stopSpeaking(at: .immediate)
     }
@@ -112,6 +113,7 @@ final class SpeechService {
 
     /// Cuts off whatever is playing (CarPlay's Stop button). The next tap speaks as usual.
     func stop() {
+        forgetWaitingSentence()
         engine.sampler.stopAll()
         liveSynth.stopSpeaking(at: .immediate)
     }
@@ -197,6 +199,7 @@ final class SpeechService {
         if engine.isReleased { engine.start() }
         wake()
         defer { releaseWhenQuiet() }
+        waitingSentence = nil
         nextToken &+= 1
         let token = nextToken
         let key = key(for: text)
@@ -235,6 +238,156 @@ final class SpeechService {
 
     private func stopLive() {
         if liveSynth.isSpeaking, retrigger != .overlap { liveSynth.stopSpeaking(at: .immediate) }
+    }
+
+    // MARK: Recordings and words in one go (sentence strip, history)
+
+    /// One piece of a sentence: words for the voice, or a parent's recording.
+    enum Part {
+        case words(String)
+        /// `words` are said instead if the recording can't be played.
+        case recording(id: String, data: Data, words: String)
+
+        var words: String {
+            switch self {
+            case .words(let text), .recording(_, _, let text): text
+            }
+        }
+    }
+
+    /// Which clip a part plays.
+    private enum ClipID: Hashable {
+        case speech(SpeechKey)
+        case recording(String)
+    }
+
+    /// Sentences joined into one clip. Keeping them here also means the render thread never frees one.
+    @ObservationIgnored private let joinedClips = ClipMemory<[ClipID]>(byteLimit: 8 * 1024 * 1024)
+    /// The words of the sentence on the strip, so they are ready before it's tapped.
+    @ObservationIgnored private var sentenceKeys: Set<SpeechKey> = []
+    /// A sentence tapped before all its parts were ready, and when to stop waiting for them. Tapping it
+    /// again keeps the same deadline, so quick taps can't push it back forever.
+    @ObservationIgnored private var waitingSentence: (parts: [ClipID], deadline: ContinuousClock.Instant)?
+    /// How long a tapped sentence waits for its parts before the live voice says the words instead.
+    @ObservationIgnored var sentencePatience: Duration = .seconds(1)
+    /// The silence between two parts.
+    static let partGap = Int(AudioConstants.sampleRate * 0.12)
+
+    /// Plays the parts in order as one clip, so a new tap restarts, overlaps or waits like with any phrase.
+    /// If a part isn't ready, it starts when the last one is, unless something else was said meanwhile.
+    /// Returns the wait, or nil if it's playing already.
+    @discardableResult
+    func speak(_ parts: [Part], tapTime: UInt64 = mach_absolute_time()) -> Task<Void, Never>? {
+        guard !parts.isEmpty else { return nil }
+        wake()
+        nextToken &+= 1
+        let token = nextToken
+        if let clip = joinedClip(parts) {
+            play(clip, token: token, tapTime: tapTime)
+            return nil
+        }
+        let ids = parts.map(clipID)
+        let deadline = waitingSentence.flatMap { $0.parts == ids ? $0.deadline : nil } ?? .now + sentencePatience
+        waitingSentence = (ids, deadline)
+        // Only recordings (a history entry): leave the strip's words in the queue.
+        if ids.contains(where: { if case .speech = $0 { true } else { false } }) { renderSentence(parts) }
+        return Task {
+            let decoded = await loadRecordings(parts)
+            while decoded, token == nextToken, joinedClip(parts) == nil, ContinuousClock.now < deadline {
+                try? await Task.sleep(for: .milliseconds(20))
+            }
+            guard token == nextToken else { return }  // a newer tap wins
+            if let clip = joinedClip(parts) {
+                play(clip, token: token, tapTime: tapTime)
+                return
+            }
+            let words = parts.map(\.words).filter { !$0.isEmpty }.joined(separator: " ")
+            if !words.isEmpty {
+                speak(words, tapTime: tapTime)
+            } else if let clip = joinedClip(parts.filter { self.clip(for: $0) != nil }) {
+                // No words at all: play the recordings that work.
+                play(clip, token: token, tapTime: tapTime)
+            }
+        }
+    }
+
+    /// Gets a sentence ready before it's tapped. An empty one lets go of the last one's words.
+    func prepareSentence(_ parts: [Part]) async {
+        renderSentence(parts)
+        await loadRecordings(parts)
+    }
+
+    private func play(_ clip: PCMClip, token: UInt64, tapTime: UInt64) {
+        if engine.isReleased { engine.start() }
+        wake()
+        waitingSentence = nil
+        stopLive()
+        engine.sampler.trigger(clip, token: token)
+        latency.track(token: token, tapTime: tapTime, sampler: engine.sampler, outputLatency: engine.outputLatency, cached: true)
+        releaseWhenQuiet()
+    }
+
+    /// Hum stopped or went to the background: a sentence still waiting must not start later.
+    private func forgetWaitingSentence() {
+        waitingSentence = nil
+        nextToken &+= 1
+    }
+
+    private func clipID(_ part: Part) -> ClipID {
+        switch part {
+        case .words(let text): .speech(key(for: text))
+        case .recording(let id, _, _): .recording(id)
+        }
+    }
+
+    private func clip(for part: Part) -> PCMClip? {
+        switch part {
+        case .words(let text): cache.memory(for: key(for: text))
+        case .recording(let id, _, _): recordings.memory(for: id)
+        }
+    }
+
+    /// The whole sentence as one clip, or nil if a part isn't in memory.
+    func joinedClip(_ parts: [Part]) -> PCMClip? {
+        guard let first = parts.first else { return nil }
+        if parts.count == 1 { return clip(for: first) }
+        let ids = parts.map(clipID)
+        if let joined = joinedClips.memory(for: ids) { return joined }
+        let clips = parts.compactMap(clip(for:))
+        guard clips.count == parts.count else { return nil }
+        let joined = PCMClip(joining: clips, gap: Self.partGap)
+        joinedClips.insert(joined, for: ids)
+        return joined
+    }
+
+    /// Returns false if a recording can't be decoded.
+    @discardableResult
+    private func loadRecordings(_ parts: [Part]) async -> Bool {
+        var allDecoded = true
+        for case .recording(let id, let data, _) in parts {
+            await loadRecording(id: id, data: data)
+            if recordings.memory(for: id) == nil { allDecoded = false }
+        }
+        return allDecoded
+    }
+
+    /// Renders a sentence's words right after phrases someone tapped, and drops the last sentence's.
+    private func renderSentence(_ parts: [Part]) {
+        var keys: [SpeechKey] = []
+        for case .words(let text) in parts {
+            let key = key(for: text)
+            if !Self.isBlank(key), !keys.contains(key) { keys.append(key) }
+        }
+        let old = sentenceKeys.subtracting(keys)
+        sentenceKeys = Set(keys)
+        queue.removeAll { old.contains($0) && !tapped.contains($0) && !request.keys.contains($0) }
+        let wanted = keys.filter { cache.memory(for: $0) == nil && $0 != rendering && !tapped.contains($0) }
+        if !wanted.isEmpty {
+            queue.removeAll(where: wanted.contains)
+            queue.insert(contentsOf: wanted, at: queue.prefix(while: tapped.contains).count)
+        }
+        request.position = nil
+        startDraining()
     }
 
     // MARK: Pre-rendering
@@ -360,8 +513,11 @@ final class SpeechService {
         Task.detached(priority: .background) { cache.saveToDisk(samples, key: key) }
     }
 
-    /// Tapped phrases and the board on screen always get a place in memory. Linked boards get what's left.
-    private func mustKeep(_ key: SpeechKey) -> Bool { tapped.contains(key) || request.boardKeys.contains(key) }
+    /// Tapped phrases, the sentence strip and the board on screen always get a place in memory. Linked
+    /// boards get what's left.
+    private func mustKeep(_ key: SpeechKey) -> Bool {
+        tapped.contains(key) || sentenceKeys.contains(key) || request.boardKeys.contains(key)
+    }
 
     private func keep(_ clip: PCMClip, for key: SpeechKey) {
         if mustKeep(key) {
