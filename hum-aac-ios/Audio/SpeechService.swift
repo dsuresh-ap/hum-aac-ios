@@ -161,7 +161,20 @@ final class SpeechService {
         voice = newVoice
         if otherVoice { liveVoice = nil; lookUpLiveVoice() }
         engine.volume = Float(newVoice.volume)
-        // Clips still waiting in the old voice won't be used: drop them so the new ones come sooner.
+        dropOutdatedRenders()
+    }
+
+    /// The parent's pronunciation list. Like a new voice, a change gives the phrases it touches new cache keys.
+    private(set) var pronunciation = Pronunciation()
+
+    func update(pronunciations entries: [PronunciationEntry]) {
+        guard entries != pronunciation.entries else { return }
+        pronunciation = Pronunciation(entries)
+        dropOutdatedRenders()
+    }
+
+    /// Clips still waiting in the old voice or pronunciation won't be used: drop them so the new ones come sooner.
+    private func dropOutdatedRenders() {
         queue.removeAll { $0 != key(for: $0.text) }
         tapped = tapped.filter { $0 == key(for: $0.text) }
         request.position = nil
@@ -169,7 +182,8 @@ final class SpeechService {
     }
 
     func key(for text: String) -> SpeechKey {
-        SpeechKey(text: text, voiceIdentifier: voice.identifier, rate: voice.rate, pitch: voice.pitch)
+        SpeechKey(text: text, voiceIdentifier: voice.identifier, rate: voice.rate, pitch: voice.pitch,
+                  spokenAs: pronunciation.spoken(for: text))
     }
 
     func isReady(_ text: String) -> Bool { cache.memory(for: key(for: text)) != nil }
@@ -195,6 +209,16 @@ final class SpeechService {
             speakLive(key)
             renderNext(key)
         }
+    }
+
+    /// Says `text` exactly as written, without the pronunciation list, so a parent can try a spelling.
+    /// Nothing is kept for later.
+    func tryOut(_ text: String) {
+        if engine.isReleased { engine.start() }
+        wake()
+        defer { releaseWhenQuiet() }
+        nextToken &+= 1
+        speakLive(SpeechKey(text: text, voiceIdentifier: voice.identifier, rate: voice.rate, pitch: voice.pitch))
     }
 
     private func speakLive(_ key: SpeechKey) {

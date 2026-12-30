@@ -22,6 +22,11 @@ final class DeviceSettings {
     /// 0.5...2, 1 is normal.
     var pitch: Double { didSet { defaults.set(pitch, forKey: Keys.pitch) } }
     var volume: Double { didSet { defaults.set(volume, forKey: Keys.volume) } }
+    /// Words the voice says differently from how they're written. Never synced or exported: they're often
+    /// the names of people in the family.
+    var pronunciations: [PronunciationEntry] {
+        didSet { defaults.set(try? JSONEncoder().encode(pronunciations), forKey: Keys.pronunciations) }
+    }
     var retrigger: HumSettings.Retrigger { didSet { defaults.set(retrigger.rawValue, forKey: Keys.retrigger) } }
     var activation: HumSettings.Activation { didSet { defaults.set(activation.rawValue, forKey: Keys.activation) } }
     /// Off by default: some children dislike haptics. iPhone only.
@@ -72,6 +77,8 @@ final class DeviceSettings {
         rate = defaults.object(forKey: Keys.rate) as? Double ?? 0.5
         pitch = defaults.object(forKey: Keys.pitch) as? Double ?? 1.0
         volume = defaults.object(forKey: Keys.volume) as? Double ?? 1.0
+        pronunciations = defaults.data(forKey: Keys.pronunciations)
+            .flatMap { try? JSONDecoder().decode([PronunciationEntry].self, from: $0) } ?? []
         retrigger = defaults.string(forKey: Keys.retrigger).flatMap(HumSettings.Retrigger.init) ?? .restart
         activation = defaults.string(forKey: Keys.activation).flatMap(HumSettings.Activation.init) ?? .touchDown
         haptics = defaults.bool(forKey: Keys.haptics)
@@ -117,6 +124,7 @@ final class DeviceSettings {
 
     private enum Keys {
         static let voice = "voice.identifier", rate = "voice.rate", pitch = "voice.pitch", volume = "voice.volume"
+        static let pronunciations = "voice.pronunciations"
         static let retrigger = "audio.retrigger", activation = "touch.activation", haptics = "touch.haptics"
         static let showLabels = "display.showLabels", labelPosition = "display.labelPosition"
         static let sentenceStrip = "display.sentenceStrip", appearance = "display.appearance"

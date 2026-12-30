@@ -6,15 +6,21 @@ import CryptoKit
 
 /// What a pre-rendered speech clip depends on. If any part changes, the clip is rendered again.
 nonisolated struct SpeechKey: Hashable, Sendable {
+    /// The phrase as the parent wrote it.
     var text: String
     var voiceIdentifier: String
     var rate: Double
     var pitch: Double
+    /// What the voice reads instead, when the pronunciation list changes this phrase (Pronunciation.swift).
+    var spokenAs: String? = nil
+
+    /// What the voice reads.
+    var spoken: String { spokenAs ?? text }
 
     /// Stable file name for the disk cache. Includes a format version so old caches are ignored.
     var fileName: String {
         // v2: phrases resampled in one pass (v1 clips have the chunk-edge hiss, BUGS.md HUM-048).
-        let raw = "v2|\(Int(AudioConstants.sampleRate))|\(voiceIdentifier)|\(rate)|\(pitch)|\(text)"
+        let raw = "v2|\(Int(AudioConstants.sampleRate))|\(voiceIdentifier)|\(rate)|\(pitch)|\(spoken)"
         return SHA256.hash(data: Data(raw.utf8)).map { String(format: "%02x", $0) }.joined() + ".f32"
     }
 }

@@ -184,6 +184,36 @@ final class ParentToolsUITests: XCTestCase {
         }
     }
 
+    /// Scenario: the parent writes how a name should sound, sees it on the list, and deletes it again.
+    @MainActor
+    func testPronunciationList() {
+        let app = launchHum(["-skipFirstRun", "-startInParent"])
+        tapToolbar(app, "settings", label: "Settings")
+        let row = el(app, "settings.pronunciation")
+        scrollClearOfBottomBar(app, row)
+        row.tap()
+        XCTAssertTrue(el(app, "pronunciation.add").waitForExistence(timeout: 5))
+        el(app, "pronunciation.add").tap()
+        let word = app.textFields["pronunciation.word"].firstMatch
+        XCTAssertTrue(word.waitForExistence(timeout: 5))
+        let save = app.buttons["pronunciation.save"].firstMatch
+        XCTAssertTrue(save.exists)
+        XCTAssertFalse(save.isEnabled, "Nothing to save yet")
+        word.tap()
+        word.typeText("Siobhan")
+        app.textFields["pronunciation.sayAs"].firstMatch.tap()
+        app.textFields["pronunciation.sayAs"].firstMatch.typeText("shih-vawn")
+        shot(app, "pronunciation editor")
+        save.tap()
+        let entry = app.buttons.matching(NSPredicate(format: "label CONTAINS 'Siobhan' AND label CONTAINS 'shih-vawn'")).firstMatch
+        XCTAssertTrue(entry.waitForExistence(timeout: 5), "The word is on the list, with how it's said")
+        shot(app, "pronunciation list")
+        entry.tap()
+        XCTAssertTrue(app.navigationBars["Change a word"].waitForExistence(timeout: 5))
+        app.buttons["Delete"].firstMatch.tap()
+        XCTAssertTrue(entry.waitForNonExistence(timeout: 5))
+    }
+
     /// Scenario: switching the appearance to Dark changes the child's screen at once.
     @MainActor
     func testAppearanceDark() {
