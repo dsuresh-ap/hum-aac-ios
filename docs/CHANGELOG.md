@@ -10,6 +10,9 @@
   words as a grid.
 - **Faster boards:** the first board after launch, going Home and opening a folder take a fraction of the
   time they did with many photos (`docs/PERFORMANCE.md`). iCloud changes and the word finder cost less too.
+- **White tiles, simpler colors:** a new tile is white (a soft gray in Dark Mode) until you choose a color.
+  The tile editor has one "Tile color" menu, and every choice shows its color. Tiles without a chosen type were
+  light gray and are now white too. Tiles with a type or their own color look the same as before.
 - **Recordings everywhere:** saying a phrase again from the history, and the sentence strip, play the
   parent's recording instead of the computer voice.
 - **Battery:** the audio engine rests after a minute without a tap and wakes with the next one. Hum does

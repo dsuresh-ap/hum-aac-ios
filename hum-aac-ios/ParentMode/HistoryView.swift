@@ -34,6 +34,8 @@ struct HistoryView: View {
                             HStack(spacing: 12) {
                                 Circle()
                                     .fill(Theme.tileColor(function: entry.function, hex: entry.colorHex))
+                                    // So a white tile's dot shows on a white row.
+                                    .overlay { Circle().strokeBorder(Theme.ink.opacity(0.3), lineWidth: 1) }
                                     .frame(width: 12, height: 12)
                                     .accessibilityHidden(true)
                                 VStack(alignment: .leading, spacing: 2) {

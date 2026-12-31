@@ -455,21 +455,9 @@ struct TileEditorSheet: View {
     private var moreSection: some View {
         Section {
             DisclosureGroup("More options", isExpanded: $showMore) {
-                Picker("What is it for?", selection: $function) {
-                    Text("Not sure").tag(TileFunction?.none)
-                    Text("Asking for something").tag(TileFunction?.some(.request))
-                    Text("Saying no / stop").tag(TileFunction?.some(.protest))
-                    Text("Body & feelings").tag(TileFunction?.some(.regulation))
-                    Text("Hello, bye, together").tag(TileFunction?.some(.connection))
-                    Text("Sharing what they notice").tag(TileFunction?.some(.comment))
-                    Text("Something else").tag(TileFunction?.some(.other))
-                }
-                Toggle("Choose my own color", isOn: $useCustomColor)
-                if useCustomColor {
-                    ColorPicker("Tile color", selection: $customColor, supportsOpacity: false)
-                }
+                TileColorPicker(function: $function, usesCustomColor: $useCustomColor, customColor: $customColor)
                 Toggle("Hide for now", isOn: $isHidden)
-                Text("“What is it for?” only sets the color. A hidden tile keeps its spot as empty space, so nothing else moves.")
+                Text("The color can show what the tile is for. It never changes what the tile says. A hidden tile keeps its spot as empty space, so nothing else moves.")
                     .font(.footnote).foregroundStyle(.secondary)
                 if existing != nil {
                     Button("Delete tile", systemImage: "trash", role: .destructive) { confirmDelete = true }

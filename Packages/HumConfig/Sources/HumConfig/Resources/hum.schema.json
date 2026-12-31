@@ -110,7 +110,7 @@
           "enum": ["protest", "request", "connection", "comment", "regulation", "other"]
         },
         "color": {
-          "description": "Optional background color as #RRGGBB. If missing, Hum picks a calm color from the function.",
+          "description": "Optional background color as #RRGGBB. If missing, Hum picks a calm color from the function, or white if the function is missing too.",
           "type": "string",
           "pattern": "^#[0-9A-Fa-f]{6}$"
         },

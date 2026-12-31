@@ -38,7 +38,8 @@ struct TileView: View {
                                 in: .rect(cornerRadius: Theme.tileCorner, style: .continuous))
                     .overlay {
                         RoundedRectangle(cornerRadius: Theme.tileCorner, style: .continuous)
-                            .fill(Color.white.opacity(pressed ? 0.28 : 0))
+                            .fill(Theme.pressHighlight(function: cell.function, hex: cell.colorHex))
+                            .opacity(pressed ? 1 : 0)
                     }
                     .overlay {
                         if contrast == .increased {
