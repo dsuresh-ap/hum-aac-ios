@@ -14,6 +14,10 @@ Pro 13" (iOS 27) and iPad (A16) (iOS 18.5), and every UI suite passes on iPhone 
 Task 7 results are below. Task 4 adds a CloudKit field (`Tile.imageCredit`): deploy it to the
 **production** CloudKit schema before release.
 
+**Photo scenes** add CloudKit fields for `Board.photoData`, `Board.hideOutlines` and `Tile.areaJSON`. Sync a
+scene once in the development environment so all of them exist there, then deploy them to the **production**
+CloudKit schema before the release that has scenes.
+
 **Task 7 results (2026-11-02, Release archives for iOS and macOS):**
 - `ITSAppUsesNonExemptEncryption` is `NO` on both. Version 1.0, build 1.
 - `PrivacyInfo.xcprivacy` is in both bundles with UserDefaults (CA92.1), boot time (35F9.1) and file

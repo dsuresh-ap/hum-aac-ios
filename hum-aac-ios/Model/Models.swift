@@ -19,6 +19,10 @@ final class Board {
     var rows: Int = 3
     var columns: Int = 3
     var isHome: Bool = false
+    /// The photo of a photo scene. Each tile's `area` says where it is in the photo.
+    @Attribute(.externalStorage) var photoData: Data?
+    /// A scene without the outlines and labels of its areas: only the photo. The areas still work.
+    var hideOutlines: Bool = false
     var createdAt: Date = Date.now
     var updatedAt: Date = Date.now
     /// Unknown fields from imported files, kept so export gives them back.
@@ -34,6 +38,13 @@ final class Board {
         self.columns = columns
         self.isHome = isHome
     }
+
+    /// True if the child sees this board as a photo to tap in. Home is always a grid, even if an older Hum
+    /// (which doesn't know scenes) made a scene Home.
+    var isScene: Bool { !isHome && photoData != nil }
+
+    /// True if this scene has something to tap in its photo. Then its tiles without an area don't show.
+    var showsOnlyAreas: Bool { isScene && placedTiles.contains { !$0.isHidden && $0.area != nil } }
 
     /// Tiles that have a spot on the grid.
     var placedTiles: [Tile] { (tiles ?? []).filter { $0.row != nil && $0.column != nil } }
@@ -72,6 +83,9 @@ final class Tile {
     @Attribute(.externalStorage) var audioData: Data?
     var createdAt: Date = Date.now
     var updatedAt: Date = Date.now
+    /// The tile's `HumArea` on a photo scene, as JSON. One field, so sync never mixes two devices' areas,
+    /// and a new kind of shape needs no new field.
+    var areaJSON: Data?
     var extraJSON: Data?
     var board: Board?
 
@@ -86,6 +100,17 @@ final class Tile {
     var function: TileFunction? {
         get { functionRaw.flatMap(TileFunction.init(rawValue:)) }
         set { functionRaw = newValue?.rawValue }
+    }
+
+    /// Where the tile is in its scene's photo.
+    var area: HumArea? {
+        get { areaJSON.flatMap { try? JSONDecoder().decode(HumArea.self, from: $0) } }
+        set {
+            // Sorted, so the same area is always the same data.
+            let encoder = JSONEncoder()
+            encoder.outputFormatting = .sortedKeys
+            areaJSON = newValue.flatMap { try? encoder.encode($0) }
+        }
     }
 }
 

@@ -58,6 +58,15 @@
           "description": "True for the board the app opens on and returns to with the Home button.",
           "type": "boolean"
         },
+        "photo": {
+          "description": "Optional relative path to a photo inside the .hum package, e.g. \"media/park.jpg\" (JPEG, PNG or HEIC). It makes the board a photo scene: the child sees the whole photo and taps things in it. Give every tile an 'area'. Never use it on the Home board: Home always shows as a grid. Versions of Hum without scenes show the tiles as a grid, so every tile still needs its own row and column.",
+          "type": "string",
+          "pattern": "^media/[^\\\\:]+$"
+        },
+        "hideOutlines": {
+          "description": "True to show only the photo of a photo scene, without the outlines and labels of its areas. The areas still work.",
+          "type": "boolean"
+        },
         "tiles": {
           "description": "Tiles on this board. Each tile sits at its own (row, column); two tiles can never share a spot. Empty spots are fine and stay empty for the child.",
           "type": "array",
@@ -132,7 +141,27 @@
           "description": "Credit and licence of the picture, for example a symbol set's attribution. Kept when the picture is exported.",
           "type": "string",
           "maxLength": 500
+        },
+        "area": {
+          "description": "Where this tile is in the board's photo, on a photo scene. Never change this for an existing tile unless the parent asked: the child has learned where it is.",
+          "$ref": "#/$defs/area"
         }
+      }
+    },
+    "area": {
+      "description": "A part of a scene's photo. All numbers are fractions of the photo, from its top left corner: x 0.5 is the middle, width 0.25 is a quarter of the photo's width. Make areas big enough for a child's finger, and don't let them overlap.",
+      "type": "object",
+      "required": ["x", "y", "width", "height"],
+      "properties": {
+        "shape": {
+          "description": "\"box\" (the default) or \"oval\", which fills the box. A shape Hum doesn't know works as a box.",
+          "type": "string",
+          "examples": ["box", "oval"]
+        },
+        "x": { "description": "Left edge.", "type": "number", "minimum": 0, "maximum": 1 },
+        "y": { "description": "Top edge.", "type": "number", "minimum": 0, "maximum": 1 },
+        "width": { "description": "Width. x + width can be at most 1.", "type": "number", "minimum": 0.01, "maximum": 1 },
+        "height": { "description": "Height. y + height can be at most 1.", "type": "number", "minimum": 0.01, "maximum": 1 }
       }
     },
     "settings": {

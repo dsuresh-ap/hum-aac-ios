@@ -423,7 +423,7 @@
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphoneos*]" = NO;
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphonesimulator*]" = NO;
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=macosx*]" = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the real thing for a tile, or let your child ask “What's this?” Photos stay on this device.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the real thing for a tile or a photo scene, or let your child ask “What's this?” Photos stay on this device.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "When you choose to, Hum sends boards straight between your iPad, iPhone and Mac while they're near each other. Nothing goes through the internet.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a tile's phrase in your own voice. Recordings stay on this device.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = NO;
@@ -493,7 +493,7 @@
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphoneos*]" = NO;
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=iphonesimulator*]" = NO;
 				"INFOPLIST_KEY_LSSupportsOpeningDocumentsInPlace[sdk=macosx*]" = YES;
-				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the real thing for a tile, or let your child ask “What's this?” Photos stay on this device.";
+				INFOPLIST_KEY_NSCameraUsageDescription = "Take a photo of the real thing for a tile or a photo scene, or let your child ask “What's this?” Photos stay on this device.";
 				INFOPLIST_KEY_NSLocalNetworkUsageDescription = "When you choose to, Hum sends boards straight between your iPad, iPhone and Mac while they're near each other. Nothing goes through the internet.";
 				INFOPLIST_KEY_NSMicrophoneUsageDescription = "Record a tile's phrase in your own voice. Recordings stay on this device.";
 				"INFOPLIST_KEY_UIApplicationSceneManifest_Generation[sdk=iphoneos*]" = NO;

@@ -204,8 +204,7 @@ struct ImportService {
         Task { await Self.renderImportedSVGs(model) }
     }
 
-    /// A merge as one undo step. Before iOS 27, SwiftData's own undo takes existing tiles off their board
-    /// (BUGS.md, HUM-052), so Undo puts back what the merge touched and Redo merges again.
+    /// A merge as one undo step: Undo puts back what the merge touched, and Redo merges again.
     private func applyMerge(_ plan: MergePlanner.Plan, media: [String: Data], prepared: [String: Data?]) throws {
         let incoming = plan.result.boards.flatMap(\.tiles) + plan.unplaced.map(\.tile)
         let model = self.model
@@ -216,9 +215,8 @@ struct ImportService {
         }
     }
 
-    /// "Replace everything" as one undo step. SwiftData can't undo deleting a whole setup (the tiles come
-    /// back without their boards, BUGS.md HUM-038), so Undo puts the setup from just before back the same
-    /// way, and Redo replaces it again.
+    /// "Replace everything" as one undo step: Undo puts the setup from just before back the same way, and
+    /// Redo replaces it again.
     private func replaceEverything(with document: HumDocument, media: [String: Data], prepared: [String: Data?],
                                    settings: HumSettings?) throws {
         let (before, beforeMedia) = ConfigBridge.export(boards: model.store.boards())

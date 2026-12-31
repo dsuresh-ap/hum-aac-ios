@@ -2,6 +2,1113 @@
   "sourceLanguage" : "en",
   "strings" : {
     "" : {},
+    "%@ has a scene photo, but it is marked as Home. Home is always a grid, so the photo only shows if this board isn't Home." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat ein Szenenfoto, ist aber als Starttafel markiert. Die Starttafel ist immer ein Raster. Das Foto erscheint nur, wenn diese Tafel nicht die Starttafel ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tiene una foto de escena, pero está marcado como Inicio. Inicio siempre es una cuadrícula, así que la foto solo aparece si este tablero no es el de Inicio."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a une photo de scène, mais c'est le tableau d'Accueil. L'Accueil est toujours une grille : la photo n'apparaît que si ce tableau n'est pas l'Accueil."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha una foto della scena, ma è impostata come Home. La Home è sempre una griglia, quindi la foto appare solo se questa tabella non è la Home."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tem uma foto de cena, mas está marcada como Início. O Início é sempre uma grade, então a foto só aparece se esta prancha não for a de Início."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 有场景照片，但被设为主页。主页始终是网格，因此只有当它不是主页时才会显示照片。"
+          }
+        }
+      }
+    },
+    "%@ has an area that goes outside the photo." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ hat einen Bereich, der über das Foto hinausgeht."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tiene una zona que se sale de la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ a une zone qui dépasse de la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ ha un'area che esce dalla foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ tem uma área que sai da foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%@ 的区域超出了照片。"
+          }
+        }
+      }
+    },
+    "%@ has no area in the photo. Your child can't tap it there. (%@)" : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ hat keinen Bereich im Foto. Ihr Kind kann es dort nicht antippen. (%2$@)"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ no tiene una zona en la foto. Tu hijo no puede tocarla ahí. (%2$@)"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ n'a pas de zone dans la photo. Votre enfant ne peut pas la toucher. (%2$@)"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ non ha un'area nella foto. Il bambino non può toccarla lì. (%2$@)"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ não tem uma área na foto. A criança não consegue tocar nele ali. (%2$@)"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ 在照片中没有区域，孩子无法在照片中点按它。（%2$@）"
+          }
+        }
+      }
+    },
+    "%@ needs the photo “%@”, which isn't in the file. Its tiles will show as a grid." : {
+      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ braucht das Foto „%2$@“, das nicht in der Datei ist. Die Felder werden als Raster angezeigt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ necesita la foto “%2$@”, que no está en el archivo. Sus casillas se mostrarán como una cuadrícula."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ a besoin de la photo « %2$@ », qui n'est pas dans le fichier. Ses cases s'afficheront en grille."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ ha bisogno della foto “%2$@”, che non è nel file. Le sue caselle verranno mostrate come griglia."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ precisa da foto “%2$@”, que não está no arquivo. Os cartões vão aparecer em grade."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "%1$@ 需要照片“%2$@”，但文件中没有这张照片。其中的卡片会以网格显示。"
+          }
+        }
+      }
+    },
+    "Box" : {
+      "comment" : "A shape: a rectangle around something in a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rechteck"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rectángulo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rectangle"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rettangolo"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Retângulo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "方框"
+          }
+        }
+      }
+    },
+    "Change Area" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Bereich ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar zona"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifier la zone"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Modifica area"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Alterar área"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更改区域"
+          }
+        }
+      }
+    },
+    "Change Photo" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Changer la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更换照片"
+          }
+        }
+      }
+    },
+    "Change photo" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto ändern"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Changer la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更换照片"
+          }
+        }
+      }
+    },
+    "Change photo…" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto ändern …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambiar foto…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Changer la photo…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cambia foto…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trocar foto…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更换照片…"
+          }
+        }
+      }
+    },
+    "Drag on the photo to draw around something. Tap a part to change it." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ziehe auf dem Foto, um etwas zu umrahmen. Tippe auf einen Bereich, um ihn zu ändern."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arrastra sobre la foto para rodear algo. Toca una zona para cambiarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Faites glisser sur la photo pour entourer quelque chose. Touchez une zone pour la modifier."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Trascina sulla foto per disegnare intorno a qualcosa. Tocca un’area per modificarla."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Arraste na foto para contornar algo. Toque em uma área para alterá-la."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "在照片上拖动，圈出某样东西。轻点一个区域可进行更改。"
+          }
+        }
+      }
+    },
+    "e.g. Playground" : {
+      "comment" : "Example name of a photo scene.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "z. B. Spielplatz"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "p. ej., Parque"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "p. ex. Aire de jeux"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "es. Parco giochi"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "ex.: Parquinho"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "例如：游乐场"
+          }
+        }
+      }
+    },
+    "Hide Outlines" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umrisse ausblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocultar contornos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Masquer les contours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nascondi contorni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ocultar contornos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "隐藏轮廓"
+          }
+        }
+      }
+    },
+    "Hum can't read that picture. Try another one." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum kann dieses Bild nicht lesen. Versuche es mit einem anderen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum no puede leer esa imagen. Prueba con otra."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum ne peut pas lire cette image. Essayez-en une autre."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum non riesce a leggere questa immagine. Provane un’altra."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hum não consegue ler essa imagem. Tente outra."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum 无法读取这张图片。请换一张试试。"
+          }
+        }
+      }
+    },
+    "Hum can't read this photo" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum kann dieses Foto nicht lesen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum no puede leer esta foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum ne peut pas lire cette photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum non riesce a leggere questa foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "O Hum não consegue ler esta foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hum 无法读取这张照片"
+          }
+        }
+      }
+    },
+    "Make bigger" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Größer machen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer más grande"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Agrandir"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ingrandisci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Aumentar"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "放大"
+          }
+        }
+      }
+    },
+    "Make smaller" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Kleiner machen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Hacer más pequeña"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Réduire"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Rimpicciolisci"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Diminuir"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "缩小"
+          }
+        }
+      }
+    },
+    "Move down" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach unten bewegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover hacia abajo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer vers le bas"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta in basso"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover para baixo"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "向下移动"
+          }
+        }
+      }
+    },
+    "Move left" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach links bewegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover a la izquierda"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer vers la gauche"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta a sinistra"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover para a esquerda"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "向左移动"
+          }
+        }
+      }
+    },
+    "Move right" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach rechts bewegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover a la derecha"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer vers la droite"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta a destra"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover para a direita"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "向右移动"
+          }
+        }
+      }
+    },
+    "Move up" : {
+      "comment" : "VoiceOver action on a part of a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nach oben bewegen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover hacia arriba"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Déplacer vers le haut"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sposta in alto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mover para cima"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "向上移动"
+          }
+        }
+      }
+    },
+    "New Photo Scene" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Fotoszene"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva escena con foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelle scène photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuova scena fotografica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nova cena com foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新建照片场景"
+          }
+        }
+      }
+    },
+    "New photo scene" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Fotoszene"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva escena con foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelle scène photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuova scena fotografica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nova cena com foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新建照片场景"
+          }
+        }
+      }
+    },
+    "New Photo Scene…" : {
+      "comment" : "Menu bar command.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Fotoszene …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva escena con foto…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelle scène photo…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuova scena fotografica…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nova cena com foto…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新建照片场景…"
+          }
+        }
+      }
+    },
+    "New photo scene…" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neue Fotoszene …"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nueva escena con foto…"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nouvelle scène photo…"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nuova scena fotografica…"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nova cena com foto…"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "新建照片场景…"
+          }
+        }
+      }
+    },
+    "Not in the photo, so your child doesn't see them. Tap one to put it in the photo." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nicht im Foto, daher sieht dein Kind sie nicht. Tippe auf ein Feld, um es ins Foto zu setzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "No están en la foto, así que tu hijo o hija no las ve. Toca una para ponerla en la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Absentes de la photo : votre enfant ne les voit pas. Touchez une case pour la placer dans la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Non sono nella foto, quindi tuo figlio o tua figlia non le vede. Toccane una per metterla nella foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Não estão na foto, então sua criança não os vê. Toque em um para colocá-lo na foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这些卡片不在照片中，孩子看不到。轻点一张即可放入照片。"
+          }
+        }
+      }
+    },
+    "Nothing in the photo to tap yet, so your child sees these as a grid. Tap one to put it in the photo." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Im Foto gibt es noch nichts zum Antippen, daher sieht dein Kind diese Felder als Raster. Tippe auf eins, um es ins Foto zu setzen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Todavía no hay nada que tocar en la foto, así que tu hijo o hija ve estas casillas en una cuadrícula. Toca una para ponerla en la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il n’y a encore rien à toucher dans la photo : votre enfant voit ces cases en grille. Touchez-en une pour la placer dans la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nella foto non c’è ancora nulla da toccare, quindi tuo figlio o tua figlia vede queste caselle in una griglia. Toccane una per metterla nella foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ainda não há nada para tocar na foto, então sua criança vê estes cartões em grade. Toque em um para colocá-lo na foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "照片中还没有可轻点的内容，因此孩子看到的是网格。轻点一张卡片即可放入照片。"
+          }
+        }
+      }
+    },
+    "Older versions of Hum show a photo scene as a grid of tiles, without its photo." : {
+      "comment" : "Below the export buttons, when a board is a photo scene (a photo whose parts the child taps).",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ältere Versionen von Hum zeigen eine Fotoszene als Raster aus Feldern, ohne das Foto."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las versiones anteriores de Hum muestran una escena con foto como una cuadrícula de casillas, sin la foto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les anciennes versions de Hum affichent une scène photo comme une grille de cases, sans la photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le versioni precedenti di Hum mostrano una scena fotografica come una griglia di caselle, senza la foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Versões anteriores do Hum mostram uma cena com foto como uma grade de cartões, sem a foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "旧版 Hum 会将照片场景显示为卡片网格，不显示照片。"
+          }
+        }
+      }
+    },
     "Open browser" : {
       "comment" : "Button that opens the parent's web browser at a picture search.",
       "localizations" : {
@@ -39,6 +1146,211 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "打开浏览器"
+          }
+        }
+      }
+    },
+    "Oval" : {
+      "comment" : "A shape around something in a photo.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oval"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Óvalo"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovale"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ovale"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Oval"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "椭圆"
+          }
+        }
+      }
+    },
+    "Photo" : {
+      "comment" : "The photo of a photo scene.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "照片"
+          }
+        }
+      }
+    },
+    "Photo scene" : {
+      "comment" : "Kind of folder, in the list of folders.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Fotoszene"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Escena con foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scène photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Scena fotografica"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cena com foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "照片场景"
+          }
+        }
+      }
+    },
+    "Put in Photo" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ins Foto setzen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Poner en la foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Placer dans la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Metti nella foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Colocar na foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "放入照片"
+          }
+        }
+      }
+    },
+    "Puts it in the middle of the photo" : {
+      "comment" : "VoiceOver hint.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Setzt es in die Mitte des Fotos"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La pone en el centro de la foto"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La place au milieu de la photo"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La mette al centro della foto"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Coloca no meio da foto"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "将其放在照片中央"
           }
         }
       }
@@ -121,6 +1433,334 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "在 Google 图片中搜索…"
+          }
+        }
+      }
+    },
+    "Shape" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Form"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forma"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forme"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forma"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Forma"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "形状"
+          }
+        }
+      }
+    },
+    "Show Outlines" : {
+      "comment" : "Undo step name, shown after “Undo”.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umrisse einblenden"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar contornos"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher les contours"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra contorni"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar contornos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "显示轮廓"
+          }
+        }
+      }
+    },
+    "Show outlines and labels" : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Umrisse und Beschriftungen zeigen"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar contornos y etiquetas"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Afficher les contours et les étiquettes"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostra contorni ed etichette"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mostrar contornos e rótulos"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "显示轮廓和标签"
+          }
+        }
+      }
+    },
+    "The parts keep their places. Check that they still fit the new photo." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Bereiche bleiben an ihrem Platz. Prüfe, ob sie noch zum neuen Foto passen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Las zonas se quedan en su sitio. Comprueba que siguen encajando con la foto nueva."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Les zones gardent leur place. Vérifiez qu’elles correspondent encore à la nouvelle photo."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Le aree restano al loro posto. Controlla che corrispondano ancora alla nuova foto."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "As áreas ficam no mesmo lugar. Confira se ainda combinam com a nova foto."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "各区域的位置保持不变。请检查它们是否仍与新照片相符。"
+          }
+        }
+      }
+    },
+    "The photo stays the same. You can undo this." : {
+      "comment" : "When deleting a part of a photo scene.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Das Foto bleibt gleich. Du kannst das rückgängig machen."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La foto no cambia. Puedes deshacer esto."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La photo ne change pas. Vous pouvez annuler cette action."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La foto resta uguale. Puoi annullare l’operazione."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A foto continua igual. Você pode desfazer isso."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "照片保持不变。你可以撤销此操作。"
+          }
+        }
+      }
+    },
+    "This part is small on your child's screen. Make it bigger, so it's easy to tap." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieser Bereich ist auf dem Bildschirm deines Kindes klein. Mach ihn größer, damit er leicht zu treffen ist."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta zona es pequeña en la pantalla de tu hijo o hija. Hazla más grande para que sea fácil tocarla."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette zone est petite sur l’écran de votre enfant. Agrandissez-la pour qu’elle soit facile à toucher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Quest’area è piccola sullo schermo di tuo figlio o tua figlia. Ingrandiscila, così è facile da toccare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta área é pequena na tela da sua criança. Aumente-a para que seja fácil tocar nela."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这个区域在孩子的屏幕上较小。请放大它，方便轻点。"
+          }
+        }
+      }
+    },
+    "This photo already has as many parts as Hum can keep." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dieses Foto hat schon so viele Bereiche, wie Hum speichern kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta foto ya tiene todas las zonas que Hum puede guardar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Cette photo a déjà le nombre maximal de zones que Hum peut garder."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Questa foto ha già il numero massimo di aree che Hum può conservare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Esta foto já tem o máximo de áreas que o Hum pode guardar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "这张照片的区域数量已达到 Hum 的上限。"
+          }
+        }
+      }
+    },
+    "Use a photo of a place your child knows, like the playground or your kitchen. Next, you draw around the things your child can tap." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Nimm ein Foto von einem Ort, den dein Kind kennt, zum Beispiel vom Spielplatz oder von eurer Küche. Danach umrahmst du die Dinge, die dein Kind antippen kann."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa una foto de un lugar que tu hijo o hija conozca, como el parque o la cocina. Después, rodea las cosas que podrá tocar."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Utilisez une photo d’un lieu que votre enfant connaît, comme l’aire de jeux ou votre cuisine. Ensuite, vous entourez les choses qu’il peut toucher."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Usa una foto di un luogo che tuo figlio o tua figlia conosce, come il parco giochi o la cucina. Poi disegni intorno alle cose che può toccare."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Use uma foto de um lugar que sua criança conhece, como o parquinho ou a cozinha. Depois, você contorna as coisas que ela pode tocar."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "使用孩子熟悉的地方的照片，例如游乐场或厨房。接下来，圈出孩子可以轻点的东西。"
           }
         }
       }
@@ -30797,6 +32437,47 @@
         }
       }
     },
+    "Your child taps these parts of the photo. Your child sees changes when you tap Done." : {
+      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Dein Kind tippt auf diese Bereiche des Fotos. Es sieht Änderungen, wenn du auf „Fertig“ tippst."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tu hijo o hija toca estas zonas de la foto. Verá los cambios cuando toques OK."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Votre enfant touche ces zones de la photo. Il voit les changements quand vous touchez OK."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Tuo figlio o tua figlia tocca queste aree della foto. Vede le modifiche quando tocchi Fine."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sua criança toca nestas áreas da foto. Ela vê as mudanças quando você toca em OK."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "孩子可以轻点照片中的这些区域。你轻点“完成”后，孩子就会看到更改。"
+          }
+        }
+      }
+    },
     "Your picture" : {
       "comment" : "“What's this?” camera: VoiceOver name of the picture the child just took.",
       "localizations" : {
@@ -35096,6 +36777,47 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "还没有面板。在你添加之前，车载屏幕会提示到这里来选择。"
+          }
+        }
+      }
+    },
+    "More" : {
+      "comment" : "A button that opens a menu with more actions.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mehr"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Más"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Plus"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Altro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mais"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "更多"
           }
         }
       }

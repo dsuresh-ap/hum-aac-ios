@@ -65,6 +65,13 @@ case "pack":
     }
     var media: [String: Data] = [:]
     for board in loaded.document.boards {
+        if let path = board.photo, HumPackage.isSafe(path) {
+            if let data = FileManager.default.contents(atPath: folder.appendingPathComponent(path).path) {
+                media[path] = data
+            } else {
+                print("  warning: \(path) not found; board '\(board.name)' will show as a grid")
+            }
+        }
         for tile in board.tiles {
             for path in [tile.image, tile.audio].compactMap({ $0 }) where HumPackage.isSafe(path) {
                 if let data = FileManager.default.contents(atPath: folder.appendingPathComponent(path).path) {

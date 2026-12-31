@@ -86,6 +86,38 @@ final class ChildModeUITests: XCTestCase {
         XCTAssertFalse(el(app, "back").isHittable, "Back is hidden on Home")
     }
 
+    /// Scenario: in a photo scene each area speaks. Where two overlap, the smaller one gets the tap, and the
+    /// corners outside an oval belong to what's behind it.
+    @MainActor
+    func testPhotoSceneAreasSpeak() {
+        let app = launchHum(["-skipFirstRun", "-demoScene", "-demoHistory"])
+        let bird = el(app, "tile.bird")
+        XCTAssertTrue(bird.waitForExistence(timeout: 5))
+        XCTAssertTrue(app.staticTexts["Park"].exists, "The scene's name shows at the top")
+        XCTAssertEqual(bird.label, "Tweet tweet!")
+        bird.tap()
+        XCTAssertTrue(app.buttons["Said: Tweet tweet! Say it again."].waitForExistence(timeout: 3))
+        XCTAssertFalse(app.buttons["Said: Look at the tree! Say it again."].exists, "Only the smaller area speaks")
+        bird.coordinate(withNormalizedOffset: CGVector(dx: 0.04, dy: 0.04)).tap()
+        XCTAssertTrue(app.buttons["Said: Look at the tree! Say it again."].waitForExistence(timeout: 3))
+        el(app, "tile.pond").tap()
+        XCTAssertTrue(app.buttons["Said: Let's feed the ducks! Say it again."].waitForExistence(timeout: 3))
+    }
+
+    /// Scenario: a scene without outlines speaks too, and Home, Back and the lock are where they always are.
+    @MainActor
+    func testPhotoSceneWithoutOutlinesKeepsTheTopBar() {
+        let app = launchHum(["-skipFirstRun", "-demoScene", "-hideOutlines", "-demoHistory"])
+        XCTAssertTrue(el(app, "tile.pond").waitForExistence(timeout: 5))
+        let home = el(app, "home").frame, lock = el(app, "editGate").frame
+        el(app, "tile.pond").tap()
+        XCTAssertTrue(app.buttons["Said: Let's feed the ducks! Say it again."].waitForExistence(timeout: 3))
+        el(app, "back").tap()
+        XCTAssertTrue(el(app, "tile.hi").waitForExistence(timeout: 3))
+        XCTAssertEqual(el(app, "home").frame, home)
+        XCTAssertEqual(el(app, "editGate").frame, lock)
+    }
+
     /// Scenario: Home and the lock never move between boards (motor planning).
     @MainActor
     func testHomeAndLockStayPutInFolders() {

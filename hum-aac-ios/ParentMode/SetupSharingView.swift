@@ -151,11 +151,17 @@ struct SetupSharingView: View {
         } header: {
             Text("Move boards to another device")
         } footer: {
-            #if os(iOS)
-            Text("Makes a Hum file with your boards and photos. You can AirDrop it, send it, or save it to Files, iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
-            #else
-            Text("Saves a Hum file with your boards and photos. You can AirDrop it, or put it in iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
-            #endif
+            VStack(alignment: .leading, spacing: 8) {
+                #if os(iOS)
+                Text("Makes a Hum file with your boards and photos. You can AirDrop it, send it, or save it to Files, iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
+                #else
+                Text("Saves a Hum file with your boards and photos. You can AirDrop it, or put it in iCloud Drive, Google Drive or Dropbox. Then open it in Hum on the other device.")
+                #endif
+                if model.store.hasScenes {
+                    Text("Older versions of Hum show a photo scene as a grid of tiles, without its photo.")
+                        .accessibilityIdentifier("exportScenesNote")
+                }
+            }
         }
     }
 

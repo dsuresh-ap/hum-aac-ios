@@ -10,9 +10,10 @@ import SwiftUI
 struct EditorCommands {
     var newTile: () -> Void
     var newFolder: () -> Void
+    var newScene: () -> Void
     var pastePhrases: () -> Void
     var aiHelper: (() -> Void)?
-    var gridSize: () -> Void
+    var gridSize: (() -> Void)?
     var foldersList: () -> Void
     var find: () -> Void
     var back: (() -> Void)?
@@ -39,6 +40,9 @@ struct EditorMenuCommands: Commands {
             Button("New Folder") { editor?.newFolder() }
                 .keyboardShortcut("n", modifiers: [.command, .shift])
                 .disabled(editor == nil)
+            Button("New Photo Scene…") { editor?.newScene() }
+                .keyboardShortcut("n", modifiers: [.command, .option])
+                .disabled(editor == nil)
             Button("Paste Phrases…") { editor?.pastePhrases() }
                 .keyboardShortcut("v", modifiers: [.command, .option])
                 .disabled(editor == nil)
@@ -56,9 +60,9 @@ struct EditorMenuCommands: Commands {
             Button("Home & Folders…") { editor?.foldersList() }
                 .keyboardShortcut("b", modifiers: [.command, .shift])
                 .disabled(editor == nil)
-            Button("Tile Size…") { editor?.gridSize() }
+            Button("Tile Size…") { editor?.gridSize?() }
                 .keyboardShortcut("g", modifiers: [.command, .shift])
-                .disabled(editor == nil)
+                .disabled(editor?.gridSize == nil)
             Divider()
             Button("Help Me Set Up…") { editor?.aiHelper?() }
                 .keyboardShortcut("k")

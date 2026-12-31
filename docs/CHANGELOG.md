@@ -2,12 +2,20 @@
 
 ## Unreleased
 
+- **Photo scenes:** a folder can show one photo instead of a grid. The child taps the slide or the swing in
+  the photo, and it speaks like a tile. The whole photo always shows, the parts have an outline and a label
+  (a scene can hide them), and where two parts overlap, the smaller one gets the tap. In
+  the editor, choose Add → New photo scene, pick or take a photo, then draw a box or an oval around each thing
+  and type its words. Hum says so when a part is too small to tap easily. Older versions of Hum show the same
+  words as a grid.
 - **Faster boards:** the first board after launch, going Home and opening a folder take a fraction of the
   time they did with many photos (`docs/PERFORMANCE.md`). iCloud changes and the word finder cost less too.
 - **Recordings everywhere:** saying a phrase again from the history, and the sentence strip, play the
   parent's recording instead of the computer voice.
 - **Battery:** the audio engine rests after a minute without a tap and wakes with the next one. Hum does
   almost nothing while nobody uses it, and no longer keeps a Mac from going to sleep.
+- **Fixed:** Undo or Redo after an ordinary edit, like new words or a move, could take the tile off its board. Moving a
+  tile to a folder or replacing its picture no longer clears the earlier undo steps.
 - Undo in the editor brings back a photo or recording that was replaced or removed. Before, it put back the
   words but kept the new photo, and a removed recording was lost.
 - Importing the same file twice no longer leaves two boards called "Home": the imported folder keeps its name.

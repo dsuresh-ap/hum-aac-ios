@@ -4,7 +4,7 @@
 import SwiftUI
 import HumConfig
 
-/// The child's screen: a full-window grid of large tiles. A board taller than the window scrolls down.
+/// The child's screen: a full-window grid of large tiles, or a photo scene (`SceneView`). A board taller than the window scrolls down.
 ///
 /// The Home button stays in the top-leading corner and the parent lock in the top-trailing corner, on
 /// every board, so the child's motor plan never changes.
@@ -34,8 +34,15 @@ struct ChildBoardView: View {
                 HistoryBox()
             }
             if let snapshot = model.snapshot {
-                BoardGrid(snapshot: snapshot, spacing: sizeClass == .compact ? 8 : Theme.gridSpacing)
-                    .padding(padding)
+                Group {
+                    if let scene = snapshot.scene {
+                        // Its own identity, so one scene's pressed area never shows on the next.
+                        SceneView(snapshot: snapshot, scene: scene).id(snapshot.boardID)
+                    } else {
+                        BoardGrid(snapshot: snapshot, spacing: sizeClass == .compact ? 8 : Theme.gridSpacing)
+                    }
+                }
+                .padding(padding)
             } else {
                 ContentUnavailableView("No board yet", systemImage: "square.grid.3x3",
                                        description: Text("A grown-up can add one in grown-up settings."))

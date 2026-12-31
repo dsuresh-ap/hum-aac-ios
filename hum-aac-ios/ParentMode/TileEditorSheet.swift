@@ -616,7 +616,12 @@ struct TileEditorSheet: View {
         case .new(let boardID, let row, let column):
             guard let board = model.store.board(boardID) else { break }
             saved = model.store.addTile(to: board, row: row, column: column, newFolderName: folderName,
-                                        rows: rows, columns: columns, apply)
+                                        rows: rows, columns: columns) {
+                apply($0)
+                $0.area = request.area
+            }
+            // Select it, so the parent can still change its size.
+            if board.isScene, folderName == nil { model.editorHighlightID = saved?.id }
         case .edit:
             if let tile = existing {
                 model.store.update(tile, newFolderName: folderName, rows: rows, columns: columns, apply)

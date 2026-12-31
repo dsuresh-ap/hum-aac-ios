@@ -57,7 +57,9 @@ struct BoardManagerView: View {
                             }
                             Button("Duplicate", systemImage: "plus.square.on.square") { model.store.duplicate(board) }
                             if !board.isHome {
-                                Button("Make Home board", systemImage: "house") { model.store.setHome(board) }
+                                if !board.isScene {
+                                    Button("Make Home board", systemImage: "house") { model.store.setHome(board) }
+                                }
                                 Button("Delete…", systemImage: "trash", role: .destructive) { boardToDelete = board }
                             }
                         }
@@ -123,7 +125,11 @@ struct BoardManagerView: View {
                 Image(systemName: board.isHome ? "house.fill" : isInCar ? "car" : "folder")
             }
             Spacer()
-            Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
+            if board.isScene {
+                Text("Photo scene").foregroundStyle(.secondary)
+            } else {
+                Text("\(board.columns) across").foregroundStyle(.secondary).monospacedDigit()
+            }
         }
     }
 
@@ -161,24 +167,26 @@ private struct BoardDetailView: View {
                 TextField("Name", text: $name)
                     .onSubmit { if !name.isEmpty { model.store.rename(board, to: name) } }
             }
-            Section {
-                Button {
-                    showGridSize = true
-                } label: {
-                    LabeledContent("Tile size") {
-                        HStack(spacing: 8) {
-                            Image(systemName: "square.grid.2x2")
-                            Text("\(board.columns) across").monospacedDigit()
+            if !board.isScene {  // the photo fills the screen
+                Section {
+                    Button {
+                        showGridSize = true
+                    } label: {
+                        LabeledContent("Tile size") {
+                            HStack(spacing: 8) {
+                                Image(systemName: "square.grid.2x2")
+                                Text("\(board.columns) across").monospacedDigit()
+                            }
                         }
                     }
+                } footer: {
+                    Text("Make the tiles bigger or smaller. Tiles keep their order.")
                 }
-            } footer: {
-                Text("Make the tiles bigger or smaller. Tiles keep their order.")
             }
             Section {
                 if board.isHome {
                     Label("This is the Home board. It opens first.", systemImage: "house.fill")
-                } else {
+                } else if !board.isScene {  // Home is always a grid
                     Button("Make this the Home board", systemImage: "house", action: onMakeHome)
                 }
                 Button("Duplicate", systemImage: "plus.square.on.square") { model.store.duplicate(board) }

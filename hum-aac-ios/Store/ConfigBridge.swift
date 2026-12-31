@@ -10,7 +10,7 @@ import HumConfig
 /// Every import path (starter board, files, AI, App Intents) goes through
 /// `MergePlanner` → `ConfigBridge.apply`, so the motor-plan rules live in one place.
 enum ConfigBridge {
-    /// Media path used when exporting a tile's photo or recording.
+    /// Media path used when exporting a tile's photo or recording, or a scene's photo.
     static func imagePath(for id: UUID) -> String { "media/\(id.uuidString.lowercased()).jpg" }
     static func audioPath(for id: UUID) -> String { "media/\(id.uuidString.lowercased()).m4a" }
 
@@ -39,10 +39,20 @@ enum ConfigBridge {
                         row: tile.row ?? 0, column: tile.column ?? 0, function: tile.function,
                         color: tile.colorHex, linkedBoardID: tile.linkedBoardID, hidden: tile.isHidden,
                         image: image, audio: audio, symbol: tile.symbol,
-                        imageCredit: image == nil ? nil : tile.imageCredit, extra: decodeExtra(tile.extraJSON))
+                        imageCredit: image == nil ? nil : tile.imageCredit, area: tile.area,
+                        extra: decodeExtra(tile.extraJSON)).readingKnownExtras()
                 }
-            return HumBoard(id: board.id, name: board.name, rows: board.rows, columns: board.columns,
-                            isHome: board.isHome, tiles: tiles, extra: decodeExtra(board.extraJSON))
+            var humBoard = HumBoard(id: board.id, name: board.name, rows: board.rows, columns: board.columns,
+                                    isHome: board.isHome, hideOutlines: board.hideOutlines, tiles: tiles,
+                                    extra: decodeExtra(board.extraJSON)).readingKnownExtras()
+            // Set last: an older Hum may have kept the path of a photo that it didn't store.
+            humBoard.photo = nil
+            if let data = board.photoData {
+                let path = imagePath(for: board.id)
+                humBoard.photo = path
+                media[path] = data
+            }
+            return humBoard
         }
         return (HumDocument(boards: humBoards), media)
     }
@@ -56,7 +66,20 @@ enum ConfigBridge {
         ImageProcessing.normalizedImportImage(raw) ?? (ImageProcessing.isSVG(raw) ? raw : nil)
     }
 
-    /// The package pictures `plan` uses, by path.
+    /// Like `preparedPicture`, for the photo of a photo scene: bigger, and never SVG on iOS.
+    nonisolated static func preparedPhoto(_ raw: Data) -> Data? {
+        ImageProcessing.normalizedImportImage(raw, maxPixels: ImageProcessing.maxScenePixelSize)
+    }
+
+    /// Where `preparePictures` keeps a scene photo: not under its path, in case a tile uses the same file.
+    nonisolated private static func photoKey(_ path: String) -> String { "scene:" + path }
+
+    /// The package's scene photos that `plan` uses, by path.
+    nonisolated private static func photoPaths(in plan: MergePlanner.Plan, media: [String: Data]) -> [String] {
+        Array(Set(plan.result.boards.compactMap(\.photo).filter { media[$0] != nil })).sorted()
+    }
+
+    /// The package's tile pictures that `plan` uses, by path.
     nonisolated static func picturePaths(in plan: MergePlanner.Plan, media: [String: Data]) -> [String] {
         let tiles = plan.result.boards.flatMap(\.tiles) + plan.unplaced.map(\.tile)
         return Array(Set(tiles.compactMap(\.image).filter { media[$0] != nil })).sorted()
@@ -69,16 +92,17 @@ enum ConfigBridge {
     @MainActor
     static func preparePictures(for plan: MergePlanner.Plan, media: [String: Data],
                                 progress: (Int, Int) -> Void) async -> [String: Data?] {
-        let paths = picturePaths(in: plan, media: media)
+        let jobs = picturePaths(in: plan, media: media).map { (path: $0, isPhoto: false) }
+            + photoPaths(in: plan, media: media).map { (path: $0, isPhoto: true) }
         var prepared: [String: Data?] = [:]
         var done = 0
         var svgs: [String] = []
-        progress(0, paths.count)
+        progress(0, jobs.count)
         await withTaskGroup(of: (String, Data?).self) { group in
-            var next = paths.makeIterator()
+            var next = jobs.makeIterator()
             func addNext() {
-                guard let path = next.next(), let raw = media[path] else { return }
-                group.addTask { (path, preparedPicture(raw)) }
+                guard let (path, isPhoto) = next.next(), let raw = media[path] else { return }
+                group.addTask { isPhoto ? (photoKey(path), preparedPhoto(raw)) : (path, preparedPicture(raw)) }
             }
             for _ in 0..<max(2, ProcessInfo.processInfo.activeProcessorCount) { addNext() }
             for await (path, data) in group {
@@ -87,7 +111,7 @@ enum ConfigBridge {
                     svgs.append(path)
                 } else {
                     done += 1
-                    progress(done, paths.count)
+                    progress(done, jobs.count)
                 }
                 addNext()
             }
@@ -104,7 +128,7 @@ enum ConfigBridge {
             for (path, jpeg) in await [a, b, c].compactMap({ $0 }) {
                 prepared[path] = .some(jpeg)  // nil if it can't be drawn: no picture beats a broken one
                 done += 1
-                progress(done, paths.count)
+                progress(done, jobs.count)
             }
         }
         #endif
@@ -156,6 +180,7 @@ enum ConfigBridge {
             tile.linkedBoardID = humTile.linkedBoardID
             tile.isHidden = humTile.hidden
             tile.symbol = humTile.symbol
+            tile.area = humTile.area
             tile.extraJSON = encodeExtra(humTile.extra)
             // A file that isn't a readable picture never replaces the tile's current one.
             // The credit comes with the picture it describes.
@@ -186,6 +211,16 @@ enum ConfigBridge {
             board.rows = humBoard.rows
             board.columns = humBoard.columns
             board.isHome = humBoard.isHome
+            board.hideOutlines = humBoard.hideOutlines
+            if let path = humBoard.photo {
+                // A merge never changes the photo of a scene that's already here (see MergePlanner), even if
+                // the file has a photo with the same name.
+                if plan.mode == .replace || board.photoData == nil {
+                    board.photoData = prepared[photoKey(path)] ?? media[path].flatMap(preparedPhoto)
+                }
+            } else if plan.mode == .replace {
+                board.photoData = nil
+            }
             board.extraJSON = encodeExtra(humBoard.extra)
             board.updatedAt = now
             for humTile in humBoard.tiles { upsertTile(humTile, on: board, placed: true) }

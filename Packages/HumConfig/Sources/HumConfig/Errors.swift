@@ -97,6 +97,11 @@ public enum ConfigProblem: Sendable, Equatable {
     case creditWithoutPicture(ConfigSubject)
     case praisePhrase(ConfigSubject, phrase: String)
     case missingMedia(tile: String, path: String)
+    // Photo scenes.
+    case missingPhoto(ConfigSubject, path: String)
+    case homeIsAScene(ConfigSubject)
+    case noArea(ConfigSubject, board: ConfigSubject)
+    case areaOutsidePhoto(ConfigSubject)
     /// Anything else, already in words.
     case other(String)
 
@@ -140,6 +145,10 @@ public enum ConfigProblem: Sendable, Equatable {
         case .creditWithoutPicture(let s): return "\(s.text) has a picture credit but no picture. The credit is kept, but it has nothing to describe."
         case .praisePhrase(let s, let phrase): return "\(s.text) uses \"\(phrase)\". Hum avoids praise, reward and compliance phrases. Tiles are the child's voice."
         case .missingMedia(let tile, let path): return "Tile '\(tile)' points to '\(path)', which isn't in the file. The tile still works without it."
+        case .missingPhoto(let s, let path): return "\(s.text) needs the photo '\(path)', which isn't in the file. Its tiles will show as a grid."
+        case .homeIsAScene(let s): return "\(s.text) has a scene photo, but it is marked as Home. Home is always a grid, so the photo only shows if this board is not Home."
+        case .noArea(let s, let board): return "\(s.text) has no area in the photo of \(board.text), so the child can't tap it there."
+        case .areaOutsidePhoto(let s): return "\(s.text) has an area that goes outside the photo. 'x' + 'width' and 'y' + 'height' can be at most 1."
         case .other(let text): return text
         }
     }

@@ -38,6 +38,8 @@ So in Hum:
       "name": "Home",
       "rows": 3, "columns": 4,        // rows 1–20, columns 1–8; a taller board scrolls down
       "isHome": true,                 // exactly one Home in a full setup
+      "photo": "media/park.jpg",      // optional: makes the board a photo scene (see below; never on Home)
+      "hideOutlines": false,          // optional: true shows only the photo, without outlines and labels
       "tiles": [
         {
           "id": "0c1e…",              // UUID, stable forever
@@ -52,7 +54,8 @@ So in Hum:
           "image": "media/more.jpg",  // optional, inside a .hum (JPEG, PNG, HEIC or SVG; resized on import)
           "audio": "media/more.m4a",  // optional parent recording (keeps real intonation)
           "symbol": "🔁",              // optional emoji placeholder
-          "imageCredit": "Mulberry Symbols by Steve Lee …"  // optional: credit and licence of the picture
+          "imageCredit": "Mulberry Symbols by Steve Lee …",  // optional: credit and licence of the picture
+          "area": { "shape": "oval", "x": 0.1, "y": 0.2, "width": 0.3, "height": 0.25 }  // on a photo scene
         }
       ]
     }
@@ -71,6 +74,20 @@ licences ask for the credit to travel with the picture. Keep it when you copy th
 picture. If any tile has one, an exported `.hum` also has a `CREDITS.txt` at the top that lists each
 credit once. Hum makes that file again on every export and ignores it on import.
 
+### Photo scenes
+
+A board with a `photo` is a photo scene: the whole photo is the board, and the child taps things in it.
+Each thing is a normal tile with an `area`.
+
+- `x`, `y`, `width` and `height` are fractions of the photo, from its top left corner. `x` 0.5 is the
+  middle; `width` 0.25 is a quarter of the photo's width. `x` + `width` and `y` + `height` are at most 1.
+- `shape` is `box` (the default) or `oval`, which fills the box. The four numbers are always the box around
+  the area, so a shape that Hum doesn't know works as a box.
+- An area is a place the child learns, like a spot on the grid. Don't change one unless the parent asked.
+- Every tile still needs its own `row` and `column`. Hum versions without scenes show the tiles as a grid.
+- Home is always a grid. A `photo` on the Home board is kept, but it doesn't show.
+- Use a JPEG, PNG or HEIC photo. Hum makes it at most 2048 pixels on its long side.
+
 Unknown fields are allowed and **kept**: Hum writes them back out on export. iCloud sync and AI are
 intentionally not in the file; only a parent can switch those on, inside the app.
 
@@ -82,6 +99,7 @@ will move."*
 - **Merge** (default): tiles and boards are matched by `id`. Matching tiles get the new words, label,
   color and media, but **keep their spot**. New tiles go to the spot the file asks for if it's free;
   otherwise they wait in a "needs a spot" tray for the parent. Nothing is deleted, and grids only grow.
+  A photo scene that is already in Hum keeps its photo, and its tiles keep their areas.
 - **Replace everything**: the file becomes the whole setup. Hum makes a backup first and asks to confirm.
 
 ## Tools

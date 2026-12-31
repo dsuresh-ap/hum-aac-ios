@@ -83,6 +83,9 @@ public enum HumConfigLoader {
     static func missingMediaWarnings(_ doc: HumDocument, media: [String: Data]) -> [ValidationIssue] {
         var issues: [ValidationIssue] = []
         for board in doc.boards {
+            if let path = board.photo, media[path] == nil {
+                issues.append(.init(.warning, .missingPhoto(.board(board.name), path: path)))
+            }
             for tile in board.tiles {
                 for path in [tile.image, tile.audio].compactMap({ $0 }) where media[path] == nil {
                     issues.append(.init(.warning, .missingMedia(tile: tile.label, path: path)))

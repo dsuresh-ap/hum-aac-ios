@@ -56,7 +56,9 @@ public enum HumPackage {
         if let credits = creditsText(for: document) {
             entries.append(.init(path: creditsName, data: Data(credits.utf8)))
         }
-        let referenced = Set(document.boards.flatMap { $0.tiles.flatMap { [$0.image, $0.audio].compactMap { $0 } } })
+        let referenced = Set(document.boards.flatMap { board in
+            [board.photo].compactMap { $0 } + board.tiles.flatMap { [$0.image, $0.audio].compactMap { $0 } }
+        })
         for path in referenced.sorted() where isSafe(path) {
             if let data = media[path] { entries.append(.init(path: path, data: data)) }
         }

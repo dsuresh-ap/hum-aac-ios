@@ -149,7 +149,9 @@ struct ImportProblemTextTests {
          .boardTooSmall(board), .duplicateTileID(tile), .folderNeedsLabel(board: board),
          .outsideGrid(tile, board: board, row: 9, column: 1, rows: 2, columns: 2),
          .sameSpot(tile, otherTile: "park", row: 0, column: 1, board: board), .missingLink(tile), .creditWithoutPicture(tile),
-         .praisePhrase(tile, phrase: "good job"), .missingMedia(tile: "dog", path: "media/dog.jpg"), .other("Something else.")]
+         .praisePhrase(tile, phrase: "good job"), .missingMedia(tile: "dog", path: "media/dog.jpg"),
+         .missingPhoto(board, path: "media/park.jpg"), .homeIsAScene(board), .noArea(tile, board: board), .areaOutsidePhoto(tile),
+         .other("Something else.")]
     }
 
     @Test func everyProblemReadsAsASentence() {
