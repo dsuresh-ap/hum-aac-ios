@@ -70,7 +70,7 @@ struct UndoTests {
     /// The starter, plus a folder with a tile, and a scene with a tile in its photo and one that isn't.
     private func prepared() throws -> AppModel {
         // 150 models, all kept until the run ends. Speech for all of them would hold up a slow CI Mac for minutes.
-        let model = makeModel(speech: ProcessInfo.processInfo.environment["HUM_AB_OLD"] == "1")
+        let model = makeModel(speech: false)
         let store = model.store
         let up = try tile("up", model)
         up.imageData = Data(repeating: 1, count: 300_000)
