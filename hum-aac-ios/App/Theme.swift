@@ -79,6 +79,20 @@ enum Theme {
         return Color(hex: palette(function).light.face)
     }
 
+    /// A built-in face color, for the color menu's samples.
+    static func faceHex(function: TileFunction?, dark: Bool) -> UInt32 {
+        let colors = palette(function)
+        return dark ? colors.dark.face : colors.light.face
+    }
+
+    /// Laid over a pressed tile. Lighter on the muted colors; darker on a white tile, where lighter wouldn't show.
+    static func pressHighlight(function: TileFunction?, hex: String?) -> Color {
+        if let hex, let value = UInt32(hex.dropFirst(), radix: 16) {
+            return contrast(value, 0xFFFFFF) < 1.2 ? .black.opacity(0.12) : .white.opacity(0.28)
+        }
+        return function == nil ? .adaptive(light: 0x000000, dark: 0xFFFFFF).opacity(0.12) : .white.opacity(0.28)
+    }
+
     private static func palette(_ f: TileFunction?) -> (light: (face: UInt32, edge: UInt32), dark: (face: UInt32, edge: UInt32)) {
         switch f {
         case .request:    return ((0xCFE4C6, 0xA9C79C), (0x31452E, 0x22301F))  // moss
@@ -86,7 +100,9 @@ enum Theme {
         case .regulation: return ((0xDAD3F0, 0xB6AADB), (0x3D3757, 0x2A263D))  // lavender
         case .connection: return ((0xF6DCB4, 0xDDB985), (0x524329, 0x392F1C))  // apricot
         case .comment:    return ((0xC5DFEC, 0x99BFD3), (0x2D4352, 0x1F2F39))  // sky
-        case .other, nil: return ((0xE4E3DF, 0xC3C1BB), (0x383B3F, 0x26292C))  // pebble
+        case .other:      return ((0xE4E3DF, 0xC3C1BB), (0x383B3F, 0x26292C))  // pebble
+        // The default. In Dark Mode a soft gray, lighter than the rest: real white would glare.
+        case nil:         return ((0xFFFFFF, 0xC6CED5), (0x50565D, 0x363B41))  // white
         }
     }
 }

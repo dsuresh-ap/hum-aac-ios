@@ -155,6 +155,8 @@ private struct ScreenPreview: View {
         let shape = RoundedRectangle(cornerRadius: min(size.width, size.height) * 0.18, style: .continuous)
         if let tile {
             shape.fill(Theme.tileColor(function: tile.function, hex: tile.colorHex))
+                // So a white tile shows on the white form.
+                .overlay { shape.strokeBorder(Theme.ink.opacity(0.18), lineWidth: 1) }
                 .overlay {
                     if let symbol = tile.symbol, !symbol.isEmpty {
                         Text(symbol).font(.system(size: min(size.width, size.height) * 0.5))

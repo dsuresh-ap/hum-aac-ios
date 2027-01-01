@@ -47,7 +47,7 @@ So in Hum:
           "spokenText": "Let's do it again!",   // what it says: one whole gestalt
           "row": 0, "column": 0,      // counting from 0; one tile per spot
           "function": "request",      // protest | request | connection | comment | regulation | other
-          "color": "#CFE6CC",         // optional; otherwise from function
+          "color": "#CFE6CC",         // optional; otherwise from function (white without one)
           "linkedBoardID": "…",       // optional: makes it a folder that opens this board
                                       // (a folder may have "spokenText": "" to just open silently)
           "hidden": false,            // optional: hidden tiles keep their (empty) spot

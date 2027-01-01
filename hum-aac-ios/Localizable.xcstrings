@@ -822,6 +822,47 @@
         }
       }
     },
+    "My own color" : {
+      "comment" : "The last choice in the tile color menu. It shows a color picker for any color.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Eigene Farbe"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Mi propio color"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Ma propre couleur"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Un mio colore"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Minha própria cor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "我自己的颜色"
+          }
+        }
+      }
+    },
     "New Photo Scene" : {
       "comment" : "Undo step name, shown after “Undo”.",
       "localizations" : {
@@ -1273,6 +1314,47 @@
         }
       }
     },
+    "Plain" : {
+      "comment" : "A choice in the tile color menu: the default white, without a color for what the tile is for.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Schlicht"
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sin color"
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neutre"
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Neutro"
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Sem cor"
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "普通"
+          }
+        }
+      }
+    },
     "Put in Photo" : {
       "comment" : "Undo step name, shown after “Undo”.",
       "localizations" : {
@@ -1560,6 +1642,47 @@
         }
       }
     },
+    "The color can show what the tile is for. It never changes what the tile says. A hidden tile keeps its spot as empty space, so nothing else moves." : {
+      "comment" : "The text under the tile color menu and the switch that hides a tile.",
+      "localizations" : {
+        "de" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Die Farbe kann zeigen, wofür das Feld ist. Sie ändert nie, was das Feld sagt. Ein ausgeblendetes Feld behält seinen Platz als leere Stelle, damit sich nichts anderes verschiebt."
+          }
+        },
+        "es" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "El color puede mostrar para qué es la casilla. Nunca cambia lo que dice. Una casilla oculta conserva su lugar como un espacio vacío, así que nada más se mueve."
+          }
+        },
+        "fr" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "La couleur peut montrer à quoi sert la case. Elle ne change jamais ce que dit la case. Une case masquée garde sa place comme un espace vide, donc rien d'autre ne bouge."
+          }
+        },
+        "it" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "Il colore può mostrare a cosa serve la casella. Non cambia mai ciò che dice. Una casella nascosta mantiene il suo posto come spazio vuoto, quindi nient'altro si sposta."
+          }
+        },
+        "pt-BR" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "A cor pode mostrar para que serve o cartão. Ela nunca muda o que o cartão diz. Um cartão oculto mantém seu lugar como espaço vazio, então nada mais se move."
+          }
+        },
+        "zh-Hans" : {
+          "stringUnit" : {
+            "state" : "needs_review",
+            "value" : "颜色可以表示卡片的用途，但不会改变卡片说的话。隐藏的卡片会以空位的形式保留位置，其他卡片都不会移动。"
+          }
+        }
+      }
+    },
     "The parts keep their places. Check that they still fit the new photo." : {
       "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
       "localizations" : {
@@ -1843,48 +1966,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "浏览器会打开，并把这张卡片上的文字发送给 Google。按住一张图片，然后轻点“拷贝”。再回到这里轻点“粘贴”。网上很多图片受版权保护，分享沟通板之前请先确认。"
-          }
-        }
-      }
-    },
-    "“What is it for?” only sets the color. A hidden tile keeps its spot as empty space, so nothing else moves." : {
-      "comment" : "The text that appears under the toggle to hide a tile.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«¿Para qué es?» solo cambia el color. Una casilla oculta conserva su lugar como un espacio vacío, así que nada más se mueve."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "« À quoi ça sert ? » change seulement la couleur. Une case masquée garde sa place comme un espace vide, donc rien d'autre ne bouge."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„Wofür ist es?“ ändert nur die Farbe. Ein ausgeblendetes Feld behält seinen Platz als leere Stelle, damit sich nichts anderes verschiebt."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“Para que serve?” só muda a cor. Um cartão oculto mantém seu lugar como espaço vazio, então nada mais se move."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«A cosa serve?» cambia solo il colore. Una casella nascosta mantiene il suo posto come spazio vuoto, quindi nient'altro si sposta."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“用来做什么？”只会改变颜色。隐藏的卡片会以空位的形式保留位置，其他卡片都不会移动。"
           }
         }
       }
@@ -19348,47 +19429,6 @@
         }
       }
     },
-    "Not sure" : {
-      "comment" : "What a tile is for: the parent isn't sure (sets the tile's color).",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "No lo sé"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Je ne sais pas"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Weiß nicht"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Não sei"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Non lo so"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "不确定"
-          }
-        }
-      }
-    },
     "Not yet since Hum opened" : {
       "comment" : "A description of a sync event that hasn't yet happened.",
       "isCommentAutoGenerated" : true,
@@ -31022,48 +31062,6 @@
           "stringUnit" : {
             "state" : "translated",
             "value" : "这张卡片说什么？"
-          }
-        }
-      }
-    },
-    "What is it for?" : {
-      "comment" : "A label for a picker that lets the user choose the purpose of a tile.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Para qué es?"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "À quoi ça sert ?"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wofür ist es?"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para que serve?"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "A cosa serve?"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "用来做什么？"
           }
         }
       }
