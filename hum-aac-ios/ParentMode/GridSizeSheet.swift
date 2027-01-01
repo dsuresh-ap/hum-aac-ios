@@ -33,7 +33,8 @@ struct GridSizeSheet: View {
                 }
 
                 Section {
-                    ScreenPreview(board: board, spots: reflow.spots, rows: rows, columns: columns, area: model.boardArea)
+                    ScreenPreview(board: board, spots: reflow.spots, rows: rows, columns: columns, area: model.boardArea,
+                                  spacing: model.boardSpacing)
                         .frame(maxWidth: .infinity)
                         .listRowBackground(Color.clear)
                 }
@@ -90,6 +91,8 @@ private struct ScreenPreview: View {
     let columns: Int
     /// The child's board area on this device (`AppModel.boardArea`). Zero until a board has been shown.
     let area: CGSize
+    /// The space between tiles on the child's board.
+    let spacing: CGFloat
 
     /// The most room the little screen gets (a phone's tall screen is limited by height).
     private let maxSize = CGSize(width: 280, height: 220)
@@ -100,7 +103,6 @@ private struct ScreenPreview: View {
         let screen = area == .zero ? CGSize(width: 1024, height: 700) : area
         let scale = min(maxSize.width / screen.width, maxSize.height / screen.height)
         let width = screen.width * scale
-        let spacing = Theme.gridSpacing
         let layout = GridMetrics.layout(in: screen, rows: rows, columns: columns, spacing: spacing)
         let tile = CGSize(width: layout.tileWidth * scale, height: layout.tileHeight * scale)
         let gap = spacing * scale
@@ -172,7 +174,7 @@ private struct ScreenPreview: View {
     private func accessibilitySummary(layout: GridMetrics.Layout) -> String {
         var text = String(localized: "\(columns) tiles across.") + " " + String(localized: "\(rows) rows.")
         if layout.scrolls, area != .zero {
-            let visible = GridMetrics.visibleRows(in: area, rows: rows, columns: columns, spacing: Theme.gridSpacing)
+            let visible = GridMetrics.visibleRows(in: area, rows: rows, columns: columns, spacing: spacing)
             text += " " + String(localized: "\(visible) rows fit on the screen. Your child scrolls to reach the rest.")
         }
         return text

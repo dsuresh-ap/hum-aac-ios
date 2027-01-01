@@ -215,8 +215,7 @@ struct GridSizePicker: View {
     /// The most columns the slider offers: as many as fit at a usable size on this screen.
     /// A board that already has more keeps its number.
     private var maxColumns: Int {
-        let fitting = GridMetrics.maxColumns(across: model.boardArea.width, spacing: Theme.gridSpacing)
-        return max(fitting, columns, minColumns + 1, 2)
+        max(model.fittingColumns, columns, minColumns + 1, 2)
     }
 
     /// Bigger tiles to the right: the slider runs over column counts, reversed.

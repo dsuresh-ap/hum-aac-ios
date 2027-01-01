@@ -73,6 +73,12 @@ final class AppModel {
     /// The child's board area, or the editor's until the child's board has been shown. The grid size
     /// picker and the editor's "Scrolls below here" line use it.
     var boardArea: CGSize { childBoardArea != .zero ? childBoardArea : editorBoardArea }
+    /// The space between tiles on the child's board: tighter on iPhone than in the editor.
+    var childBoardSpacing: CGFloat = Theme.gridSpacing
+    /// The space between tiles that goes with `boardArea`.
+    var boardSpacing: CGFloat { childBoardArea != .zero ? childBoardSpacing : Theme.gridSpacing }
+    /// The most columns that fit on the child's board at a usable tile size.
+    var fittingColumns: Int { GridMetrics.maxColumns(across: boardArea.width, spacing: boardSpacing) }
 
     /// True until a parent finishes first-run setup.
     var needsFirstRun: Bool

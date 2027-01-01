@@ -84,7 +84,7 @@ struct EditGrid: View {
     /// How many rows the child sees before scrolling, or nil when the whole board shows (or isn't known yet).
     private var childFold: Int? {
         guard model.boardArea != .zero else { return nil }
-        let visible = GridMetrics.visibleRows(in: model.boardArea, rows: board.rows, columns: columns, spacing: Theme.gridSpacing)
+        let visible = GridMetrics.visibleRows(in: model.boardArea, rows: board.rows, columns: columns, spacing: model.boardSpacing)
         // The board's own rows: the editor's spare empty row isn't on the child's screen at all.
         return visible < board.rows ? visible : nil
     }
