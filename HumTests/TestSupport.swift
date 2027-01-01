@@ -11,12 +11,14 @@ import SwiftData
 
 /// A fresh app model with an in-memory store, its own settings and no saved history. Its Home is Hum 1.0's
 /// starter (the sample data most tests were written around); `newStarter` loads today's starter instead.
+/// `speech: false` doesn't get the boards' phrases ready, for a test that makes many models and never listens.
 @MainActor
-func makeModel(starter: Bool = true, newStarter: Bool = false) -> AppModel {
+func makeModel(starter: Bool = true, newStarter: Bool = false, speech: Bool = true) -> AppModel {
     let defaults = UserDefaults(suiteName: "HumTests-\(UUID().uuidString)")!
     let model = AppModel(container: Persistence.makeContainer(inMemory: true),
                          settings: DeviceSettings(defaults: defaults),
                          history: SpeechHistory(fileURL: nil))
+    model.speech.preparesAhead = speech
     if starter { model.finishFirstRun(newStarter ? .starter : .legacyStarter) }
     liveModels.append(model)
     return model

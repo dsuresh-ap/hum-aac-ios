@@ -407,9 +407,13 @@ final class SpeechService {
         var memoryIsFull = false
     }
 
+    /// Off in tests that never listen: each of their models would keep the speech service busy for nothing.
+    @ObservationIgnored var preparesAhead = true
+
     /// Gets every phrase in `texts` ready ahead of time (current board first, then linked boards). The
     /// newest request goes before older ones, so the board on screen never waits for the last one's links.
     func prepare(_ texts: [String]) {
+        guard preparesAhead else { return }
         let keys = texts.map(key(for:)).filter { !Self.isBlank($0) }
         if request.position == nil { beginRequest(board: keys) }
         let position = request.position ?? 0
