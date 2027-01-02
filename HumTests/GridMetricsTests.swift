@@ -50,17 +50,28 @@ struct GridMetricsTests {
         #expect(GridMetrics.maxColumns(across: 50, spacing: 12) == 1)
     }
 
-    /// The tile size slider counts with the child's tighter spacing on iPhone, so a 402 pt wide screen
-    /// (386 pt for the board) offers 4 across. With the editor's 12 pt it stopped at 3.
-    @Test @MainActor func iPhoneOffersFourAcross() {
+    /// The "Small on this screen" note counts with the child's tighter spacing on iPhone, so on a 402 pt wide
+    /// screen (386 pt for the board) 4 across aren't small. With the editor's 12 pt they would be.
+    @Test @MainActor func iPhoneFitsFourAcross() {
         let model = makeModel(starter: false)
         model.childBoardSpacing = 8
         model.childBoardArea = CGSize(width: 386, height: 640)
         #expect(model.fittingColumns == 4)
         #expect(GridMetrics.tileWidth(across: 386, columns: 4, spacing: 8) >= GridMetrics.minimumTile)
-        // A narrower iPhone (375 pt wide) still stops at 3: 4 would be under 88 pt.
+        #expect(!model.tilesAreSmall(across: 4))
+        #expect(model.tilesAreSmall(across: 5))
+        // On a narrower iPhone (375 pt wide), 4 are small: under 88 pt.
         model.childBoardArea = CGSize(width: 359, height: 560)
         #expect(model.fittingColumns == 3)
+        #expect(model.tilesAreSmall(across: 4))
+    }
+
+    /// An iPad in landscape has room for the most columns, and nothing is "small" before a board has shown.
+    @Test @MainActor func noSmallTilesOnABigOrUnknownScreen() {
+        let model = makeModel(starter: false)
+        #expect(!model.tilesAreSmall(across: 8))
+        model.childBoardArea = iPadLandscape
+        #expect(!model.tilesAreSmall(across: 8))
     }
 
     // MARK: Folding iPhone, partly folded

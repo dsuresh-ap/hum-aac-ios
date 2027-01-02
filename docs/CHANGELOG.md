@@ -34,8 +34,9 @@
 - **Pronunciation list** (Settings → Pronunciation): write how the voice should say a name or word, for
   example "shih-vawn" for "Siobhan". Every tile says it that way and still shows the word as written.
   Recordings don't change. The list stays on this device.
-- **Fixed:** on many iPhones the tile size slider stopped at 3 across, though 4 fit. It now counts with the
-  same space between tiles as the child's board. Tiles are still never offered too small to tap.
+- **Same tile sizes on every device:** the tile size slider offers 1 to 8 across on iPhone, iPad and Mac,
+  because a board has the same number across on all of them. Before, the limit depended on the screen and on
+  which way the iPhone was turned. The slider says "Small on this screen" when tiles get narrow there.
 - **Fixed:** "Find a symbol…" could open the Emoji tab instead of the symbol search.
 
 ## 1.1.0
