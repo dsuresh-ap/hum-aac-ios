@@ -196,6 +196,38 @@ struct SnapshotTests {
         #expect(tile.row != nil)
     }
 
+    /// iCloud can deliver a tile size change in parts: some tiles first, then the board and the rest. Nothing
+    /// goes to the tray meanwhile, because that would sync back and undo the parent's change.
+    @Test func aTileSizeChangeThatArrivesInPartsLosesNoTile() throws {
+        let model = makeModel()
+        let home = model.home
+        let (oldRows, newColumns) = (home.rows, home.columns + 2)
+        let tiles = home.placedTiles.sorted { ($0.row!, $0.column!) < ($1.row!, $1.column!) }
+        let (spots, newRows) = model.store.reflowedSpots(home, columns: newColumns)
+        model.observeRemoteChanges()
+
+        func arrive(_ part: [Tile]) throws {
+            for tile in part {
+                let spot = try #require(spots[tile.id])
+                guard spot.row != tile.row || spot.column != tile.column else { continue }
+                (tile.row, tile.column, tile.positionUpdatedAt) = (spot.row, spot.column, .now)
+            }
+            try model.context.save()
+            postRemoteChange()
+            model.goHome()  // a board never shows before the waiting repair
+        }
+        try arrive(Array(tiles.prefix(tiles.count / 2)))
+        #expect(tiles.allSatisfy { $0.row != nil && $0.column != nil })
+        #expect(home.rows == oldRows)
+
+        (home.columns, home.rows) = (newColumns, newRows)
+        try arrive(Array(tiles.dropFirst(tiles.count / 2)))
+        for tile in tiles {
+            #expect(tile.row == spots[tile.id]?.row && tile.column == spots[tile.id]?.column)
+        }
+        #expect(home.rows == newRows)
+    }
+
     @Test func aBoardOpenedBeforeTheRepairIsRepairedFirst() throws {
         let model = makeModel()
         model.observeRemoteChanges()
