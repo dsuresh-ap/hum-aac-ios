@@ -12,6 +12,10 @@ import HumConfig
 /// both create the same record. This runs after every remote change. It is deterministic, so every
 /// device reaches the same answer.
 ///
+/// Spots (3) wait until iCloud has been quiet for a while (`AppModel.schedulePositionRepair`). A tile size
+/// change moves many tiles and its parts can arrive apart, so a clash may be gone a moment later. A repair
+/// made too early would sync back and undo the parent's change.
+///
 /// 1. Duplicate boards/tiles with the same `id`: keep the oldest record, delete the copies.
 /// 2. More than one Home: a family's own Home beats Hum's starter board, then the newest Home wins
 ///    (so the latest import or setup is the one every device keeps). A device that joins sync uploads
@@ -30,8 +34,9 @@ enum SyncResolver {
         var isEmpty: Bool { self == Report() }
     }
 
+    /// - Parameter positions: false leaves tiles that clash or sit outside the grid for a later repair.
     @discardableResult
-    static func resolve(in context: ModelContext) -> Report {
+    static func resolve(in context: ModelContext, positions: Bool = true) -> Report {
         var report = Report()
         let boards = (try? context.fetch(FetchDescriptor<Board>())) ?? []
         let tiles = (try? context.fetch(FetchDescriptor<Tile>())) ?? []
@@ -44,7 +49,7 @@ enum SyncResolver {
         keepOneHome(liveBoards, in: context, report: &report)
         liveBoards.removeAll { $0.isDeleted }
 
-        keepOneTilePerSpot(liveBoards, report: &report)
+        if positions { keepOneTilePerSpot(liveBoards, report: &report) }
 
         if !report.isEmpty { try? context.save() }
         return report

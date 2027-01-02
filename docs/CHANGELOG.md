@@ -36,6 +36,9 @@
   Recordings don't change. The list stays on this device.
 - **Fixed:** on many iPhones the tile size slider stopped at 3 across, though 4 fit. It now counts with the
   same space between tiles as the child's board. Tiles are still never offered too small to tap.
+- **Fixed:** with iCloud sync, a new tile size could send tiles to the "needs a spot" tray when another
+  device got only part of the change first. Hum now waits until iCloud is quiet before it repairs spots.
+  A file exported meanwhile keeps every tile.
 - **Fixed:** "Find a symbol…" could open the Emoji tab instead of the symbol search.
 
 ## 1.1.0

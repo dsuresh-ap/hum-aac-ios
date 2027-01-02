@@ -134,7 +134,9 @@ Images are downscaled on import/capture (ImageIO, HEIC where supported, JPEG fal
    they become **unplaced** and edit mode shows *"2 new tiles need a spot"* — they never push anything.
 5. **Sync conflicts:** if two tiles end up in one slot after a CloudKit merge, the tile whose
    `positionUpdatedAt` is older keeps the slot; the other becomes unplaced (parent is told). A deterministic
-   resolver runs on every remote-change notification, so all devices reach the same answer.
+   resolver runs on every remote-change notification, so all devices reach the same answer. Spots are
+   repaired only after 30 s without changes and with no unfinished download: a tile size change can arrive
+   in parts, and a repair in between would sync back and send tiles to the tray.
 6. A tile size change never cuts tiles off: it re-flows the tiles and gives the board the rows they need
    (the board scrolls). Parents don't set rows: the editor shows one spare empty row, and a tile placed
    there makes the board a row taller. A tile synced below the last row grows the board too.
