@@ -53,10 +53,10 @@ in Files / iCloud Drive / AirDrop.
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 3.1 | Hold the lock for exactly 3 s (count) on iPhone **and iPad**. | The ring fills and grown-up mode opens at ~3 s on both (HUM-044 fix: the hold counts from the touch itself). A 1–2 s hold never opens it. |
-| 3.2 | A child-like test: tap and mash the corners, swipe from edges, hold random tiles, two-finger taps. | Never reaches grown-up mode, settings, AI, import or sync. |
-| 3.3 | Settings → Grown-up lock → Two-finger triple-tap. Then do a two-finger triple-tap anywhere. | Grown-up mode opens. One-finger triple taps and two-finger double taps don't open it. |
-| 3.4 | Guided Access: turn it on (Settings → Accessibility), triple-click the side button in Hum. | Works with Hum; the one-time tip appeared the first time you entered grown-up mode (HUM-041). |
+| 3.1 | Hold the lock for exactly 3 s (count) on iPhone **and iPad**. | The ring fills and edit mode opens at ~3 s on both (HUM-044 fix: the hold counts from the touch itself). A 1–2 s hold never opens it. |
+| 3.2 | A child-like test: tap and mash the corners, swipe from edges, hold random tiles, two-finger taps. | Never reaches edit mode, settings, AI, import or sync. |
+| 3.3 | Settings → Edit lock → Two-finger triple-tap. Then do a two-finger triple-tap anywhere. | Edit mode opens. One-finger triple taps and two-finger double taps don't open it. |
+| 3.4 | Guided Access: turn it on (Settings → Accessibility), triple-click the side button in Hum. | Works with Hum; the one-time tip appeared the first time you entered edit mode (HUM-041). |
 | 3.5 | Reduce Motion on; tap tiles. | Only a highlight; the tile doesn't move down. |
 | 3.6 | Increase Contrast on. | Tiles get a dark outline; text readable in light and dark. |
 | 3.7 | Dark Mode (system and the in-app setting) on every child screen. | All tiles, the history box, the sentence strip and the Home/Back/lock are readable. |
@@ -64,7 +64,7 @@ in Files / iCloud Drive / AirDrop.
 | 3.9 | Rotate iPhone and iPad to landscape on the child's board and in the editor. | Grid refits; nothing overlaps; tiles keep their order. |
 | 3.10 | Haptics on (iPhone only), tap tiles. | A light tap each time; none by default. |
 
-## 4. Grown-up mode by touch (things UI tests can't do reliably)
+## 4. Edit mode by touch (things UI tests can't do reliably)
 
 | # | Steps | Expected |
 |---|-------|----------|
@@ -83,11 +83,11 @@ in Files / iCloud Drive / AirDrop.
 | 5.1 | First run → Import boards → Cancel the file picker, then Cancel the import preview too. | You're back on “How do you want to start?” each time; no blank board was made (HUM-004). |
 | 5.2 | First run → Import boards → pick `Express2-v2.hum`. | The file's Home becomes the child's Home, with its pictures (HUM-001, HUM-037). |
 | 5.3 | Share & sync → Export all boards… → Save to Files; Export “Home” only… → AirDrop to another device and Messages. | The share sheet opens (HUM-049) with a file named “Hum boards <date>”; AirDrop opens it in Hum on the other device; “Preparing your boards…” shows if it takes a while (HUM-042). |
-| 5.4 | On the other device: tap the `.hum` in Files / AirDrop / Mail → “Open in Hum”. | Hum opens; if the child is using it, the preview waits until grown-up mode. |
+| 5.4 | On the other device: tap the `.hum` in Files / AirDrop / Mail → “Open in Hum”. | Hum opens; if the child is using it, the preview waits until edit mode. |
 | 5.5 | Import the same file twice with “Add to my boards”. | Second time: “0 new tiles…” and nothing duplicated. |
 | 5.6 | Import `Express2-v2.hum`; time the “Preparing pictures…” bar, then look at the board right away. | Every picture shows as soon as the import closes (HUM-037). Write down how long the import took on the oldest supported iPad. |
 | 5.7 | Import `Express2-v2.hum` with “Add to my boards” into the starter board. | A banner says it's in a folder called “Express2-v2” on Home, with Open; a folder tile is in Home's first empty spot; only one board is called Home (HUM-001, HUM-027). |
-| 5.7 | Mac: drag a `.hum` onto the window in grown-up mode; in child mode. | Preview opens in grown-up mode only. |
+| 5.7 | Mac: drag a `.hum` onto the window in edit mode; in child mode. | Preview opens in edit mode only. |
 | 5.8 | Import a `.obz` from CoughDrop (if supported in this build). | Boards, links and pictures come through, or a friendly “not supported yet”. |
 | 5.9 | Background Hum in the middle of a big import; kill it mid-import and relaunch. | No crash, no half-imported mess, or a clear way to retry. |
 | 5.10 | How to make boards with a coding agent. | Opens the CONFIG.md page in the browser. |
@@ -109,8 +109,8 @@ in Files / iCloud Drive / AirDrop.
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 7.1 | Help me set up → Turn on the helper → Describe: “My child loves trains and says ‘all aboard!’ when she wants to go.” | Suggestions keep “all aboard!” whole; no praise or compliance phrases; Add puts them in empty spots; one Undo removes them. |
-| 7.2 | Paste their phrases: 5 scripts from a show. | One tile per line, never split into words. |
+| 7.1 | Help me set up → Turn on the helper → Describe: “Tiles for a train trip, like ‘all aboard!’ and ‘go’”. Then ask for “10 single words for lunch”. | Suggestions keep “all aboard!” and “go” exactly; the second list is single words; Add puts them in empty spots; one Undo removes them. |
+| 7.2 | Paste words or phrases: single words and sentences. | One tile per line, as written. |
 | 7.3 | Apple Intelligence off / model still downloading. | The helper explains why it can't run, in plain words; the toolbar button only shows when it can (HUM-031). |
 | 7.4 | Ask the helper about a topic that deserves its own folder (“he loves trains, Thomas, all aboard…”) while editing Food; Add. | Tiles with no folder land on Food. A suggested new folder gets a folder tile on Food, and a banner says where the tiles went with Open (HUM-047). |
 | 7.4 | Private Cloud Compute (if the entitlement is granted): run until the quota warning. | The one-line privacy note shows; quota text is clear; falls back to on-device. |
@@ -120,15 +120,15 @@ in Files / iCloud Drive / AirDrop.
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 8.1 | Shortcuts: “Add a tile to Hum” while the child uses Hum. | Nothing changes for the child; the preview appears next time grown-up mode opens. |
+| 8.1 | Shortcuts: “Add a tile to Hum” while the child uses Hum. | Nothing changes for the child; the preview appears next time edit mode opens. |
 | 8.2 | “Import Hum Boards”, “Export Hum Boards”. | Same preview rule; export produces a file. |
-| 8.3 | Queue three changes, then open grown-up mode. | They appear one at a time; Cancel on one moves to the next. |
+| 8.3 | Queue three changes, then open edit mode. | They appear one at a time; Cancel on one moves to the next. |
 
 ## 9. Mac
 
 | # | Steps | Expected |
 |---|-------|----------|
-| 9.1 | Resize the window from very small to full screen in child and grown-up mode. | No overlap; tiles stay in place; the min size is usable. |
+| 9.1 | Resize the window from very small to full screen in child and edit mode. | No overlap; tiles stay in place; the min size is usable. |
 | 9.2 | Menu commands and shortcuts: ⌘N, ⇧⌘N, ⌥⌘V, ⌘[, ⇧⌘H, ⇧⌘B, ⇧⌘G, ⌘K, ⌘Y, ⇧⌘E, ⌘⏎, ⌘,. | Each works in the editor and is disabled while a sheet is open and in child mode. |
 | 9.3 | Choose file… for a picture; “Show all emoji…”. | Works. |
 | 9.4 | Trackpad: there's no two-finger triple tap; the lock is the only way in. | Correct; ⌘⌥E (if added) documented. |
@@ -138,7 +138,7 @@ in Files / iCloud Drive / AirDrop.
 | # | Steps | Expected |
 |---|-------|----------|
 | 10.1 | VoiceOver on: child board, folder, Home/Back, history box, sentence strip. | Each tile reads its whole phrase; folders say “Opens a board”; nothing reads “folder” wrongly (HUM-035) or with doubled punctuation (HUM-021). |
-| 10.2 | VoiceOver in the editor and every sheet. | Every control has a clear name; the lock's “Open grown-up settings” action works. |
+| 10.2 | VoiceOver in the editor and every sheet. | Every control has a clear name; the lock's “Open edit mode” action works. |
 | 10.3 | Switch Control: scan the child board and select a tile. | Speaks. |
 | 10.4 | Largest Dynamic Type: every grown-up screen. | Text wraps, nothing truncated (compare HUM-016, HUM-020, HUM-005). |
 | 10.5 | Read every grown-up screen as a parent with no tech background. | No developer words: “points”, “latency”, “render”, “CloudKit”, “phone layout”, raw errors (HUM-005, 022, 023, 032). |
@@ -163,7 +163,7 @@ These were fixed in code (2026-10-12) but can only be confirmed on hardware.
 | HUM-031 | AI availability on a device whose model is still downloading: no form that can't work. |
 | HUM-037 | Big imports: all pictures show right away; how long “Preparing pictures…” takes on an older iPad. |
 | HUM-041 | The Guided Access tip appears the first time, every time (try 5 fresh installs). |
-| HUM-044 | A 3-second hold opens grown-up mode on a real iPad and iPhone; a quick hold never does. |
+| HUM-044 | A 3-second hold opens edit mode on a real iPad and iPhone; a quick hold never does. |
 | HUM-048 | With headphones, play long and short phrases (“I need a break.”, “All done”) with a natural voice and the basic one: no static or hiss at the end. |
 | HUM-050 | Turn an iPhone sideways on a big board: every tile shows its picture beside the label and keeps its spot; turning back restores the history box. |
 | HUM-051 | Edit a big board with the iPhone sideways: tiles don't overlap; scroll to reach the bottom rows; drag a tile to a spot off screen (the board scrolls while dragging). |

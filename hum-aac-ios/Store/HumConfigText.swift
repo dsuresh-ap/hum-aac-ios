@@ -14,8 +14,7 @@ nonisolated func friendlyMessage(for error: Error) -> String {
 }
 
 /// HumConfig's word lists are English. This adds the translated ones from EmojiKeywords.xcstrings (emoji
-/// search words) and PraisePhrases.xcstrings (phrases Hum warns about), so search, emoji suggestions and the
-/// praise check work in Hum's language too. Runs once at launch; does nothing while Hum is in English.
+/// search words), so search and emoji suggestions work in Hum's language too. Runs once at launch; does nothing while Hum is in English.
 enum ContentLanguage {
     static func install(bundle: Bundle = .main) {
         guard let language = bundle.preferredLocalizations.first, !language.hasPrefix("en") else { return }
@@ -25,9 +24,6 @@ enum ContentLanguage {
             keywords[entry.emoji, default: []] += words(bundle.localizedString(forKey: key, value: "", table: "EmojiKeywords"), key: key)
         }
         EmojiSuggester.addKeywords(keywords)
-        GLPRules.addDiscouragedPhrases(GLPRules.discouragedPhrases.flatMap {
-            words(bundle.localizedString(forKey: $0, value: "", table: "PraisePhrases"), key: $0)
-        })
     }
 
     /// "🧃" → "emoji_1F9C3", the emoji's key in EmojiKeywords.xcstrings (tools/update-word-catalogs.swift
@@ -150,12 +146,10 @@ extension ConfigProblem {
             return String(localized: "\(s.localizedText) opens a board that isn't in this file. The tile still speaks. It will open that board when the board is added.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
         case .creditWithoutPicture(let s):
             return String(localized: "\(s.localizedText) has a picture credit but no picture. Hum keeps the credit anyway.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
-        case .praisePhrase(let s, let phrase):
-            return String(localized: "\(s.localizedText) says “\(phrase)”. Hum leaves out phrases that praise, reward or give instructions, because tiles are your child's own voice.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
         case .missingPhoto(let s, let path):
             return String(localized: "\(s.localizedText) needs the photo “\(path)”, which isn't in the file. Its tiles will show as a grid.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
         case .homeIsAScene(let s): return String(localized: "\(s.localizedText) has a scene photo, but it is marked as Home. Home is always a grid, so the photo only shows if this board isn't Home.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
-        case .noArea(let s, let board): return String(localized: "\(s.localizedText) has no area in the photo. Your child can't tap it there. (\(board.localizedText))", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
+        case .noArea(let s, let board): return String(localized: "\(s.localizedText) has no area in the photo, so it can't be tapped. (\(board.localizedText))", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
         case .areaOutsidePhoto(let s): return String(localized: "\(s.localizedText) has an area that goes outside the photo.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
         case .missingMedia(let tile, let path):
             return String(localized: "Tile “\(tile)” needs “\(path)”, which isn't in the file. The tile still works without it.", comment: "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.")
@@ -219,9 +213,7 @@ extension ProposalNote {
     /// The note in the app's language (HumConfig's `text` is English).
     nonisolated var localizedText: String {
         switch self {
-        case .leftOutPraise(let phrase, let word):
-            String(localized: "Left out “\(phrase)” because “\(word)” is praise or an instruction, not your child's own words.")
-        case .keptWhole(let phrase): String(localized: "Kept “\(phrase)” whole instead of splitting it.")
+        case .keptAsWritten(let phrase): String(localized: "Kept “\(phrase)” as you wrote it.")
         case .alreadyOnBoards(let phrase): String(localized: "“\(phrase)” is already on your boards.")
         }
     }

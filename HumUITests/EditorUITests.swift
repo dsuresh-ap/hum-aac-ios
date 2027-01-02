@@ -101,18 +101,6 @@ final class EditorUITests: XCTestCase {
         XCTAssertEqual(edited.frame, spot, "Editing never moves a tile")
     }
 
-    /// Scenario: the parent types a praise phrase. Hum gently suggests the child's own words instead.
-    @MainActor
-    func testPraisePhraseGetsAGentleWarning() {
-        let app = launchHum(["-skipFirstRun", "-startInParent"])
-        el(app, "emptySlot.3.3").tap()
-        let field = el(app, "spokenTextField")
-        XCTAssertTrue(field.waitForExistence(timeout: 3))
-        field.typeText("Good job!")
-        let warning = app.staticTexts.matching(NSPredicate(format: "label CONTAINS 'sounds like praise or an instruction'")).firstMatch
-        XCTAssertTrue(warning.waitForExistence(timeout: 3))
-    }
-
     /// Scenario: Cancel after typing asks before throwing the words away; Discard leaves the board as it was.
     @MainActor
     func testCancelAsksBeforeDiscarding() {

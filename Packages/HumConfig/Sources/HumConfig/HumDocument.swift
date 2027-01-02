@@ -49,7 +49,7 @@ public struct HumBoard: Equatable, Sendable, Identifiable {
     public var columns: Int
     public var isHome: Bool
     /// Relative path of the scene's photo, e.g. "media/park.jpg". A board with a photo is a photo scene:
-    /// the child taps things in the photo (each tile's `area`). Home is never shown as a scene.
+    /// the user taps things in the photo (each tile's `area`). Home is never shown as a scene.
     public var photo: String?
     /// True when a scene shows only its photo, without the areas' outlines and labels. They still work.
     public var hideOutlines: Bool
@@ -81,7 +81,7 @@ public enum TileFunction: String, Codable, CaseIterable, Sendable {
     case protest, request, connection, comment, regulation, other
 }
 
-/// One tile = one whole gestalt.
+/// What one tile says can be a word, a phrase or a full sentence.
 public struct HumTile: Equatable, Sendable, Identifiable {
     public var id: UUID
     /// Short text shown on the tile.
@@ -95,7 +95,7 @@ public struct HumTile: Equatable, Sendable, Identifiable {
     public var color: String?
     /// Tapping this tile also opens this board.
     public var linkedBoardID: UUID?
-    /// Hidden tiles keep their slot; the child sees an empty space.
+    /// Hidden tiles keep their slot; the board shows an empty space.
     public var hidden: Bool
     /// Relative path inside the package, e.g. "media/snack.jpg".
     public var image: String?

@@ -234,7 +234,7 @@ private struct FoldLine: View {
         .foregroundStyle(Theme.ink.opacity(0.6))
         .allowsHitTesting(false)
         .accessibilityElement()
-        .accessibilityLabel("Your child scrolls to see the rows below here")
+        .accessibilityLabel("Scroll to see the rows below here")
         .accessibilityIdentifier("scrollFold")
     }
 }

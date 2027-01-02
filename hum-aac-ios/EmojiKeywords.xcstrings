@@ -2,7 +2,7 @@
   "sourceLanguage" : "en",
   "strings" : {
     "emoji_1F3A7" : {
-      "comment" : "Search words for the 🎧 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎧 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -50,7 +50,7 @@
       }
     },
     "emoji_1F3A8" : {
-      "comment" : "Search words for the 🎨 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎨 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -98,7 +98,7 @@
       }
     },
     "emoji_1F3AE" : {
-      "comment" : "Search words for the 🎮 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎮 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -146,7 +146,7 @@
       }
     },
     "emoji_1F3B5" : {
-      "comment" : "Search words for the 🎵 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎵 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -194,7 +194,7 @@
       }
     },
     "emoji_1F3C0" : {
-      "comment" : "Search words for the 🏀 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏀 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -242,7 +242,7 @@
       }
     },
     "emoji_1F3C3" : {
-      "comment" : "Search words for the 🏃 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏃 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -290,7 +290,7 @@
       }
     },
     "emoji_1F3CA" : {
-      "comment" : "Search words for the 🏊 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏊 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -338,7 +338,7 @@
       }
     },
     "emoji_1F3D6_FE0F" : {
-      "comment" : "Search words for the 🏖️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏖️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -386,7 +386,7 @@
       }
     },
     "emoji_1F3E0" : {
-      "comment" : "Search words for the 🏠 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏠 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -434,7 +434,7 @@
       }
     },
     "emoji_1F3E5" : {
-      "comment" : "Search words for the 🏥 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏥 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -482,7 +482,7 @@
       }
     },
     "emoji_1F3EB" : {
-      "comment" : "Search words for the 🏫 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🏫 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -530,7 +530,7 @@
       }
     },
     "emoji_1F4A7" : {
-      "comment" : "Search words for the 💧 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 💧 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -578,7 +578,7 @@
       }
     },
     "emoji_1F4DA" : {
-      "comment" : "Search words for the 📚 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 📚 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -626,7 +626,7 @@
       }
     },
     "emoji_1F4F1" : {
-      "comment" : "Search words for the 📱 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 📱 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -674,7 +674,7 @@
       }
     },
     "emoji_1F4FA" : {
-      "comment" : "Search words for the 📺 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 📺 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -722,7 +722,7 @@
       }
     },
     "emoji_1F6AA" : {
-      "comment" : "Search words for the 🚪 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚪 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -770,7 +770,7 @@
       }
     },
     "emoji_1F6AB" : {
-      "comment" : "Search words for the 🚫 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚫 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -818,7 +818,7 @@
       }
     },
     "emoji_1F6B2" : {
-      "comment" : "Search words for the 🚲 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚲 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -866,7 +866,7 @@
       }
     },
     "emoji_1F6B6" : {
-      "comment" : "Search words for the 🚶 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚶 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -914,7 +914,7 @@
       }
     },
     "emoji_1F6BD" : {
-      "comment" : "Search words for the 🚽 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚽 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -962,7 +962,7 @@
       }
     },
     "emoji_1F6C1" : {
-      "comment" : "Search words for the 🛁 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🛁 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1010,7 +1010,7 @@
       }
     },
     "emoji_1F6CF_FE0F" : {
-      "comment" : "Search words for the 🛏️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🛏️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1058,7 +1058,7 @@
       }
     },
     "emoji_1F6D2" : {
-      "comment" : "Search words for the 🛒 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🛒 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1106,7 +1106,7 @@
       }
     },
     "emoji_1F6DD" : {
-      "comment" : "Search words for the 🛝 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🛝 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1154,7 +1154,7 @@
       }
     },
     "emoji_1F9B8" : {
-      "comment" : "Search words for the 🦸 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦸 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1202,7 +1202,7 @@
       }
     },
     "emoji_1F9C0" : {
-      "comment" : "Search words for the 🧀 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧀 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1250,7 +1250,7 @@
       }
     },
     "emoji_1F9C3" : {
-      "comment" : "Search words for the 🧃 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧃 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1298,7 +1298,7 @@
       }
     },
     "emoji_1F9D1_200D_1F3EB" : {
-      "comment" : "Search words for the 🧑‍🏫 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧑‍🏫 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1346,7 +1346,7 @@
       }
     },
     "emoji_1F9D2" : {
-      "comment" : "Search words for the 🧒 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧒 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1394,7 +1394,7 @@
       }
     },
     "emoji_1F9E5" : {
-      "comment" : "Search words for the 🧥 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧥 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1442,7 +1442,7 @@
       }
     },
     "emoji_1F9E9" : {
-      "comment" : "Search words for the 🧩 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧩 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1490,7 +1490,7 @@
       }
     },
     "emoji_1F9F1" : {
-      "comment" : "Search words for the 🧱 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧱 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1538,7 +1538,7 @@
       }
     },
     "emoji_1F9F8" : {
-      "comment" : "Search words for the 🧸 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧸 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1586,7 +1586,7 @@
       }
     },
     "emoji_1F9FC" : {
-      "comment" : "Search words for the 🧼 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🧼 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1634,7 +1634,7 @@
       }
     },
     "emoji_1F32C_FE0F" : {
-      "comment" : "Search words for the 🌬️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌬️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1682,7 +1682,7 @@
       }
     },
     "emoji_1F32D" : {
-      "comment" : "Search words for the 🌭 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌭 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1730,7 +1730,7 @@
       }
     },
     "emoji_1F33D" : {
-      "comment" : "Search words for the 🌽 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌽 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1778,7 +1778,7 @@
       }
     },
     "emoji_1F34A" : {
-      "comment" : "Search words for the 🍊 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍊 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1826,7 +1826,7 @@
       }
     },
     "emoji_1F34C" : {
-      "comment" : "Search words for the 🍌 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍌 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1874,7 +1874,7 @@
       }
     },
     "emoji_1F34E" : {
-      "comment" : "Search words for the 🍎 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍎 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1922,7 +1922,7 @@
       }
     },
     "emoji_1F35A" : {
-      "comment" : "Search words for the 🍚 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍚 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -1970,7 +1970,7 @@
       }
     },
     "emoji_1F35D" : {
-      "comment" : "Search words for the 🍝 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍝 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2018,7 +2018,7 @@
       }
     },
     "emoji_1F35E" : {
-      "comment" : "Search words for the 🍞 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍞 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2066,7 +2066,7 @@
       }
     },
     "emoji_1F35F" : {
-      "comment" : "Search words for the 🍟 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍟 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2114,7 +2114,7 @@
       }
     },
     "emoji_1F36A" : {
-      "comment" : "Search words for the 🍪 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍪 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2162,7 +2162,7 @@
       }
     },
     "emoji_1F36B" : {
-      "comment" : "Search words for the 🍫 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍫 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2210,7 +2210,7 @@
       }
     },
     "emoji_1F36F" : {
-      "comment" : "Search words for the 🍯 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍯 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2258,7 +2258,7 @@
       }
     },
     "emoji_1F37C" : {
-      "comment" : "Search words for the 🍼 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍼 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2306,7 +2306,7 @@
       }
     },
     "emoji_1F37D_FE0F" : {
-      "comment" : "Search words for the 🍽️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍽️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2354,7 +2354,7 @@
       }
     },
     "emoji_1F37F" : {
-      "comment" : "Search words for the 🍿 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍿 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2402,7 +2402,7 @@
       }
     },
     "emoji_1F41B" : {
-      "comment" : "Search words for the 🐛 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐛 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2450,7 +2450,7 @@
       }
     },
     "emoji_1F41D" : {
-      "comment" : "Search words for the 🐝 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐝 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2498,7 +2498,7 @@
       }
     },
     "emoji_1F41F" : {
-      "comment" : "Search words for the 🐟 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐟 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2546,7 +2546,7 @@
       }
     },
     "emoji_1F42F" : {
-      "comment" : "Search words for the 🐯 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐯 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2594,7 +2594,7 @@
       }
     },
     "emoji_1F43B" : {
-      "comment" : "Search words for the 🐻 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐻 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2642,7 +2642,7 @@
       }
     },
     "emoji_1F44B" : {
-      "comment" : "Search words for the 👋 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👋 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2690,7 +2690,7 @@
       }
     },
     "emoji_1F44D" : {
-      "comment" : "Search words for the 👍 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👍 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2738,7 +2738,7 @@
       }
     },
     "emoji_1F45F" : {
-      "comment" : "Search words for the 👟 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👟 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2786,7 +2786,7 @@
       }
     },
     "emoji_1F48A" : {
-      "comment" : "Search words for the 💊 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 💊 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2834,7 +2834,7 @@
       }
     },
     "emoji_1F58D_FE0F" : {
-      "comment" : "Search words for the 🖍️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🖍️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2882,7 +2882,7 @@
       }
     },
     "emoji_1F60A" : {
-      "comment" : "Search words for the 😊 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😊 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2930,7 +2930,7 @@
       }
     },
     "emoji_1F60B" : {
-      "comment" : "Search words for the 😋 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😋 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -2978,7 +2978,7 @@
       }
     },
     "emoji_1F60E" : {
-      "comment" : "Search words for the 😎 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😎 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3026,7 +3026,7 @@
       }
     },
     "emoji_1F62E" : {
-      "comment" : "Search words for the 😮 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😮 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3074,7 +3074,7 @@
       }
     },
     "emoji_1F64F" : {
-      "comment" : "Search words for the 🙏 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🙏 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3122,7 +3122,7 @@
       }
     },
     "emoji_1F68C" : {
-      "comment" : "Search words for the 🚌 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚌 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3170,7 +3170,7 @@
       }
     },
     "emoji_1F91D" : {
-      "comment" : "Search words for the 🤝 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤝 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3218,7 +3218,7 @@
       }
     },
     "emoji_1F95A" : {
-      "comment" : "Search words for the 🥚 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥚 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3266,7 +3266,7 @@
       }
     },
     "emoji_1F95B" : {
-      "comment" : "Search words for the 🥛 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥛 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3314,7 +3314,7 @@
       }
     },
     "emoji_1F95E" : {
-      "comment" : "Search words for the 🥞 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥞 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3362,7 +3362,7 @@
       }
     },
     "emoji_1F96A" : {
-      "comment" : "Search words for the 🥪 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥪 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3410,7 +3410,7 @@
       }
     },
     "emoji_1F98B" : {
-      "comment" : "Search words for the 🦋 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦋 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3458,7 +3458,7 @@
       }
     },
     "emoji_1F198" : {
-      "comment" : "Search words for the 🆘 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🆘 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3506,7 +3506,7 @@
       }
     },
     "emoji_1F308" : {
-      "comment" : "Search words for the 🌈 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌈 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3554,7 +3554,7 @@
       }
     },
     "emoji_1F319" : {
-      "comment" : "Search words for the 🌙 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌙 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3602,7 +3602,7 @@
       }
     },
     "emoji_1F327_FE0F" : {
-      "comment" : "Search words for the 🌧️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌧️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3650,7 +3650,7 @@
       }
     },
     "emoji_1F333" : {
-      "comment" : "Search words for the 🌳 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌳 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3698,7 +3698,7 @@
       }
     },
     "emoji_1F338" : {
-      "comment" : "Search words for the 🌸 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🌸 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3746,7 +3746,7 @@
       }
     },
     "emoji_1F347" : {
-      "comment" : "Search words for the 🍇 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍇 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3794,7 +3794,7 @@
       }
     },
     "emoji_1F349" : {
-      "comment" : "Search words for the 🍉 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍉 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3842,7 +3842,7 @@
       }
     },
     "emoji_1F353" : {
-      "comment" : "Search words for the 🍓 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍓 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3890,7 +3890,7 @@
       }
     },
     "emoji_1F354" : {
-      "comment" : "Search words for the 🍔 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍔 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3938,7 +3938,7 @@
       }
     },
     "emoji_1F355" : {
-      "comment" : "Search words for the 🍕 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍕 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -3986,7 +3986,7 @@
       }
     },
     "emoji_1F357" : {
-      "comment" : "Search words for the 🍗 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍗 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4034,7 +4034,7 @@
       }
     },
     "emoji_1F358" : {
-      "comment" : "Search words for the 🍘 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍘 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4082,7 +4082,7 @@
       }
     },
     "emoji_1F366" : {
-      "comment" : "Search words for the 🍦 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍦 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4130,7 +4130,7 @@
       }
     },
     "emoji_1F370" : {
-      "comment" : "Search words for the 🍰 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🍰 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4178,7 +4178,7 @@
       }
     },
     "emoji_1F381" : {
-      "comment" : "Search words for the 🎁 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎁 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4226,7 +4226,7 @@
       }
     },
     "emoji_1F388" : {
-      "comment" : "Search words for the 🎈 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎈 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4274,7 +4274,7 @@
       }
     },
     "emoji_1F389" : {
-      "comment" : "Search words for the 🎉 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🎉 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4322,7 +4322,7 @@
       }
     },
     "emoji_1F404" : {
-      "comment" : "Search words for the 🐄 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐄 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4370,7 +4370,7 @@
       }
     },
     "emoji_1F411" : {
-      "comment" : "Search words for the 🐑 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐑 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4418,7 +4418,7 @@
       }
     },
     "emoji_1F414" : {
-      "comment" : "Search words for the 🐔 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐔 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4466,7 +4466,7 @@
       }
     },
     "emoji_1F418" : {
-      "comment" : "Search words for the 🐘 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐘 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4514,7 +4514,7 @@
       }
     },
     "emoji_1F426" : {
-      "comment" : "Search words for the 🐦 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐦 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4562,7 +4562,7 @@
       }
     },
     "emoji_1F430" : {
-      "comment" : "Search words for the 🐰 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐰 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4610,7 +4610,7 @@
       }
     },
     "emoji_1F431" : {
-      "comment" : "Search words for the 🐱 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐱 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4658,7 +4658,7 @@
       }
     },
     "emoji_1F434" : {
-      "comment" : "Search words for the 🐴 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐴 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4706,7 +4706,7 @@
       }
     },
     "emoji_1F435" : {
-      "comment" : "Search words for the 🐵 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐵 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4754,7 +4754,7 @@
       }
     },
     "emoji_1F436" : {
-      "comment" : "Search words for the 🐶 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐶 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4802,7 +4802,7 @@
       }
     },
     "emoji_1F437" : {
-      "comment" : "Search words for the 🐷 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐷 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4850,7 +4850,7 @@
       }
     },
     "emoji_1F438" : {
-      "comment" : "Search words for the 🐸 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🐸 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4898,7 +4898,7 @@
       }
     },
     "emoji_1F440" : {
-      "comment" : "Search words for the 👀 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👀 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4946,7 +4946,7 @@
       }
     },
     "emoji_1F442" : {
-      "comment" : "Search words for the 👂 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👂 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -4994,7 +4994,7 @@
       }
     },
     "emoji_1F443" : {
-      "comment" : "Search words for the 👃 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👃 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5042,7 +5042,7 @@
       }
     },
     "emoji_1F444" : {
-      "comment" : "Search words for the 👄 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👄 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5090,7 +5090,7 @@
       }
     },
     "emoji_1F449" : {
-      "comment" : "Search words for the 👉 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👉 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5138,7 +5138,7 @@
       }
     },
     "emoji_1F455" : {
-      "comment" : "Search words for the 👕 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👕 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5186,7 +5186,7 @@
       }
     },
     "emoji_1F465" : {
-      "comment" : "Search words for the 👥 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👥 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5234,7 +5234,7 @@
       }
     },
     "emoji_1F466" : {
-      "comment" : "Search words for the 👦 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👦 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5282,7 +5282,7 @@
       }
     },
     "emoji_1F467" : {
-      "comment" : "Search words for the 👧 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👧 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5330,7 +5330,7 @@
       }
     },
     "emoji_1F468" : {
-      "comment" : "Search words for the 👨 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👨 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5378,7 +5378,7 @@
       }
     },
     "emoji_1F469" : {
-      "comment" : "Search words for the 👩 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👩 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5426,7 +5426,7 @@
       }
     },
     "emoji_1F474" : {
-      "comment" : "Search words for the 👴 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👴 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5474,7 +5474,7 @@
       }
     },
     "emoji_1F475" : {
-      "comment" : "Search words for the 👵 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👵 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5522,7 +5522,7 @@
       }
     },
     "emoji_1F476" : {
-      "comment" : "Search words for the 👶 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 👶 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5570,7 +5570,7 @@
       }
     },
     "emoji_1F483" : {
-      "comment" : "Search words for the 💃 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 💃 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5618,7 +5618,7 @@
       }
     },
     "emoji_1F487" : {
-      "comment" : "Search words for the 💇 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 💇 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5666,7 +5666,7 @@
       }
     },
     "emoji_1F501" : {
-      "comment" : "Search words for the 🔁 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🔁 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5714,7 +5714,7 @@
       }
     },
     "emoji_1F504" : {
-      "comment" : "Search words for the 🔄 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🔄 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5762,7 +5762,7 @@
       }
     },
     "emoji_1F507" : {
-      "comment" : "Search words for the 🔇 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🔇 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5810,7 +5810,7 @@
       }
     },
     "emoji_1F590_FE0F" : {
-      "comment" : "Search words for the 🖐️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🖐️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5858,7 +5858,7 @@
       }
     },
     "emoji_1F602" : {
-      "comment" : "Search words for the 😂 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😂 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5906,7 +5906,7 @@
       }
     },
     "emoji_1F615" : {
-      "comment" : "Search words for the 😕 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😕 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -5954,7 +5954,7 @@
       }
     },
     "emoji_1F620" : {
-      "comment" : "Search words for the 😠 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😠 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6002,7 +6002,7 @@
       }
     },
     "emoji_1F622" : {
-      "comment" : "Search words for the 😢 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😢 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6050,7 +6050,7 @@
       }
     },
     "emoji_1F624" : {
-      "comment" : "Search words for the 😤 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😤 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6098,7 +6098,7 @@
       }
     },
     "emoji_1F628" : {
-      "comment" : "Search words for the 😨 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😨 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6146,7 +6146,7 @@
       }
     },
     "emoji_1F634" : {
-      "comment" : "Search words for the 😴 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 😴 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6194,7 +6194,7 @@
       }
     },
     "emoji_1F642" : {
-      "comment" : "Search words for the 🙂 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🙂 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6242,7 +6242,7 @@
       }
     },
     "emoji_1F645" : {
-      "comment" : "Search words for the 🙅 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🙅 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6290,7 +6290,7 @@
       }
     },
     "emoji_1F648" : {
-      "comment" : "Search words for the 🙈 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🙈 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6338,7 +6338,7 @@
       }
     },
     "emoji_1F680" : {
-      "comment" : "Search words for the 🚀 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚀 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6386,7 +6386,7 @@
       }
     },
     "emoji_1F682" : {
-      "comment" : "Search words for the 🚂 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚂 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6434,7 +6434,7 @@
       }
     },
     "emoji_1F697" : {
-      "comment" : "Search words for the 🚗 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🚗 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6482,7 +6482,7 @@
       }
     },
     "emoji_1F912" : {
-      "comment" : "Search words for the 🤒 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤒 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6530,7 +6530,7 @@
       }
     },
     "emoji_1F914" : {
-      "comment" : "Search words for the 🤔 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤔 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6578,7 +6578,7 @@
       }
     },
     "emoji_1F917" : {
-      "comment" : "Search words for the 🤗 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤗 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6626,7 +6626,7 @@
       }
     },
     "emoji_1F922" : {
-      "comment" : "Search words for the 🤢 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤢 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6674,7 +6674,7 @@
       }
     },
     "emoji_1F938" : {
-      "comment" : "Search words for the 🤸 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🤸 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6722,7 +6722,7 @@
       }
     },
     "emoji_1F954" : {
-      "comment" : "Search words for the 🥔 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥔 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6770,7 +6770,7 @@
       }
     },
     "emoji_1F955" : {
-      "comment" : "Search words for the 🥕 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥕 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6818,7 +6818,7 @@
       }
     },
     "emoji_1F963" : {
-      "comment" : "Search words for the 🥣 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥣 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6866,7 +6866,7 @@
       }
     },
     "emoji_1F964" : {
-      "comment" : "Search words for the 🥤 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥤 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6914,7 +6914,7 @@
       }
     },
     "emoji_1F966" : {
-      "comment" : "Search words for the 🥦 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥦 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -6962,7 +6962,7 @@
       }
     },
     "emoji_1F968" : {
-      "comment" : "Search words for the 🥨 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥨 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7010,7 +7010,7 @@
       }
     },
     "emoji_1F970" : {
-      "comment" : "Search words for the 🥰 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥰 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7058,7 +7058,7 @@
       }
     },
     "emoji_1F971" : {
-      "comment" : "Search words for the 🥱 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🥱 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7106,7 +7106,7 @@
       }
     },
     "emoji_1F981" : {
-      "comment" : "Search words for the 🦁 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦁 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7154,7 +7154,7 @@
       }
     },
     "emoji_1F986" : {
-      "comment" : "Search words for the 🦆 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦆 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7202,7 +7202,7 @@
       }
     },
     "emoji_1F988" : {
-      "comment" : "Search words for the 🦈 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦈 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7250,7 +7250,7 @@
       }
     },
     "emoji_1F992" : {
-      "comment" : "Search words for the 🦒 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦒 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7298,7 +7298,7 @@
       }
     },
     "emoji_1F996" : {
-      "comment" : "Search words for the 🦖 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🦖 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7346,7 +7346,7 @@
       }
     },
     "emoji_1FA79" : {
-      "comment" : "Search words for the 🩹 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🩹 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7394,7 +7394,7 @@
       }
     },
     "emoji_1FA81" : {
-      "comment" : "Search words for the 🪁 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🪁 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7442,7 +7442,7 @@
       }
     },
     "emoji_1FAA5" : {
-      "comment" : "Search words for the 🪥 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🪥 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7490,7 +7490,7 @@
       }
     },
     "emoji_1FAC2" : {
-      "comment" : "Search words for the 🫂 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🫂 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7538,7 +7538,7 @@
       }
     },
     "emoji_1FAE7" : {
-      "comment" : "Search words for the 🫧 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🫧 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7586,7 +7586,7 @@
       }
     },
     "emoji_1FAF6" : {
-      "comment" : "Search words for the 🫶 emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the 🫶 emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7634,7 +7634,7 @@
       }
     },
     "emoji_2B50" : {
-      "comment" : "Search words for the ⭐ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ⭐ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7682,7 +7682,7 @@
       }
     },
     "emoji_23F0" : {
-      "comment" : "Search words for the ⏰ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ⏰ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7730,7 +7730,7 @@
       }
     },
     "emoji_23F8_FE0F" : {
-      "comment" : "Search words for the ⏸️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ⏸️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7778,7 +7778,7 @@
       }
     },
     "emoji_26BD" : {
-      "comment" : "Search words for the ⚽ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ⚽ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7826,7 +7826,7 @@
       }
     },
     "emoji_270B" : {
-      "comment" : "Search words for the ✋ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ✋ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7874,7 +7874,7 @@
       }
     },
     "emoji_2600_FE0F" : {
-      "comment" : "Search words for the ☀️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ☀️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7922,7 +7922,7 @@
       }
     },
     "emoji_2705" : {
-      "comment" : "Search words for the ✅ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ✅ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -7970,7 +7970,7 @@
       }
     },
     "emoji_2708_FE0F" : {
-      "comment" : "Search words for the ✈️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ✈️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -8018,7 +8018,7 @@
       }
     },
     "emoji_2744_FE0F" : {
-      "comment" : "Search words for the ❄️ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ❄️ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {
@@ -8066,7 +8066,7 @@
       }
     },
     "emoji_2753" : {
-      "comment" : "Search words for the ❓ emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better.",
+      "comment" : "Search words for the ❓ emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better.",
       "extractionState" : "manual",
       "localizations" : {
         "de" : {

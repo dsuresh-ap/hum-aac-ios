@@ -199,7 +199,7 @@ final class ChildModeUITests: XCTestCase {
         XCTAssertTrue(el(app, "tile.hi").waitForExistence(timeout: 5))
         XCTAssertEqual(el(app, "tile.hi").label, "Hi!")
         XCTAssertEqual(el(app, "tile.no thank you").label, "No thank you")
-        XCTAssertEqual(el(app, "editGate").label, "Grown-up settings")
+        XCTAssertEqual(el(app, "editGate").label, "Edit mode")
     }
 
     /// Scenario: the two-finger triple-tap gate replaces the lock; the corner keeps its size.
@@ -208,7 +208,7 @@ final class ChildModeUITests: XCTestCase {
         let app = launchHum(["-skipFirstRun"])
         openParentMode(app)
         tapToolbar(app, "settings", label: "Settings")
-        let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'To open grown-up settings'")).firstMatch
+        let picker = app.buttons.matching(NSPredicate(format: "label BEGINSWITH 'To open edit mode'")).firstMatch
         scrollTo(app, picker)
         picker.tap()
         app.buttons["Two-finger triple-tap"].firstMatch.tap()

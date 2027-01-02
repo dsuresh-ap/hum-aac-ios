@@ -84,43 +84,43 @@
         }
       }
     },
-    "%@ has no area in the photo. Your child can't tap it there. (%@)" : {
+    "%@ has no area in the photo, so it can't be tapped. (%@)" : {
       "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ hat keinen Bereich im Foto. Ihr Kind kann es dort nicht antippen. (%2$@)"
+            "value" : "%1$@ hat keinen Bereich im Foto und kann deshalb nicht angetippt werden. (%2$@)"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ no tiene una zona en la foto. Tu hijo no puede tocarla ahí. (%2$@)"
+            "value" : "%1$@ no tiene una zona en la foto, así que no se puede tocar. (%2$@)"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ n'a pas de zone dans la photo. Votre enfant ne peut pas la toucher. (%2$@)"
+            "value" : "%1$@ n'a pas de zone dans la photo, donc on ne peut pas la toucher. (%2$@)"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ non ha un'area nella foto. Il bambino non può toccarla lì. (%2$@)"
+            "value" : "%1$@ non ha un'area nella foto, quindi non si può toccare. (%2$@)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ não tem uma área na foto. A criança não consegue tocar nele ali. (%2$@)"
+            "value" : "%1$@ não tem uma área na foto, então não dá para tocar nele. (%2$@)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "%1$@ 在照片中没有区域，孩子无法在照片中点按它。（%2$@）"
+            "value" : "%1$@ 在照片中没有区域，因此无法轻点。（%2$@）"
           }
         }
       }
@@ -290,7 +290,7 @@
       }
     },
     "Change photo" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -331,7 +331,7 @@
       }
     },
     "Change photo…" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -372,7 +372,7 @@
       }
     },
     "Drag on the photo to draw around something. Tap a part to change it." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -495,7 +495,7 @@
       }
     },
     "Hum can't read that picture. Try another one." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -536,7 +536,7 @@
       }
     },
     "Hum can't read this photo" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -905,7 +905,7 @@
       }
     },
     "New photo scene" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -987,7 +987,7 @@
       }
     },
     "New photo scene…" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1027,90 +1027,90 @@
         }
       }
     },
-    "Not in the photo, so your child doesn't see them. Tap one to put it in the photo." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+    "These don't show on the board. Tap one to add it to the photo." : {
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nicht im Foto, daher sieht dein Kind sie nicht. Tippe auf ein Feld, um es ins Foto zu setzen."
+            "value" : "Diese erscheinen nicht auf der Tafel. Tippe auf eins, um es zum Foto hinzuzufügen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "No están en la foto, así que tu hijo o hija no las ve. Toca una para ponerla en la foto."
+            "value" : "Estas no aparecen en el tablero. Toca una para añadirla a la foto."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Absentes de la photo : votre enfant ne les voit pas. Touchez une case pour la placer dans la photo."
+            "value" : "Celles-ci n'apparaissent pas sur le tableau. Touchez-en une pour l'ajouter à la photo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Non sono nella foto, quindi tuo figlio o tua figlia non le vede. Toccane una per metterla nella foto."
+            "value" : "Queste non compaiono nella tabella. Toccane una per aggiungerla alla foto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Não estão na foto, então sua criança não os vê. Toque em um para colocá-lo na foto."
+            "value" : "Estes não aparecem na prancha. Toque em um para adicioná-lo à foto."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "这些卡片不在照片中，孩子看不到。轻点一张即可放入照片。"
+            "value" : "这些不会显示在沟通板上。轻点一张即可添加到照片中。"
           }
         }
       }
     },
-    "Nothing in the photo to tap yet, so your child sees these as a grid. Tap one to put it in the photo." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+    "These show as a grid. Tap one to add it to the photo." : {
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Im Foto gibt es noch nichts zum Antippen, daher sieht dein Kind diese Felder als Raster. Tippe auf eins, um es ins Foto zu setzen."
+            "value" : "Diese erscheinen als Raster. Tippe auf eins, um es zum Foto hinzuzufügen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Todavía no hay nada que tocar en la foto, así que tu hijo o hija ve estas casillas en una cuadrícula. Toca una para ponerla en la foto."
+            "value" : "Estas aparecen como cuadrícula. Toca una para añadirla a la foto."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Il n’y a encore rien à toucher dans la photo : votre enfant voit ces cases en grille. Touchez-en une pour la placer dans la photo."
+            "value" : "Celles-ci s'affichent en grille. Touchez-en une pour l'ajouter à la photo."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nella foto non c’è ancora nulla da toccare, quindi tuo figlio o tua figlia vede queste caselle in una griglia. Toccane una per metterla nella foto."
+            "value" : "Queste compaiono in una griglia. Toccane una per aggiungerla alla foto."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ainda não há nada para tocar na foto, então sua criança vê estes cartões em grade. Toque em um para colocá-lo na foto."
+            "value" : "Estes aparecem em grade. Toque em um para adicioná-lo à foto."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "照片中还没有可轻点的内容，因此孩子看到的是网格。轻点一张卡片即可放入照片。"
+            "value" : "这些会以网格显示。轻点一张即可添加到照片中。"
           }
         }
       }
     },
     "Older versions of Hum show a photo scene as a grid of tiles, without its photo." : {
-      "comment" : "Below the export buttons, when a board is a photo scene (a photo whose parts the child taps).",
+      "comment" : "Below the export buttons, when a board is a photo scene (a photo whose parts the user taps).",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1151,7 +1151,7 @@
       }
     },
     "Open browser" : {
-      "comment" : "Button that opens the parent's web browser at a picture search.",
+      "comment" : "Button that opens the user's web browser at a picture search.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1479,7 +1479,7 @@
       }
     },
     "Search Google Images…" : {
-      "comment" : "Opens the parent's web browser at Google Images. Google Images is a product name.",
+      "comment" : "Opens the user's web browser at Google Images. Google Images is a product name.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -1520,7 +1520,7 @@
       }
     },
     "Shape" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1602,7 +1602,7 @@
       }
     },
     "Show outlines and labels" : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1684,7 +1684,7 @@
       }
     },
     "The parts keep their places. Check that they still fit the new photo." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1765,49 +1765,49 @@
         }
       }
     },
-    "This part is small on your child's screen. Make it bigger, so it's easy to tap." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+    "This part is small on the screen. Make it bigger, so it's easy to tap." : {
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dieser Bereich ist auf dem Bildschirm deines Kindes klein. Mach ihn größer, damit er leicht zu treffen ist."
+            "value" : "Dieser Bereich ist auf dem Bildschirm klein. Mach ihn größer, damit er leicht anzutippen ist."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta zona es pequeña en la pantalla de tu hijo o hija. Hazla más grande para que sea fácil tocarla."
+            "value" : "Esta zona es pequeña en la pantalla. Hazla más grande para que sea fácil de tocar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cette zone est petite sur l’écran de votre enfant. Agrandissez-la pour qu’elle soit facile à toucher."
+            "value" : "Cette zone est petite à l'écran. Agrandissez-la pour qu'elle soit facile à toucher."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Quest’area è piccola sullo schermo di tuo figlio o tua figlia. Ingrandiscila, così è facile da toccare."
+            "value" : "Quest'area è piccola sullo schermo. Ingrandiscila, così è facile da toccare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Esta área é pequena na tela da sua criança. Aumente-a para que seja fácil tocar nela."
+            "value" : "Esta área fica pequena na tela. Aumente-a para que seja fácil de tocar."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "这个区域在孩子的屏幕上较小。请放大它，方便轻点。"
+            "value" : "这个区域在屏幕上很小。把它放大，方便轻点。"
           }
         }
       }
     },
     "This photo already has as many parts as Hum can keep." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -1847,43 +1847,43 @@
         }
       }
     },
-    "Use a photo of a place your child knows, like the playground or your kitchen. Next, you draw around the things your child can tap." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+    "Use a photo of a familiar place. Next, draw around the things to tap." : {
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Nimm ein Foto von einem Ort, den dein Kind kennt, zum Beispiel vom Spielplatz oder von eurer Küche. Danach umrahmst du die Dinge, die dein Kind antippen kann."
+            "value" : "Nimm ein Foto von einem vertrauten Ort. Umrande danach die Dinge zum Antippen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa una foto de un lugar que tu hijo o hija conozca, como el parque o la cocina. Después, rodea las cosas que podrá tocar."
+            "value" : "Usa una foto de un lugar conocido. Después, dibuja alrededor de las cosas que se pueden tocar."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Utilisez une photo d’un lieu que votre enfant connaît, comme l’aire de jeux ou votre cuisine. Ensuite, vous entourez les choses qu’il peut toucher."
+            "value" : "Utilisez une photo d'un lieu familier. Ensuite, entourez les choses à toucher."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Usa una foto di un luogo che tuo figlio o tua figlia conosce, come il parco giochi o la cucina. Poi disegni intorno alle cose che può toccare."
+            "value" : "Usa una foto di un luogo familiare. Poi disegna intorno alle cose da toccare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Use uma foto de um lugar que sua criança conhece, como o parquinho ou a cozinha. Depois, você contorna as coisas que ela pode tocar."
+            "value" : "Use uma foto de um lugar conhecido. Depois, desenhe em volta das coisas para tocar."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "使用孩子熟悉的地方的照片，例如游乐场或厨房。接下来，圈出孩子可以轻点的东西。"
+            "value" : "使用熟悉地点的照片。然后圈出可以轻点的东西。"
           }
         }
       }
@@ -2936,53 +2936,6 @@
           "stringUnit" : {
             "state" : "needs_review",
             "value" : "%@ 会打开一块不在此文件中的沟通板。它仍会说话；那块沟通板加入后就会打开它。"
-          }
-        }
-      }
-    },
-    "%@ says “%@”. Hum leaves out phrases that praise, reward or give instructions, because tiles are your child's own voice." : {
-      "comment" : "A problem found in a Hum file. The first value is the board or tile it is about (like Tile “snack”). Words in “ ” such as “spokenText” are names from the file: keep them as they are.",
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "%1$@ says “%2$@”. Hum leaves out phrases that praise, reward or give instructions, because tiles are your child's own voice."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dice «%2$@». Hum no incluye frases de elogio, premio ni órdenes, porque las casillas son la propia voz de tu hijo o hija."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dit « %2$@ ». Hum écarte les phrases de félicitation, de récompense et de consigne, car les cases sont la propre voix de votre enfant."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ sagt „%2$@“. Hum lässt Lob, Belohnungs- und Anweisungssätze weg, denn die Felder sind die eigene Stimme deines Kindes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ diz “%2$@”. O Hum deixa de fora frases de elogio, recompensa e ordens, porque os cartões são a própria voz da sua criança."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ dice «%2$@». Hum non include frasi di lode, premio o istruzione, perché le caselle sono la voce di tuo figlio o tua figlia."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "%1$@ 说的是“%2$@”。Hum 不收录表扬、奖励和指令类的话，因为卡片是孩子自己的声音。"
           }
         }
       }
@@ -5027,7 +4980,7 @@
         }
       }
     },
-    "%lld rows fit on the screen. Your child scrolls to reach the rest." : {
+    "%lld rows fit on the screen. Scroll to reach the rest." : {
       "comment" : "A sentence that describes the number of rows that fit on the screen and the number of rows that are visible.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
@@ -5037,13 +4990,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld row fits on the screen. Your child scrolls to reach the rest."
+                  "value" : "%lld row fits on the screen. Scroll to reach the rest."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld rows fit on the screen. Your child scrolls to reach the rest."
+                  "value" : "%lld rows fit on the screen. Scroll to reach the rest."
                 }
               }
             }
@@ -5529,8 +5482,8 @@
         }
       }
     },
-    "%lld tiles move. The order stays the same: left to right, then top to bottom. Your child may need time to find them again." : {
-      "comment" : "A message that explains that the tiles have moved, and that the child may need time to find them again.",
+    "%lld tiles move, but the order stays the same. It may take time to find them again." : {
+      "comment" : "A message that explains that the tiles have moved, and that the user may need time to find them again.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "en" : {
@@ -5539,13 +5492,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld tile moves. The order stays the same: left to right, then top to bottom. Your child may need time to find it again."
+                  "value" : "%lld tile moves, but the order stays the same. It may take time to find it again."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "translated",
-                  "value" : "%lld tiles move. The order stays the same: left to right, then top to bottom. Your child may need time to find them again."
+                  "value" : "%lld tiles move, but the order stays the same. It may take time to find them again."
                 }
               }
             }
@@ -5557,13 +5510,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld casilla se mueve para que todas conserven su lugar en el orden (de izquierda a derecha, de arriba abajo). Puede que tu hijo o hija necesite tiempo para encontrarla de nuevo."
+                  "value" : "%lld casilla se mueve, pero el orden no cambia. Puede que haga falta tiempo para encontrarla de nuevo."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld casillas se mueven para que todas conserven su lugar en el orden (de izquierda a derecha, de arriba abajo). Puede que tu hijo o hija necesite tiempo para encontrarlas de nuevo."
+                  "value" : "%lld casillas se mueven, pero el orden no cambia. Puede que haga falta tiempo para encontrarlas de nuevo."
                 }
               }
             }
@@ -5575,13 +5528,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld case se déplace pour que chaque case garde sa place dans l'ordre (de gauche à droite, de haut en bas). Votre enfant aura peut-être besoin de temps pour la retrouver."
+                  "value" : "%lld case se déplace, mais l'ordre reste le même. Il faudra peut-être du temps pour la retrouver."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cases se déplacent pour que chaque case garde sa place dans l'ordre (de gauche à droite, de haut en bas). Votre enfant aura peut-être besoin de temps pour les retrouver."
+                  "value" : "%lld cases se déplacent, mais l'ordre reste le même. Il faudra peut-être du temps pour les retrouver."
                 }
               }
             }
@@ -5593,13 +5546,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Feld verschiebt sich, damit jedes Feld seinen Platz in der Reihenfolge behält (von links nach rechts, von oben nach unten). Dein Kind braucht vielleicht Zeit, um es wiederzufinden."
+                  "value" : "%lld Feld verschiebt sich, aber die Reihenfolge bleibt gleich. Es kann dauern, es wiederzufinden."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld Felder verschieben sich, damit jedes Feld seinen Platz in der Reihenfolge behält (von links nach rechts, von oben nach unten). Dein Kind braucht vielleicht Zeit, um sie wiederzufinden."
+                  "value" : "%lld Felder verschieben sich, aber die Reihenfolge bleibt gleich. Es kann dauern, sie wiederzufinden."
                 }
               }
             }
@@ -5611,13 +5564,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cartão muda de lugar para que todos mantenham seu lugar na ordem (da esquerda para a direita, de cima para baixo). Sua criança pode precisar de tempo para encontrá-lo de novo."
+                  "value" : "%lld cartão muda de lugar, mas a ordem continua a mesma. Pode levar um tempo para encontrá-lo de novo."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld cartões mudam de lugar para que todos mantenham seu lugar na ordem (da esquerda para a direita, de cima para baixo). Sua criança pode precisar de tempo para encontrá-los de novo."
+                  "value" : "%lld cartões mudam de lugar, mas a ordem continua a mesma. Pode levar um tempo para encontrá-los de novo."
                 }
               }
             }
@@ -5629,13 +5582,13 @@
               "one" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld casella si sposta perché ogni casella mantenga il suo posto nell'ordine (da sinistra a destra, dall'alto in basso). Tuo figlio o tua figlia potrebbe aver bisogno di tempo per ritrovarla."
+                  "value" : "%lld casella si sposta, ma l'ordine resta lo stesso. Può volerci tempo per ritrovarla."
                 }
               },
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld caselle si spostano perché ogni casella mantenga il suo posto nell'ordine (da sinistra a destra, dall'alto in basso). Tuo figlio o tua figlia potrebbe aver bisogno di tempo per ritrovarle."
+                  "value" : "%lld caselle si spostano, ma l'ordine resta lo stesso. Può volerci tempo per ritrovarle."
                 }
               }
             }
@@ -5647,7 +5600,7 @@
               "other" : {
                 "stringUnit" : {
                   "state" : "needs_review",
-                  "value" : "%lld 张卡片会移动，让每张卡片保持原来的顺序（从左到右，从上到下）。孩子可能需要一些时间重新找到它们。"
+                  "value" : "%lld 张卡片会移动，但顺序不变。可能需要一些时间重新找到它们。"
                 }
               }
             }
@@ -6247,43 +6200,43 @@
         }
       }
     },
-    "12 whole phrases like “Let's go!”, “All done” and “Too loud”, and folders for going out, bath time and bedtime. Every tile has a picture; swap in your own photos any time." : {
+    "12 ready-made tiles, plus folders for going out, bath time and bedtime." : {
       "comment" : "Starter board card in first-run setup. The quoted phrases are tiles on the starter board: use the same words as starter.<language>.hum (see docs/LOCALIZATION.md).",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 frases completas en inglés, como “Let's go!”, “All done” y “Too loud”, y carpetas para salir, la hora del baño y la hora de dormir. Cada casilla tiene un dibujo; cámbialo por tus propias fotos cuando quieras."
+            "value" : "12 casillas listas para usar, en inglés, y carpetas para salir, la hora del baño y la hora de dormir."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 phrases entières en anglais, comme « Let's go! », « All done » et « Too loud », et des dossiers pour sortir, le bain et le coucher. Chaque case a une image ; remplacez-la par vos propres photos quand vous voulez."
+            "value" : "12 cases prêtes à l'emploi, en anglais, et des dossiers pour sortir, le bain et le coucher."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 ganze Sätze auf Englisch, wie „Let's go!“, „All done“ und „Too loud“, und Ordner fürs Rausgehen, Baden und Schlafengehen. Jedes Feld hat ein Bild; ersetze es jederzeit durch eigene Fotos."
+            "value" : "12 fertige Felder auf Englisch und Ordner fürs Rausgehen, Baden und Schlafengehen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 frases inteiras em inglês, como “Let's go!”, “All done” e “Too loud”, e pastas para sair de casa, hora do banho e hora de dormir. Cada cartão tem uma figura; troque por suas próprias fotos quando quiser."
+            "value" : "12 cartões prontos, em inglês, e pastas para sair de casa, hora do banho e hora de dormir."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 frasi intere in inglese, come “Let's go!”, “All done” e “Too loud”, e cartelle per uscire, il bagnetto e la nanna. Ogni casella ha un'immagine; sostituiscila con le tue foto quando vuoi."
+            "value" : "12 caselle già pronte, in inglese, e cartelle per uscire, il bagnetto e la nanna."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "12 个完整的英文短语，比如“Let's go!”“All done”和“Too loud”，还有出门、洗澡和睡觉的文件夹。每张卡片都有图片，随时可以换成你自己的照片。"
+            "value" : "12 张现成的英文卡片，还有出门、洗澡和睡觉的文件夹。"
           }
         }
       }
@@ -6330,139 +6283,139 @@
         }
       }
     },
-    "A 3 × 4 board with 12 whole phrases, like “Let's go!”, “All done” and “Too loud”, and folders for going out, bath time and bedtime. Every tile has a picture; swap in your own photos any time. New folders use the size you picked: %lld × %lld." : {
+    "A 3 × 4 board with 12 tiles, plus folders for going out, bath time and bedtime. New folders are %lld × %lld." : {
       "comment" : "Starter board card in first-run setup. The quoted phrases are tiles on the starter board: use the same words as starter.<language>.hum (see docs/LOCALIZATION.md).",
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "translated",
-            "value" : "A 3 × 4 board with 12 whole phrases, like “Let's go!”, “All done” and “Too loud”, and folders for going out, bath time and bedtime. Every tile has a picture; swap in your own photos any time. New folders use the size you picked: %1$lld × %2$lld."
+            "value" : "A 3 × 4 board with 12 tiles, plus folders for going out, bath time and bedtime. New folders are %1$lld × %2$lld."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un tablero de 3 × 4 con 12 frases completas en inglés, como “Let's go!”, “All done” y “Too loud”, y carpetas para salir, la hora del baño y la hora de dormir. Cada casilla tiene un dibujo; cámbialo por tus propias fotos cuando quieras. Las carpetas nuevas usan tu tamaño de %1$lld × %2$lld."
+            "value" : "Un tablero de 3 × 4 con 12 casillas en inglés, y carpetas para salir, la hora del baño y la hora de dormir. Las carpetas nuevas son de %1$lld × %2$lld."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un tableau de 3 × 4 avec 12 phrases entières en anglais, comme « Let's go! », « All done » et « Too loud », et des dossiers pour sortir, le bain et le coucher. Chaque case a une image ; remplacez-la par vos propres photos quand vous voulez. Les nouveaux dossiers utilisent votre taille de %1$lld × %2$lld."
+            "value" : "Un tableau de 3 × 4 avec 12 cases en anglais, et des dossiers pour sortir, le bain et le coucher. Les nouveaux dossiers sont en %1$lld × %2$lld."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Eine 3 × 4-Tafel mit 12 ganzen Sätzen auf Englisch, wie „Let's go!“, „All done“ und „Too loud“, und Ordnern fürs Rausgehen, Baden und Schlafengehen. Jedes Feld hat ein Bild; ersetze es jederzeit durch eigene Fotos. Neue Ordner nutzen deine Größe %1$lld × %2$lld."
+            "value" : "Eine 3 × 4-Tafel mit 12 Feldern auf Englisch und Ordnern fürs Rausgehen, Baden und Schlafengehen. Neue Ordner haben %1$lld × %2$lld."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Uma prancha de 3 × 4 com 12 frases inteiras em inglês, como “Let's go!”, “All done” e “Too loud”, e pastas para sair de casa, hora do banho e hora de dormir. Cada cartão tem uma figura; troque por suas próprias fotos quando quiser. As pastas novas usam o seu tamanho de %1$lld × %2$lld."
+            "value" : "Uma prancha de 3 × 4 com 12 cartões em inglês, e pastas para sair de casa, hora do banho e hora de dormir. As pastas novas são de %1$lld × %2$lld."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una tabella 3 × 4 con 12 frasi intere in inglese, come “Let's go!”, “All done” e “Too loud”, e cartelle per uscire, il bagnetto e la nanna. Ogni casella ha un'immagine; sostituiscila con le tue foto quando vuoi. Le nuove cartelle usano la tua dimensione %1$lld × %2$lld."
+            "value" : "Una tabella 3 × 4 con 12 caselle in inglese, e cartelle per uscire, il bagnetto e la nanna. Le nuove cartelle sono %1$lld × %2$lld."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "一块 3 × 4 的沟通板，含 12 个完整的英文短语，比如“Let's go!”“All done”和“Too loud”，还有出门、洗澡和睡觉的文件夹。每张卡片都有图片，随时可以换成你自己的照片。新文件夹会使用你选的 %1$lld × %2$lld 大小。"
+            "value" : "一块 3 × 4 的沟通板，有 12 张英文卡片，还有出门、洗澡和睡觉的文件夹。新文件夹为 %1$lld × %2$lld。"
           }
         }
       }
     },
-    "A Hum file from another device, or boards someone made for your child." : {
+    "A Hum file from another device, or boards someone made for you." : {
       "comment" : "A description of how to import a Hum file.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un archivo de Hum de otro dispositivo, o tableros que alguien hizo para tu hijo o hija."
+            "state" : "needs_review",
+            "value" : "Un archivo de Hum de otro dispositivo, o tableros que alguien hizo para ti."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un fichier Hum venant d'un autre appareil, ou des tableaux que quelqu'un a créés pour votre enfant."
+            "state" : "needs_review",
+            "value" : "Un fichier Hum venant d'un autre appareil, ou des tableaux que quelqu'un a créés pour vous."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Hum-Datei von einem anderen Gerät oder Tafeln, die jemand für dein Kind gemacht hat."
+            "state" : "needs_review",
+            "value" : "Eine Hum-Datei von einem anderen Gerät oder Tafeln, die jemand für dich gemacht hat."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um arquivo do Hum de outro dispositivo, ou pranchas que alguém fez para sua criança."
+            "state" : "needs_review",
+            "value" : "Um arquivo do Hum de outro dispositivo, ou pranchas que alguém fez para você."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un file di Hum da un altro dispositivo, o tabelle che qualcuno ha preparato per tuo figlio o tua figlia."
+            "state" : "needs_review",
+            "value" : "Un file di Hum da un altro dispositivo, o tabelle che qualcuno ha preparato per te."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "来自另一台设备的 Hum 文件，或别人为孩子做的沟通板。"
+            "state" : "needs_review",
+            "value" : "来自另一台设备的 Hum 文件，或别人为你做的沟通板。"
           }
         }
       }
     },
-    "A blank %lld × %lld board to fill with your child's own phrases." : {
+    "A blank %lld × %lld board for your own words and phrases." : {
       "comment" : "A description of an empty board.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "en" : {
           "stringUnit" : {
             "state" : "new",
-            "value" : "A blank %1$lld × %2$lld board to fill with your child's own phrases."
+            "value" : "A blank %1$lld × %2$lld board for your own words and phrases."
           }
         },
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un tablero vacío de %1$lld × %2$lld para llenar con las propias frases de tu hijo o hija."
+            "state" : "needs_review",
+            "value" : "Un tablero vacío de %1$lld × %2$lld para tus propias palabras y frases."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un tableau vide de %1$lld × %2$lld à remplir avec les propres phrases de votre enfant."
+            "state" : "needs_review",
+            "value" : "Un tableau vide de %1$lld × %2$lld pour vos propres mots et phrases."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine leere %1$lld × %2$lld-Tafel, die du mit den eigenen Sätzen deines Kindes füllst."
+            "state" : "needs_review",
+            "value" : "Eine leere %1$lld × %2$lld-Tafel für deine eigenen Wörter und Sätze."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma prancha vazia de %1$lld × %2$lld para preencher com as próprias frases da sua criança."
+            "state" : "needs_review",
+            "value" : "Uma prancha vazia de %1$lld × %2$lld para suas próprias palavras e frases."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una tabella vuota %1$lld × %2$lld da riempire con le frasi di tuo figlio o tua figlia."
+            "state" : "needs_review",
+            "value" : "Una tabella vuota %1$lld × %2$lld per le tue parole e frasi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "一块空白的 %1$lld × %2$lld 沟通板，用孩子自己的短语来填满。"
+            "state" : "needs_review",
+            "value" : "一块空白的 %1$lld × %2$lld 沟通板，放你自己的词语和短语。"
           }
         }
       }
@@ -6510,7 +6463,7 @@
       }
     },
     "A device wants to send you boards. On that device, type this code:" : {
-      "comment" : "Receiving screen: a device connected; the parent types this code on the sending device.",
+      "comment" : "Receiving screen: a device connected; the user types this code on the sending device.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -6591,86 +6544,86 @@
         }
       }
     },
-    "A folder tile opens another page of tiles, like “Food” or “Outside”. Your child comes back with the Back or Home button." : {
+    "A folder tile opens another page of tiles, like “Food” or “Outside”. Use the Back or Home button to return." : {
       "comment" : "A description of how a folder tile works.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una casilla de carpeta abre otra página de casillas, como «Comida» o «Afuera». Tu hijo o hija vuelve con el botón Atrás o Inicio."
+            "state" : "needs_review",
+            "value" : "Una casilla de carpeta abre otra página de casillas, como «Comida» o «Afuera». Usa el botón Atrás o Inicio para volver."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une case dossier ouvre une autre page de cases, comme « Manger » ou « Dehors ». Votre enfant revient avec le bouton Retour ou Accueil."
+            "state" : "needs_review",
+            "value" : "Une case dossier ouvre une autre page de cases, comme « Manger » ou « Dehors ». Utilisez le bouton Retour ou Accueil pour revenir."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Ordnerfeld öffnet eine weitere Seite mit Feldern, wie „Essen“ oder „Draußen“. Dein Kind kommt mit der Zurück- oder Starttaste zurück."
+            "state" : "needs_review",
+            "value" : "Ein Ordnerfeld öffnet eine weitere Seite mit Feldern, wie „Essen“ oder „Draußen“. Mit der Zurück- oder Starttaste geht es zurück."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um cartão de pasta abre outra página de cartões, como “Comida” ou “Lá fora”. Sua criança volta com o botão Voltar ou Início."
+            "state" : "needs_review",
+            "value" : "Um cartão de pasta abre outra página de cartões, como “Comida” ou “Lá fora”. Use o botão Voltar ou Início para retornar."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una casella cartella apre un'altra pagina di caselle, come «Cibo» o «Fuori». Tuo figlio o tua figlia torna indietro con il pulsante Indietro o Home."
+            "state" : "needs_review",
+            "value" : "Una casella cartella apre un'altra pagina di caselle, come «Cibo» o «Fuori». Usa il pulsante Indietro o Home per tornare."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "文件夹卡片会打开另一页卡片，比如“吃的”或“外面”。孩子可以用返回或主页按钮回来。"
+            "state" : "needs_review",
+            "value" : "文件夹卡片会打开另一页卡片，比如“吃的”或“外面”。用“返回”或“主页”按钮即可回来。"
           }
         }
       }
     },
-    "A grown-up can add one in grown-up settings." : {
+    "Add one in edit mode." : {
       "comment" : "A description of the action to add a board.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una persona adulta puede añadir uno en los ajustes para adultos."
+            "state" : "needs_review",
+            "value" : "Añade una en el modo de edición."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un adulte peut en ajouter un dans les réglages pour adultes."
+            "state" : "needs_review",
+            "value" : "Ajoutez-en une en mode modification."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Erwachsener kann in den Einstellungen für Erwachsene eine hinzufügen."
+            "state" : "needs_review",
+            "value" : "Füge im Bearbeitungsmodus eins hinzu."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Um adulto pode adicionar uma nos ajustes para adultos."
+            "state" : "needs_review",
+            "value" : "Adicione um no modo de edição."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Un adulto può aggiungerne una nelle impostazioni per adulti."
+            "state" : "needs_review",
+            "value" : "Aggiungine una in modalità modifica."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "大人可以在家长设置中添加。"
+            "state" : "needs_review",
+            "value" : "请在编辑模式中添加。"
           }
         }
       }
@@ -6760,7 +6713,7 @@
       }
     },
     "A small row above the tiles shows what was said last, so you can catch up if you missed it. Tapping a phrase there says it again." : {
-      "comment" : "A description of the text that appears in the \"Show the history box on the child's screen\" toggle.",
+      "comment" : "A description of the text that appears in the \"Show the history box on the board\" toggle.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -6801,44 +6754,44 @@
         }
       }
     },
-    "A voice for your child in whole phrases, the way they learn language." : {
+    "A voice for anyone who uses AAC." : {
       "comment" : "A description of Hum.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una voz para tu hijo o hija con frases completas, como aprende el lenguaje."
+            "state" : "needs_review",
+            "value" : "Una voz para cualquier persona que use CAA."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une voix pour votre enfant, en phrases entières, comme il ou elle apprend le langage."
+            "state" : "needs_review",
+            "value" : "Une voix pour toute personne qui utilise la CAA."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Eine Stimme für dein Kind in ganzen Sätzen, so wie es Sprache lernt."
+            "state" : "needs_review",
+            "value" : "Eine Stimme für alle, die UK nutzen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma voz para sua criança em frases inteiras, do jeito que ela aprende a linguagem."
+            "state" : "needs_review",
+            "value" : "Uma voz para qualquer pessoa que usa CAA."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una voce per tuo figlio o tua figlia, con frasi intere, come impara il linguaggio."
+            "state" : "needs_review",
+            "value" : "Una voce per chiunque usi la CAA."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "用完整短语为孩子发声，贴合孩子学习语言的方式。"
+            "state" : "needs_review",
+            "value" : "为所有使用 AAC 的人提供声音。"
           }
         }
       }
@@ -7519,44 +7472,44 @@
         }
       }
     },
-    "Add a tile, a folder, or many phrases at once" : {
+    "Add a tile, a folder, or many tiles at once" : {
       "comment" : "A menu item that lets the user add a tile, a folder, or many phrases at once.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Añade una casilla, una carpeta o muchas frases a la vez"
+            "state" : "needs_review",
+            "value" : "Añade una casilla, una carpeta o muchas casillas a la vez"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajoutez une case, un dossier ou plusieurs phrases à la fois"
+            "state" : "needs_review",
+            "value" : "Ajouter une case, un dossier ou plusieurs cases à la fois"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Feld, einen Ordner oder viele Sätze auf einmal hinzufügen"
+            "state" : "needs_review",
+            "value" : "Ein Feld, einen Ordner oder viele Felder auf einmal hinzufügen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Adicione um cartão, uma pasta ou muitas frases de uma vez"
+            "state" : "needs_review",
+            "value" : "Adicione um cartão, uma pasta ou vários cartões de uma vez"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Aggiungi una casella, una cartella o tante frasi insieme"
+            "state" : "needs_review",
+            "value" : "Aggiungi una casella, una cartella o tante caselle insieme"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "添加卡片、文件夹，或一次添加多个短语"
+            "state" : "needs_review",
+            "value" : "添加一张卡片、一个文件夹，或一次添加多张卡片"
           }
         }
       }
@@ -8165,43 +8118,43 @@
         }
       }
     },
-    "Adds a camera button at the top of your child's board. Your child points the camera at something, and Hum shows up to three words for it. A word speaks only when your child taps it. Hum makes its guesses on this device, and they can be wrong. Pictures aren't kept." : {
+    "Take a picture, and Hum offers up to three words to tap. It works on this device and can be wrong. Pictures aren't kept." : {
       "comment" : "Settings: explains the “What's this?” camera.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Añade un botón de cámara arriba en el tablero de tu hijo. Tu hijo apunta a algo y Hum muestra hasta tres palabras. Una palabra solo suena cuando tu hijo la toca. Las suposiciones se hacen en este dispositivo y pueden fallar. Las fotos no se guardan."
+            "value" : "Haz una foto y Hum ofrece hasta tres palabras para tocar. Funciona en este dispositivo y puede equivocarse. Las fotos no se guardan."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ajoute un bouton appareil photo en haut du tableau de votre enfant. Votre enfant le pointe vers quelque chose et Hum affiche jusqu'à trois mots. Un mot n'est dit que quand votre enfant le touche. Les suppositions sont faites sur cet appareil et peuvent être fausses. Les photos ne sont pas gardées."
+            "value" : "Prenez une photo, et Hum propose jusqu'à trois mots à toucher. Tout se passe sur cet appareil, et Hum peut se tromper. Les photos ne sont pas conservées."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Fügt oben auf der Tafel deines Kindes einen Kamera-Knopf hinzu. Dein Kind richtet die Kamera auf etwas, und Hum zeigt bis zu drei Wörter dafür. Ein Wort wird nur gesagt, wenn dein Kind darauf tippt. Die Vermutungen entstehen auf diesem Gerät und können falsch sein. Fotos werden nicht gespeichert."
+            "value" : "Mach ein Foto, und Hum bietet bis zu drei Wörter zum Antippen an. Das läuft auf diesem Gerät und kann falsch sein. Fotos werden nicht gespeichert."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Adiciona um botão de câmera no alto da prancha do seu filho. Seu filho aponta para algo e o Hum mostra até três palavras. Uma palavra só é falada quando seu filho toca nela. Os palpites são feitos neste dispositivo e podem errar. As fotos não são guardadas."
+            "value" : "Tire uma foto, e o Hum oferece até três palavras para tocar. Funciona neste dispositivo e pode errar. As fotos não são guardadas."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Aggiunge un pulsante fotocamera in alto sulla tabella di tuo figlio. Tuo figlio la punta verso qualcosa e Hum mostra fino a tre parole. Una parola viene detta solo quando tuo figlio la tocca. Le ipotesi sono fatte su questo dispositivo e possono essere sbagliate. Le foto non vengono conservate."
+            "value" : "Scatta una foto e Hum propone fino a tre parole da toccare. Funziona su questo dispositivo e può sbagliare. Le foto non vengono conservate."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "在孩子的沟通板顶部加一个相机按钮。孩子把相机对准某样东西，Hum 会显示最多三个词。只有孩子点了某个词，它才会被说出来。这些猜测在这台设备上完成，可能会猜错。照片不会被保存。"
+            "value" : "拍一张照片，Hum 会给出最多三个可轻点的词。识别在本设备上完成，可能会出错。照片不会保留。"
           }
         }
       }
@@ -10607,7 +10560,7 @@
       }
     },
     "Clear the sentence" : {
-      "comment" : "VoiceOver label: empties the sentence strip on the child's screen.",
+      "comment" : "VoiceOver label: empties the sentence strip on the board.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -10732,7 +10685,7 @@
       }
     },
     "Code" : {
-      "comment" : "Placeholder of the field where the parent types the six-digit code.",
+      "comment" : "Placeholder of the field where the user types the six-digit code.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -11063,7 +11016,7 @@
       }
     },
     "Custom" : {
-      "comment" : "A voice style: the parent's own speed and pitch.",
+      "comment" : "A voice style: the user's own speed and pitch.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -11684,86 +11637,86 @@
         }
       }
     },
-    "Describe what your child needs, or paste phrases they say. Hum suggests tiles for you to preview. This stays off until you turn it on." : {
+    "Describe what you need, or paste words or phrases, to get tile ideas. Off until you turn it on." : {
       "comment" : "A description of the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Describe lo que necesita tu hijo o hija, o pega frases que dice, y recibe casillas sugeridas para revisar. Está desactivado hasta que lo actives."
+            "value" : "Describe lo que necesitas, o pega palabras o frases, para obtener ideas de casillas. Está desactivado hasta que lo actives."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Décrivez les besoins de votre enfant, ou collez des phrases qu'il ou elle dit, et recevez des suggestions de cases à vérifier. Désactivé tant que vous ne l'activez pas."
+            "value" : "Décrivez ce qu'il vous faut, ou collez des mots ou des phrases, pour obtenir des idées de cases. Désactivé tant que vous ne l'activez pas."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Beschreibe, was dein Kind braucht, oder füge Sätze ein, die es sagt, und erhalte Vorschläge für Felder zur Vorschau. Aus, bis du es einschaltest."
+            "value" : "Beschreibe, was du brauchst, oder füge Wörter oder Sätze ein, um Ideen für Felder zu bekommen. Aus, bis du es einschaltest."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Descreva o que sua criança precisa, ou cole frases que ela diz, e receba sugestões de cartões para conferir. Fica desligado até você ligar."
+            "value" : "Descreva o que você precisa, ou cole palavras ou frases, para receber ideias de cartões. Fica desligado até você ligar."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Descrivi di cosa ha bisogno tuo figlio o tua figlia, o incolla frasi che dice, e ricevi caselle suggerite da controllare. È spento finché non lo attivi."
+            "value" : "Descrivi cosa ti serve, o incolla parole o frasi, per avere idee per le caselle. È disattivato finché non lo attivi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "描述孩子的需要，或粘贴孩子常说的短语，获取建议的卡片并预览。在你打开之前一直是关闭的。"
+            "value" : "描述你需要什么，或粘贴词语或短语，即可获取卡片灵感。在你打开之前，此功能保持关闭。"
           }
         }
       }
     },
-    "Describe your child" : {
-      "comment" : "Label for the \"Describe your child\" section in the AI helper.",
+    "Describe what you need" : {
+      "comment" : "Label for the \"Describe what you need\" section in the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Describe a tu hijo o hija"
+            "state" : "needs_review",
+            "value" : "Describe lo que necesitas"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Décrire votre enfant"
+            "state" : "needs_review",
+            "value" : "Décrivez ce qu'il vous faut"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Kind beschreiben"
+            "state" : "needs_review",
+            "value" : "Beschreibe, was du brauchst"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descrever sua criança"
+            "state" : "needs_review",
+            "value" : "Descreva o que você precisa"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Descrivi tuo figlio o tua figlia"
+            "state" : "needs_review",
+            "value" : "Descrivi cosa ti serve"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "描述孩子"
+            "state" : "needs_review",
+            "value" : "描述你需要什么"
           }
         }
       }
@@ -12270,44 +12223,44 @@
         }
       }
     },
-    "Each line becomes one tile with the full phrase. Don't need suggestions? Use Add → Paste phrases instead." : {
+    "Each line becomes a tile. Don't need suggestions? Use Add → Paste phrases instead." : {
       "comment" : "A description of the second step of the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada línea se convierte en una casilla, completa. ¿No necesitas sugerencias? Usa Añadir → Pegar frases."
+            "value" : "Cada línea se convierte en una casilla. ¿No necesitas sugerencias? Usa Añadir → Pegar frases."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Chaque ligne devient une case, entière. Pas besoin de suggestions ? Utilisez Ajouter → Coller des phrases."
+            "value" : "Chaque ligne devient une case. Pas besoin de suggestions ? Utilisez Ajouter → Coller des phrases."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Jede Zeile wird ein Feld, als Ganzes. Keine Vorschläge nötig? Nimm Hinzufügen → Sätze einfügen."
+            "value" : "Jede Zeile wird ein Feld. Keine Vorschläge nötig? Nimm Hinzufügen → Sätze einfügen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Cada linha vira um cartão, inteira. Não precisa de sugestões? Use Adicionar → Colar frases."
+            "value" : "Cada linha vira um cartão. Não precisa de sugestões? Use Adicionar → Colar frases."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ogni riga diventa una casella, intera. Non ti servono suggerimenti? Usa Aggiungi → Incolla frasi."
+            "value" : "Ogni riga diventa una casella. Non ti servono suggerimenti? Usa Aggiungi → Incolla frasi."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "每一行会成为一张完整的卡片。不需要建议？请使用“添加”→“粘贴短语”。"
+            "value" : "每一行会成为一张卡片。不需要建议？请使用“添加”→“粘贴短语”。"
           }
         }
       }
@@ -12855,44 +12808,44 @@
         }
       }
     },
-    "Faded rows are below the screen. Your child scrolls down to reach them." : {
+    "Scroll down to reach the faded rows." : {
       "comment" : "A description of the rows that are below the screen.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Las filas atenuadas están debajo de la pantalla. Tu hijo o hija se desplaza hacia abajo para llegar a ellas."
+            "state" : "needs_review",
+            "value" : "Desplázate hacia abajo para llegar a las filas atenuadas."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Les lignes estompées sont sous l'écran. Votre enfant fait défiler vers le bas pour les atteindre."
+            "state" : "needs_review",
+            "value" : "Faites défiler vers le bas pour atteindre les lignes estompées."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blasse Zeilen liegen unterhalb des Bildschirms. Dein Kind scrollt nach unten, um sie zu erreichen."
+            "state" : "needs_review",
+            "value" : "Scrolle nach unten, um die blassen Zeilen zu erreichen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "As linhas apagadas ficam abaixo da tela. Sua criança rola para baixo para chegar até elas."
+            "state" : "needs_review",
+            "value" : "Role para baixo para chegar às linhas apagadas."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Le righe sbiadite sono sotto lo schermo. Tuo figlio o tua figlia scorre verso il basso per raggiungerle."
+            "state" : "needs_review",
+            "value" : "Scorri verso il basso per raggiungere le righe sbiadite."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "淡色的行在屏幕下方。孩子向下滚动就能看到。"
+            "state" : "needs_review",
+            "value" : "向下滚动即可看到淡色的行。"
           }
         }
       }
@@ -12981,7 +12934,7 @@
       }
     },
     "Find" : {
-      "comment" : "Title of the child's word finder.",
+      "comment" : "Title of the word finder.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -13600,44 +13553,44 @@
         }
       }
     },
-    "For example, my child loves trains and says “all aboard!” when they want to go." : {
+    "e.g. Tiles for a train trip, like “all aboard!” and “window seat”" : {
       "comment" : "A placeholder text for the \"What would you like to do?\" field.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "p. ej., A mi peque le encantan los trenes y dice «¡todos a bordo!» cuando se quiere ir."
+            "value" : "p. ej., casillas para un viaje en tren, como «¡todos a bordo!» y «asiento de ventanilla»"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "par ex. Mon enfant adore les trains et dit « Tout le monde à bord ! » quand il ou elle veut partir."
+            "value" : "p. ex. des cases pour un voyage en train, comme « en voiture ! » et « place côté fenêtre »"
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "z. B. Mein Kind liebt Züge und sagt „Alle einsteigen!“, wenn es losgehen will."
+            "value" : "z. B. Felder für eine Zugfahrt, wie „Alle einsteigen!“ und „Fensterplatz“"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "por ex. Minha criança adora trens e diz “todos a bordo!” quando quer ir embora."
+            "value" : "ex.: cartões para uma viagem de trem, como “todos a bordo!” e “lugar na janela”"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "ad es. Adora i treni e dice «tutti a bordo!» quando vuole andare."
+            "value" : "es. caselle per un viaggio in treno, come «tutti a bordo!» e «posto vicino al finestrino»"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "例如：孩子很喜欢火车，想出发时会说“全体上车！”。"
+            "value" : "例如：坐火车用的卡片，比如“上车啦！”和“靠窗座位”"
           }
         }
       }
@@ -13807,86 +13760,86 @@
         }
       }
     },
-    "Get tile ideas from what your child says" : {
+    "Get tile ideas" : {
       "comment" : "A heading that describes the purpose of the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ideas de casillas a partir de lo que dice tu hijo o hija"
+            "state" : "needs_review",
+            "value" : "Obtener ideas de casillas"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Des idées de cases à partir de ce que dit votre enfant"
+            "state" : "needs_review",
+            "value" : "Obtenir des idées de cases"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ideen für Felder aus dem, was dein Kind sagt"
+            "state" : "needs_review",
+            "value" : "Ideen für Felder holen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ideias de cartões a partir do que sua criança diz"
+            "state" : "needs_review",
+            "value" : "Receber ideias de cartões"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Idee per le caselle da quello che dice tuo figlio o tua figlia"
+            "state" : "needs_review",
+            "value" : "Ottieni idee per le caselle"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "根据孩子说的话获取卡片建议"
+            "state" : "needs_review",
+            "value" : "获取卡片灵感"
           }
         }
       }
     },
-    "Gets a Hum file ready to import. A grown-up sees a preview in Hum. Then they choose to add it to their boards or replace everything." : {
+    "Prepares a Hum file to import. You see a preview and confirm it in Hum." : {
       "comment" : "Description of the \"Import Hum Boards\" intent.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prepara un archivo de Hum para importarlo. Una persona adulta ve una vista previa en Hum y elige si añadirlo a sus tableros o reemplazarlo todo."
+            "value" : "Prepara un archivo de Hum para importarlo. Ves una vista previa y lo confirmas en Hum."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prépare un fichier Hum à importer. Un adulte voit un aperçu dans Hum et choisit de l'ajouter à ses tableaux ou de tout remplacer."
+            "value" : "Prépare un fichier Hum à importer. Vous voyez un aperçu et vous confirmez dans Hum."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Bereitet eine Hum-Datei zum Importieren vor. Ein Erwachsener sieht in Hum eine Vorschau und entscheidet, ob sie zu den Tafeln hinzugefügt wird oder alles ersetzt."
+            "value" : "Bereitet eine Hum-Datei zum Importieren vor. Du siehst eine Vorschau und bestätigst in Hum."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prepara um arquivo do Hum para importar. Um adulto vê uma prévia no Hum e escolhe se adiciona às pranchas ou substitui tudo."
+            "value" : "Prepara um arquivo do Hum para importar. Você vê uma prévia e confirma no Hum."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Prepara un file di Hum da importare. Un adulto vede un'anteprima in Hum e sceglie se aggiungerlo alle sue tabelle o sostituire tutto."
+            "value" : "Prepara un file di Hum da importare. Vedi un'anteprima e confermi in Hum."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "准备好一个 Hum 文件以供导入。大人会在 Hum 中看到预览，并选择添加到沟通板或全部替换。"
+            "value" : "准备好一个 Hum 文件以供导入。你会在 Hum 中看到预览并确认。"
           }
         }
       }
@@ -14183,83 +14136,83 @@
         }
       }
     },
-    "Grown-up lock" : {
+    "Edit lock" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bloqueo para adultos"
+            "state" : "needs_review",
+            "value" : "Bloqueo de edición"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verrou pour adultes"
+            "state" : "needs_review",
+            "value" : "Verrou de modification"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erwachsenen-Sperre"
+            "state" : "needs_review",
+            "value" : "Bearbeitungssperre"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bloqueio para adultos"
+            "state" : "needs_review",
+            "value" : "Bloqueio de edição"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Blocco per adulti"
+            "state" : "needs_review",
+            "value" : "Blocco delle modifiche"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "家长锁"
+            "state" : "needs_review",
+            "value" : "编辑锁"
           }
         }
       }
     },
-    "Grown-up settings" : {
-      "comment" : "VoiceOver label for the lock that parents press and hold.",
+    "Edit mode" : {
+      "comment" : "VoiceOver label for the lock that people press and hold.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Modo de edición"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Réglages pour adultes"
+            "state" : "needs_review",
+            "value" : "Mode modification"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen für Erwachsene"
+            "state" : "needs_review",
+            "value" : "Bearbeitungsmodus"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Modo de edição"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Impostazioni per adulti"
+            "state" : "needs_review",
+            "value" : "Modalità modifica"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "家长设置"
+            "state" : "needs_review",
+            "value" : "编辑模式"
           }
         }
       }
@@ -14516,7 +14469,7 @@
       }
     },
     "Help me set up" : {
-      "comment" : "The title of the page that helps parents configure the AI helper.",
+      "comment" : "The title of the page that helps people set up the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -14558,7 +14511,7 @@
       }
     },
     "Hi! Let's play!" : {
-      "comment" : "Spoken when a parent previews one voice in the list.",
+      "comment" : "Spoken when the user previews one voice in the list.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -14724,7 +14677,7 @@
       }
     },
     "History" : {
-      "comment" : "Opens the list of what the child said recently.",
+      "comment" : "Opens the list of what was said recently.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -14805,7 +14758,7 @@
       }
     },
     "Home" : {
-      "comment" : "The first board a child sees. Also the Home button.",
+      "comment" : "The first board people see. Also the Home button.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -15884,48 +15837,6 @@
         }
       }
     },
-    "Hum tiles are your child's own voice, so Hum doesn't add phrases that praise or give instructions." : {
-      "comment" : "Error message when a phrase is inappropriate for a Hum tile.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Las casillas de Hum son la propia voz del niño o la niña, así que no se añaden frases de elogio ni órdenes."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Les cases de Hum sont la propre voix de l'enfant, donc les phrases de félicitation et de consigne ne sont pas ajoutées."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hum-Felder sind die eigene Stimme des Kindes, deshalb werden Lob- und Anweisungssätze nicht hinzugefügt."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Os cartões do Hum são a própria voz da criança, então frases de elogio e ordens não são adicionadas."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Le caselle di Hum sono la voce del bambino o della bambina, quindi le frasi di lode e di istruzione non vengono aggiunte."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "needs_review",
-            "value" : "Hum 的卡片是孩子自己的声音，所以不会添加表扬或指令类的话。"
-          }
-        }
-      }
-    },
     "Hum's guess from the photo, made on this device. Tap one to use it, or type your own words." : {
       "comment" : "Tile editor: note under the names Hum guessed from a new photo.",
       "localizations" : {
@@ -16672,43 +16583,43 @@
         }
       }
     },
-    "Kept “%@” whole instead of splitting it." : {
-      "comment" : "Note: the helper had split a child's phrase into pieces; Hum put it back together.",
+    "Kept “%@” as you wrote it." : {
+      "comment" : "Note: the helper had changed the user's own words; Hum put them back.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se mantuvo «%@» completa en lugar de dividirla."
+            "state" : "needs_review",
+            "value" : "Se dejó «%@» tal como lo escribiste."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "« %@ » a été gardée entière au lieu d'être coupée."
+            "state" : "needs_review",
+            "value" : "« %@ » a été gardé tel que vous l'avez écrit."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ wurde ganz gelassen statt aufgeteilt."
+            "state" : "needs_review",
+            "value" : "„%@“ bleibt so, wie du es geschrieben hast."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” foi mantida inteira em vez de dividida."
+            "state" : "needs_review",
+            "value" : "“%@” ficou como você escreveu."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "«%@» è stata tenuta intera invece di essere divisa."
+            "state" : "needs_review",
+            "value" : "«%@» è rimasto come l'hai scritto."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "已保持“%@”完整，没有拆分。"
+            "state" : "needs_review",
+            "value" : "“%@”已按你写的保留。"
           }
         }
       }
@@ -16837,54 +16748,6 @@
         }
       }
     },
-    "Left out “%@” because “%@” is praise or an instruction, not your child's own words." : {
-      "comment" : "A note explaining why a phrase was left out from a tile. The first argument is the phrase. The second argument is the word that's being praised.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "en" : {
-          "stringUnit" : {
-            "state" : "new",
-            "value" : "Left out “%1$@” because “%2$@” is praise or an instruction, not your child's own words."
-          }
-        },
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Se dejó fuera «%1$@» porque «%2$@» es un elogio o una orden, no las propias palabras de tu hijo o hija."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "« %1$@ » a été écartée car « %2$@ » est une félicitation ou une consigne, pas les propres mots de votre enfant."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%1$@“ wurde weggelassen, weil „%2$@“ ein Lob oder eine Anweisung ist und nicht die eigenen Worte deines Kindes."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%1$@” ficou de fora porque “%2$@” é um elogio ou uma ordem, não as próprias palavras da sua criança."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«%1$@» è stata esclusa perché «%2$@» è una lode o un'istruzione, non le parole di tuo figlio o tua figlia."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "已排除“%1$@”，因为“%2$@”是表扬或指令，不是孩子自己的话。"
-          }
-        }
-      }
-    },
     "Let's go to the park!" : {
       "comment" : "Spoken to try out a voice or the voice settings.",
       "localizations" : {
@@ -16927,7 +16790,7 @@
       }
     },
     "Let's go!" : {
-      "comment" : "A sample tile on the welcome screen: a child's whole phrase.",
+      "comment" : "A sample tile on the welcome screen: a phrase.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -17174,7 +17037,7 @@
       }
     },
     "Lights up the way to it" : {
-      "comment" : "A hint for a child's word finder.",
+      "comment" : "A hint for the word finder.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -17258,7 +17121,7 @@
       }
     },
     "Look at that!" : {
-      "comment" : "A sample tile on the welcome screen: a child's whole phrase.",
+      "comment" : "A sample tile on the welcome screen: a phrase.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -19143,7 +19006,7 @@
       }
     },
     "No thank you" : {
-      "comment" : "A sample tile on the welcome screen: a child's phrase for saying no.",
+      "comment" : "A sample tile on the welcome screen: a phrase for saying no.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -19594,44 +19457,44 @@
         }
       }
     },
-    "Nothing yet. What your child says will appear here." : {
+    "Nothing yet. What's said will appear here." : {
       "comment" : "A description of the text that appears when the user has no history.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Todavía nada. Lo que diga tu hijo o hija aparecerá aquí."
+            "state" : "needs_review",
+            "value" : "Todavía nada. Lo que se diga aparecerá aquí."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Rien pour l'instant. Ce que dit votre enfant apparaîtra ici."
+            "state" : "needs_review",
+            "value" : "Rien pour l'instant. Ce qui est dit apparaîtra ici."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Noch nichts. Was dein Kind sagt, erscheint hier."
+            "state" : "needs_review",
+            "value" : "Noch nichts. Was gesagt wird, erscheint hier."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ainda nada. O que sua criança disser vai aparecer aqui."
+            "state" : "needs_review",
+            "value" : "Nada ainda. O que for dito vai aparecer aqui."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ancora niente. Quello che dice tuo figlio o tua figlia comparirà qui."
+            "state" : "needs_review",
+            "value" : "Ancora niente. Quello che viene detto comparirà qui."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "还没有内容。孩子说的话会显示在这里。"
+            "state" : "needs_review",
+            "value" : "还没有内容。说过的话会显示在这里。"
           }
         }
       }
@@ -19802,128 +19665,86 @@
         }
       }
     },
-    "One phrase per line" : {
+    "One word or phrase per line" : {
       "comment" : "A label for the text editor in the paste phrases sheet.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase por línea"
+            "state" : "needs_review",
+            "value" : "Una palabra o frase por línea"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une phrase par ligne"
+            "state" : "needs_review",
+            "value" : "Un mot ou une phrase par ligne"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Satz pro Zeile"
+            "state" : "needs_review",
+            "value" : "Ein Wort oder Satz pro Zeile"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma frase por linha"
+            "state" : "needs_review",
+            "value" : "Uma palavra ou frase por linha"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase per riga"
+            "state" : "needs_review",
+            "value" : "Una parola o frase per riga"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "每行一个短语"
+            "state" : "needs_review",
+            "value" : "每行一个词语或短语"
           }
         }
       }
     },
-    "One phrase per line, exactly as your child says it" : {
-      "comment" : "A description of the text field for phrases.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase por línea, tal como la dice tu hijo o hija"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une phrase par ligne, exactement comme votre enfant la dit"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein Satz pro Zeile, genau so, wie dein Kind ihn sagt"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma frase por linha, exatamente como sua criança diz"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase per riga, esattamente come la dice tuo figlio o tua figlia"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "每行一个短语，完全按孩子的说法"
-          }
-        }
-      }
-    },
-    "One whole phrase, just as the child says it." : {
+    "A word, a phrase or a full sentence." : {
       "comment" : "The label for the \"What the tile says\" parameter in the AddTileIntent.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase completa, tal como la dice el niño o la niña."
+            "state" : "needs_review",
+            "value" : "Una palabra, una frase o una oración completa."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Une phrase entière, telle que l'enfant la dit."
+            "state" : "needs_review",
+            "value" : "Un mot, une expression ou une phrase entière."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ein ganzer Satz, genau so, wie das Kind ihn sagt."
+            "state" : "needs_review",
+            "value" : "Ein Wort, ein Ausdruck oder ein ganzer Satz."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Uma frase inteira, do jeito que a criança diz."
+            "state" : "needs_review",
+            "value" : "Uma palavra, uma expressão ou uma frase inteira."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Una frase intera, proprio come la dice il bambino o la bambina."
+            "state" : "needs_review",
+            "value" : "Una parola, un'espressione o una frase intera."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "一个完整的短语，完全按孩子的说法。"
+            "state" : "needs_review",
+            "value" : "一个词、一个短语或一个完整的句子。"
           }
         }
       }
@@ -20259,44 +20080,44 @@
         }
       }
     },
-    "Open grown-up settings" : {
-      "comment" : "A button that opens grown-up settings.",
+    "Open edit mode" : {
+      "comment" : "A button that opens edit mode.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir los ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Abrir el modo de edición"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvrir les réglages pour adultes"
+            "state" : "needs_review",
+            "value" : "Ouvrir le mode modification"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen für Erwachsene öffnen"
+            "state" : "needs_review",
+            "value" : "Bearbeitungsmodus öffnen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abrir os ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Abrir o modo de edição"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apri le impostazioni per adulti"
+            "state" : "needs_review",
+            "value" : "Apri la modalità modifica"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开家长设置"
+            "state" : "needs_review",
+            "value" : "打开编辑模式"
           }
         }
       }
@@ -20343,44 +20164,44 @@
         }
       }
     },
-    "Opens Hum and says one tile's phrase in the child's Hum voice." : {
+    "Opens Hum and says one tile's phrase in your Hum voice." : {
       "comment" : "Description of the Say a Phrase intent.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre Hum y dice la frase de una casilla con la voz de Hum del niño o la niña."
+            "state" : "needs_review",
+            "value" : "Abre Hum y dice la frase de una casilla con tu voz de Hum."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ouvre Hum et dit la phrase d'une case avec la voix Hum de l'enfant."
+            "state" : "needs_review",
+            "value" : "Ouvre Hum et dit la phrase d'une case avec votre voix Hum."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Öffnet Hum und sagt den Satz eines Feldes mit der Hum-Stimme des Kindes."
+            "state" : "needs_review",
+            "value" : "Öffnet Hum und sagt den Satz eines Feldes mit deiner Hum-Stimme."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Abre o Hum e diz a frase de um cartão com a voz do Hum da criança."
+            "state" : "needs_review",
+            "value" : "Abre o Hum e diz a frase de um cartão com a sua voz do Hum."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Apre Hum e dice la frase di una casella con la voce di Hum del bambino o della bambina."
+            "state" : "needs_review",
+            "value" : "Apre Hum e dice la frase di una casella con la tua voce di Hum."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开 Hum，并用孩子的 Hum 语音说出一张卡片的短语。"
+            "state" : "needs_review",
+            "value" : "打开 Hum，并用你的 Hum 语音说出一张卡片的短语。"
           }
         }
       }
@@ -20554,7 +20375,7 @@
       }
     },
     "Opens the camera" : {
-      "comment" : "Child mode: VoiceOver hint on the “What's this?” camera button.",
+      "comment" : "Board: VoiceOver hint on the “What's this?” camera button.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -20636,44 +20457,44 @@
         }
       }
     },
-    "Optional. Record the phrase with the same tune and rhythm your child knows. The tile plays your recording instead of the computer voice. It stays on this device." : {
+    "Optional. Your recording plays instead of the computer voice." : {
       "comment" : "A description of the optional recording of a tile.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. Graba la frase con la misma melodía y ritmo que conoce tu hijo o hija. La casilla reproduce tu grabación en lugar de la voz de la computadora. Se queda en este dispositivo."
+            "state" : "needs_review",
+            "value" : "Opcional. Suena tu grabación en lugar de la voz de la computadora."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Facultatif. Enregistrez la phrase avec la même mélodie et le même rythme que ceux que connaît votre enfant. La case joue votre enregistrement au lieu de la voix de synthèse. Il reste sur cet appareil."
+            "state" : "needs_review",
+            "value" : "Facultatif. Votre enregistrement remplace la voix de synthèse."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Optional. Nimm den Satz mit derselben Melodie und demselben Rhythmus auf, die dein Kind kennt. Das Feld spielt deine Aufnahme statt der Computerstimme. Sie bleibt auf diesem Gerät."
+            "state" : "needs_review",
+            "value" : "Optional. Statt der Computerstimme wird deine Aufnahme abgespielt."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Opcional. Grave a frase com a mesma melodia e o mesmo ritmo que sua criança conhece. O cartão toca sua gravação em vez da voz do computador. Ela fica neste dispositivo."
+            "state" : "needs_review",
+            "value" : "Opcional. Sua gravação toca no lugar da voz do computador."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Facoltativo. Registra la frase con la stessa melodia e lo stesso ritmo che conosce tuo figlio o tua figlia. La casella riproduce la tua registrazione al posto della voce del computer. Resta su questo dispositivo."
+            "state" : "needs_review",
+            "value" : "Facoltativo. Si sente la tua registrazione al posto della voce del computer."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "可选。用孩子熟悉的旋律和节奏录下这句话。卡片会播放你的录音，而不是电脑语音。录音只保存在这台设备上。"
+            "state" : "needs_review",
+            "value" : "可选。播放你的录音，而不是电脑语音。"
           }
         }
       }
@@ -20845,44 +20666,44 @@
         }
       }
     },
-    "Paste their phrases" : {
+    "Paste words or phrases" : {
       "comment" : "Text for the \"Paste their phrases\" button in the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pegar sus frases"
+            "state" : "needs_review",
+            "value" : "Pegar palabras o frases"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coller ses phrases"
+            "state" : "needs_review",
+            "value" : "Coller des mots ou des phrases"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Seine Sätze einfügen"
+            "state" : "needs_review",
+            "value" : "Wörter oder Sätze einfügen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Colar as frases dela"
+            "state" : "needs_review",
+            "value" : "Colar palavras ou frases"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Incolla le sue frasi"
+            "state" : "needs_review",
+            "value" : "Incolla parole o frasi"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "粘贴孩子的短语"
+            "state" : "needs_review",
+            "value" : "粘贴词语或短语"
           }
         }
       }
@@ -20971,7 +20792,7 @@
       }
     },
     "Personal Voice" : {
-      "comment" : "Apple's Personal Voice (a voice made from the parent's own voice). Use Apple's name for it in your language.",
+      "comment" : "Apple's Personal Voice (a voice made from the user's own voice). Use Apple's name for it in your language.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -21095,44 +20916,44 @@
         }
       }
     },
-    "Phrases, one per line" : {
+    "Words or phrases, one per line" : {
       "comment" : "The title of the text editor in the paste phrases sheet.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases, una por línea"
+            "state" : "needs_review",
+            "value" : "Palabras o frases, una por línea"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Phrases, une par ligne"
+            "state" : "needs_review",
+            "value" : "Mots ou phrases, un par ligne"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sätze, einer pro Zeile"
+            "state" : "needs_review",
+            "value" : "Wörter oder Sätze, eins pro Zeile"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frases, uma por linha"
+            "state" : "needs_review",
+            "value" : "Palavras ou frases, uma por linha"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Frasi, una per riga"
+            "state" : "needs_review",
+            "value" : "Parole o frasi, una per riga"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "短语，每行一个"
+            "state" : "needs_review",
+            "value" : "词语或短语，每行一个"
           }
         }
       }
@@ -21675,42 +21496,42 @@
         }
       }
     },
-    "Prepares a new tile with a whole phrase. A grown-up confirms it the next time they open Hum's grown-up settings." : {
+    "Prepares a new tile. You confirm it in Hum." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prepara una casilla nueva con una frase completa. Una persona adulta la confirma la próxima vez que abra los ajustes para adultos de Hum."
+            "state" : "needs_review",
+            "value" : "Prepara una casilla nueva. La confirmas en Hum."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prépare une nouvelle case avec une phrase entière. Un adulte la confirme la prochaine fois qu'il ouvre les réglages pour adultes de Hum."
+            "state" : "needs_review",
+            "value" : "Prépare une nouvelle case. Vous la confirmez dans Hum."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Bereitet ein neues Feld mit einem ganzen Satz vor. Ein Erwachsener bestätigt es, wenn er das nächste Mal die Einstellungen für Erwachsene in Hum öffnet."
+            "state" : "needs_review",
+            "value" : "Bereitet ein neues Feld vor. Du bestätigst es in Hum."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prepara um cartão novo com uma frase inteira. Um adulto confirma na próxima vez que abrir os ajustes para adultos do Hum."
+            "state" : "needs_review",
+            "value" : "Prepara um cartão novo. Você confirma no Hum."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Prepara una nuova casella con una frase intera. Un adulto la conferma la prossima volta che apre le impostazioni per adulti di Hum."
+            "state" : "needs_review",
+            "value" : "Prepara una nuova casella. La confermi in Hum."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "用一个完整短语准备一张新卡片。大人下次打开 Hum 的家长设置时会确认。"
+            "state" : "needs_review",
+            "value" : "准备一张新卡片。请在 Hum 中确认。"
           }
         }
       }
@@ -22264,128 +22085,128 @@
         }
       }
     },
-    "Put the phrases your child really says in quotes, so they're kept exactly." : {
+    "Put exact words in quotes to keep them as they are." : {
       "comment" : "A description of the first step of the AI helper.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pon entre comillas las frases que de verdad dice tu hijo o hija, para que se mantengan exactas."
+            "state" : "needs_review",
+            "value" : "Pon las palabras exactas entre comillas para que no cambien."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mettez entre guillemets les phrases que votre enfant dit vraiment, pour qu'elles soient gardées telles quelles."
+            "state" : "needs_review",
+            "value" : "Mettez les mots exacts entre guillemets pour les garder tels quels."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Setz die Sätze, die dein Kind wirklich sagt, in Anführungszeichen, damit sie genau so bleiben."
+            "state" : "needs_review",
+            "value" : "Setze genaue Wörter in Anführungszeichen, damit sie so bleiben."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Coloque entre aspas as frases que sua criança realmente diz, para que fiquem exatamente iguais."
+            "state" : "needs_review",
+            "value" : "Coloque as palavras exatas entre aspas para mantê-las como estão."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Metti tra virgolette le frasi che tuo figlio o tua figlia dice davvero, così restano esatte."
+            "state" : "needs_review",
+            "value" : "Metti le parole esatte tra virgolette per lasciarle come sono."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "把孩子真正说的短语放在引号里，这样会原样保留。"
+            "state" : "needs_review",
+            "value" : "把需要保持原样的词放在引号里。"
           }
         }
       }
     },
-    "Ready. A grown-up will see a preview the next time they open Hum's grown-up settings." : {
+    "Ready. Open edit mode in Hum to see the preview." : {
       "comment" : "Text displayed in a notification when a Hum file is ready to be imported.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listo. Una persona adulta verá una vista previa la próxima vez que abra los ajustes para adultos de Hum."
+            "state" : "needs_review",
+            "value" : "Listo. Abre el modo de edición en Hum para ver la vista previa."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "C'est prêt. Un adulte verra un aperçu la prochaine fois qu'il ouvrira les réglages pour adultes de Hum."
+            "state" : "needs_review",
+            "value" : "C'est prêt. Ouvrez le mode modification dans Hum pour voir l'aperçu."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fertig. Ein Erwachsener sieht eine Vorschau, wenn er das nächste Mal die Einstellungen für Erwachsene in Hum öffnet."
+            "state" : "needs_review",
+            "value" : "Fertig. Öffne den Bearbeitungsmodus in Hum, um die Vorschau zu sehen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronto. Um adulto vai ver uma prévia na próxima vez que abrir os ajustes para adultos do Hum."
+            "state" : "needs_review",
+            "value" : "Pronto. Abra o modo de edição no Hum para ver a prévia."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fatto. Un adulto vedrà un'anteprima la prossima volta che apre le impostazioni per adulti di Hum."
+            "state" : "needs_review",
+            "value" : "Pronto. Apri la modalità modifica in Hum per vedere l'anteprima."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "好了。大人下次打开 Hum 的家长设置时会看到预览。"
+            "state" : "needs_review",
+            "value" : "准备好了。在 Hum 中打开编辑模式即可查看预览。"
           }
         }
       }
     },
-    "Ready. A grown-up will see “%@” the next time they open Hum's grown-up settings." : {
+    "Ready. Open edit mode in Hum to add “%@”." : {
       "comment" : "A dialog message that appears in the Siri interface. The argument is the phrase that was added.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Listo. Una persona adulta verá «%@» la próxima vez que abra los ajustes para adultos de Hum."
+            "state" : "needs_review",
+            "value" : "Listo. Abre el modo de edición en Hum para añadir «%@»."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "C'est prêt. Un adulte verra « %@ » la prochaine fois qu'il ouvrira les réglages pour adultes de Hum."
+            "state" : "needs_review",
+            "value" : "C'est prêt. Ouvrez le mode modification dans Hum pour ajouter « %@ »."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fertig. Ein Erwachsener sieht „%@“, wenn er das nächste Mal die Einstellungen für Erwachsene in Hum öffnet."
+            "state" : "needs_review",
+            "value" : "Fertig. Öffne den Bearbeitungsmodus in Hum, um „%@“ hinzuzufügen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pronto. Um adulto vai ver “%@” na próxima vez que abrir os ajustes para adultos do Hum."
+            "state" : "needs_review",
+            "value" : "Pronto. Abra o modo de edição no Hum para adicionar “%@”."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Fatto. Un adulto vedrà «%@» la prossima volta che apre le impostazioni per adulti di Hum."
+            "state" : "needs_review",
+            "value" : "Pronto. Apri la modalità modifica in Hum per aggiungere «%@»."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "好了。大人下次打开 Hum 的家长设置时会看到“%@”。"
+            "state" : "needs_review",
+            "value" : "准备好了。在 Hum 中打开编辑模式即可添加“%@”。"
           }
         }
       }
@@ -23224,7 +23045,7 @@
       }
     },
     "Said: %@ Say it again." : {
-      "comment" : "VoiceOver label for a phrase in the history box on the child's screen. The value is the phrase.",
+      "comment" : "VoiceOver label for a phrase in the history box on the board. The value is the phrase.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -24751,44 +24572,44 @@
         }
       }
     },
-    "Sharing what they notice" : {
+    "Sharing a comment" : {
       "comment" : "A description of a tile function.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contar lo que nota"
+            "state" : "needs_review",
+            "value" : "Hacer un comentario"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dire ce qu'il ou elle remarque"
+            "state" : "needs_review",
+            "value" : "Faire un commentaire"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erzählen, was es bemerkt"
+            "state" : "needs_review",
+            "value" : "Einen Kommentar teilen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Contar o que percebe"
+            "state" : "needs_review",
+            "value" : "Fazer um comentário"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Raccontare cosa nota"
+            "state" : "needs_review",
+            "value" : "Fare un commento"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "分享看到的东西"
+            "state" : "needs_review",
+            "value" : "分享看法"
           }
         }
       }
@@ -25125,44 +24946,44 @@
         }
       }
     },
-    "Show the history box on the child's screen" : {
-      "comment" : "A toggle that lets the user decide whether to show the history box on the child's screen.",
+    "Show the history box on the board" : {
+      "comment" : "A toggle that lets the user decide whether to show the history box on the board.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar el cuadro de historial en la pantalla del niño o la niña"
+            "state" : "needs_review",
+            "value" : "Mostrar el cuadro de historial en el tablero"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Afficher l'encadré d'historique sur l'écran de l'enfant"
+            "state" : "needs_review",
+            "value" : "Afficher l'encadré d'historique sur le tableau"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Verlaufsfeld auf dem Bildschirm des Kindes zeigen"
+            "state" : "needs_review",
+            "value" : "Verlaufsfeld auf der Tafel zeigen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostrar a caixa de histórico na tela da criança"
+            "state" : "needs_review",
+            "value" : "Mostrar a caixa de histórico na prancha"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Mostra il riquadro cronologia sullo schermo del bambino o della bambina"
+            "state" : "needs_review",
+            "value" : "Mostra il riquadro cronologia sulla tabella"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "在孩子的屏幕上显示历史框"
+            "state" : "needs_review",
+            "value" : "在沟通板上显示历史框"
           }
         }
       }
@@ -25376,7 +25197,7 @@
       }
     },
     "Some changes didn't sync yet. It will try again by itself." : {
-      "comment" : "A description of a CloudKit error that can be shown to a parent.",
+      "comment" : "A description of a CloudKit error that can be shown to the user.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -25997,47 +25818,6 @@
         }
       }
     },
-    "Suggest tiles from what your child says" : {
-      "comment" : "Help text for the AI helper button.",
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugiere casillas a partir de lo que dice tu hijo o hija"
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggérer des cases à partir de ce que dit votre enfant"
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Felder aus dem vorschlagen, was dein Kind sagt"
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sugerir cartões a partir do que sua criança diz"
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "Suggerisci caselle da quello che dice tuo figlio o tua figlia"
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "根据孩子说的话建议卡片"
-          }
-        }
-      }
-    },
     "Suggested for this tile" : {
       "comment" : "A heading for a list of suggested emojis for a tile.",
       "isCommentAutoGenerated" : true,
@@ -26578,44 +26358,44 @@
         }
       }
     },
-    "Tap a tile to change it. Tap an empty spot to add one. To move a tile, drag it. To put a tile inside a folder, drop it on the folder's Open button. Your child sees changes when you tap Done." : {
-      "comment" : "A description of the controls in the grown-up editing view.",
+    "Tap a tile to change it. Tap an empty spot to add one. To move a tile, drag it. To put a tile inside a folder, drop it on the folder's Open button. Changes show when you tap Done." : {
+      "comment" : "A description of the controls in edit mode.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toca una casilla para cambiarla, o un lugar vacío para añadir una. Arrastra para mover; suelta una casilla sobre el botón Abrir de una carpeta para meterla dentro. Tu hijo o hija ve los cambios cuando tocas OK."
+            "value" : "Toca una casilla para cambiarla, o un lugar vacío para añadir una. Arrastra para mover; suelta una casilla sobre el botón Abrir de una carpeta para meterla dentro. Los cambios aparecen cuando tocas OK."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Touchez une case pour la modifier, ou une place vide pour en ajouter une. Faites glisser pour déplacer ; déposez une case sur le bouton Ouvrir d'un dossier pour la mettre dedans. Votre enfant voit les changements quand vous touchez OK."
+            "value" : "Touchez une case pour la modifier, ou une place vide pour en ajouter une. Faites glisser pour déplacer ; déposez une case sur le bouton Ouvrir d'un dossier pour la mettre dedans. Les changements apparaissent quand vous touchez OK."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tippe auf ein Feld, um es zu ändern, oder auf eine freie Stelle, um eines hinzuzufügen. Ziehen zum Bewegen; leg ein Feld auf die Öffnen-Taste eines Ordners, um es hineinzulegen. Dein Kind sieht die Änderungen, wenn du auf Fertig tippst."
+            "value" : "Tippe auf ein Feld, um es zu ändern, oder auf eine freie Stelle, um eines hinzuzufügen. Ziehen zum Bewegen; leg ein Feld auf die Öffnen-Taste eines Ordners, um es hineinzulegen. Änderungen erscheinen, wenn du auf Fertig tippst."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Toque em um cartão para alterá-lo, ou em um lugar vazio para adicionar um. Arraste para mover; solte um cartão no botão Abrir de uma pasta para colocá-lo dentro. Sua criança vê as alterações quando você toca em OK."
+            "value" : "Toque em um cartão para alterá-lo, ou em um lugar vazio para adicionar um. Arraste para mover; solte um cartão no botão Abrir de uma pasta para colocá-lo dentro. As alterações aparecem quando você toca em OK."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tocca una casella per cambiarla, o un posto vuoto per aggiungerne una. Trascina per spostare; rilascia una casella sul pulsante Apri di una cartella per metterla dentro. Tuo figlio o tua figlia vede le modifiche quando tocchi Fine."
+            "value" : "Tocca una casella per cambiarla, o un posto vuoto per aggiungerne una. Trascina per spostare; rilascia una casella sul pulsante Apri di una cartella per metterla dentro. Le modifiche compaiono quando tocchi Fine."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "轻点卡片进行修改，或轻点空位添加卡片。拖移即可移动；把卡片放到文件夹的“打开”按钮上即可放进去。轻点“完成”后，孩子就能看到更改。"
+            "value" : "轻点卡片进行修改，或轻点空位添加卡片。拖移即可移动；把卡片放到文件夹的“打开”按钮上即可放进去。轻点“完成”后会显示更改。"
           }
         }
       }
@@ -26742,44 +26522,44 @@
         }
       }
     },
-    "Tell the helper about your child, or paste phrases they say. It suggests whole-phrase tiles, and you choose which ones to add." : {
+    "Describe what you need, or paste words or phrases. You choose which tiles to add." : {
       "comment" : "A description of the helper's purpose.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cuéntale al asistente sobre tu hijo o hija, o pega frases que dice. Sugiere casillas de frases completas, y tú eliges cuáles añadir."
+            "state" : "needs_review",
+            "value" : "Describe lo que necesitas, o pega palabras o frases. Tú eliges qué casillas añadir."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Parlez de votre enfant à l'assistant, ou collez des phrases qu'il ou elle dit. Il suggère des cases avec des phrases entières, et vous choisissez celles à ajouter."
+            "state" : "needs_review",
+            "value" : "Décrivez ce qu'il vous faut, ou collez des mots ou des phrases. Vous choisissez les cases à ajouter."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Erzähl dem Assistenten von deinem Kind oder füge Sätze ein, die es sagt. Er schlägt Felder mit ganzen Sätzen vor, und du wählst aus, welche hinzukommen."
+            "state" : "needs_review",
+            "value" : "Beschreibe, was du brauchst, oder füge Wörter oder Sätze ein. Du wählst, welche Felder dazukommen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Conte ao assistente sobre sua criança, ou cole frases que ela diz. Ele sugere cartões com frases inteiras, e você escolhe quais adicionar."
+            "state" : "needs_review",
+            "value" : "Descreva o que você precisa, ou cole palavras ou frases. Você escolhe quais cartões adicionar."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Racconta all'assistente di tuo figlio o tua figlia, o incolla frasi che dice. Suggerisce caselle con frasi intere, e tu scegli quali aggiungere."
+            "state" : "needs_review",
+            "value" : "Descrivi cosa ti serve, o incolla parole o frasi. Scegli tu quali caselle aggiungere."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "向助手介绍孩子，或粘贴孩子常说的短语。它会建议完整短语的卡片，由你选择添加哪些。"
+            "state" : "needs_review",
+            "value" : "描述你需要什么，或粘贴词语或短语。由你选择添加哪些卡片。"
           }
         }
       }
@@ -27448,44 +27228,44 @@
         }
       }
     },
-    "The helper couldn't make suggestions for that. Try describing what your child says or loves in a different way." : {
+    "The helper couldn't make suggestions for that. Try describing what you need in a different way." : {
       "comment" : "Error message when the AI helper can't generate suggestions for the given prompt.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "El asistente no pudo hacer sugerencias para eso. Prueba a describir de otra forma lo que dice o le encanta a tu hijo o hija."
+            "state" : "needs_review",
+            "value" : "El asistente no pudo hacer sugerencias para eso. Prueba a describir lo que necesitas de otra manera."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'assistant n'a pas pu faire de suggestions pour cela. Essayez de décrire autrement ce que votre enfant dit ou aime."
+            "state" : "needs_review",
+            "value" : "L'assistant n'a pas pu faire de suggestions pour cela. Essayez de décrire autrement ce qu'il vous faut."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Der Assistent konnte dafür keine Vorschläge machen. Beschreib anders, was dein Kind sagt oder liebt."
+            "state" : "needs_review",
+            "value" : "Dafür konnte der Helfer keine Vorschläge machen. Beschreibe anders, was du brauchst."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O assistente não conseguiu fazer sugestões para isso. Tente descrever de outro jeito o que sua criança diz ou adora."
+            "state" : "needs_review",
+            "value" : "O assistente não conseguiu fazer sugestões para isso. Tente descrever o que você precisa de outro jeito."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "L'assistente non è riuscito a dare suggerimenti per questo. Prova a descrivere in un altro modo cosa dice o cosa ama tuo figlio o tua figlia."
+            "state" : "needs_review",
+            "value" : "L'assistente non è riuscito a dare suggerimenti per questo. Prova a descrivere cosa ti serve in un altro modo."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "助手无法为此提供建议。试着换种方式描述孩子说的话或喜欢的东西。"
+            "state" : "needs_review",
+            "value" : "助手无法为此提供建议。请试着换一种方式描述你需要什么。"
           }
         }
       }
@@ -27697,42 +27477,42 @@
         }
       }
     },
-    "The sentence strip collects tapped tiles so your child can play them together. Turn it on when your child starts mixing words into new sentences. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it, so your child learns the path. All three start off, and each tile always speaks on its own." : {
+    "The sentence strip collects tapped tiles to play them together. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it. All three start off, and each tile always speaks on its own." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La tira de frase reúne las casillas tocadas para que tu hijo o hija pueda reproducirlas juntas; es para cuando empieza a combinar palabras en frases nuevas. El cuadro de historial muestra lo que se dijo hace poco, para que puedas ponerte al día si te lo perdiste. El buscador de palabras busca una palabra e ilumina el camino hasta su casilla, sin decirla, para que se aprenda el camino. Los tres están desactivados al principio, y cada casilla siempre habla por sí sola."
+            "value" : "La tira de frase reúne las casillas tocadas para reproducirlas juntas. El cuadro de historial muestra lo que se dijo hace poco, para que puedas ponerte al día si te lo perdiste. El buscador de palabras busca una palabra e ilumina el camino hasta su casilla, sin decirla. Los tres están desactivados al principio, y cada casilla siempre habla por sí sola."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La bande de phrase rassemble les cases touchées pour que votre enfant puisse les écouter ensemble ; c'est pour quand votre enfant commence à combiner des mots en nouvelles phrases. L'encadré d'historique montre ce qui a été dit récemment, pour que vous puissiez rattraper ce que vous avez manqué. Le chercheur de mots cherche un mot et éclaire le chemin jusqu'à sa case, sans le dire, pour que le chemin soit appris. Les trois sont désactivés au départ, et chaque case parle toujours toute seule."
+            "value" : "La bande de phrase rassemble les cases touchées pour les lire ensemble. L'encadré d'historique montre ce qui a été dit récemment, pour que vous puissiez rattraper ce que vous avez manqué. Le chercheur de mots cherche un mot et éclaire le chemin jusqu'à sa case, sans le dire. Les trois sont désactivés au départ, et chaque case parle toujours toute seule."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Satzleiste sammelt getippte Felder, damit dein Kind sie zusammen abspielen kann; sie ist für die Zeit, in der dein Kind anfängt, Wörter zu neuen Sätzen zu kombinieren. Das Verlaufsfeld zeigt, was zuletzt gesagt wurde, damit du nachlesen kannst, wenn du etwas verpasst hast. Die Wortsuche sucht ein Wort und zeigt leuchtend den Weg zu seinem Feld, ohne es zu sagen, damit der Weg gelernt wird. Alle drei sind am Anfang aus, und jedes Feld spricht immer für sich."
+            "value" : "Die Satzleiste sammelt getippte Felder, um sie zusammen abzuspielen. Das Verlaufsfeld zeigt, was zuletzt gesagt wurde, damit du nachlesen kannst, wenn du etwas verpasst hast. Die Wortsuche sucht ein Wort und zeigt leuchtend den Weg zu seinem Feld, ohne es zu sagen. Alle drei sind am Anfang aus, und jedes Feld spricht immer für sich."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A faixa de frase junta os cartões tocados para sua criança poder tocá-los juntos; é para quando sua criança começa a combinar palavras em frases novas. A caixa de histórico mostra o que foi dito há pouco, para você acompanhar se perdeu algo. O localizador de palavras busca uma palavra e ilumina o caminho até o cartão dela, sem dizê-la, para que o caminho seja aprendido. Os três começam desligados, e cada cartão sempre fala sozinho."
+            "value" : "A faixa de frase junta os cartões tocados para tocá-los juntos. A caixa de histórico mostra o que foi dito há pouco, para você acompanhar se perdeu algo. O localizador de palavras busca uma palavra e ilumina o caminho até o cartão dela, sem dizê-la. Os três começam desligados, e cada cartão sempre fala sozinho."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "La striscia della frase raccoglie le caselle toccate così tuo figlio o tua figlia può riprodurle insieme; serve quando inizia a combinare parole in frasi nuove. Il riquadro cronologia mostra cosa è stato detto di recente, così puoi recuperare se te lo sei perso. Il cerca parole trova una parola e illumina la strada fino alla sua casella, senza dirla, così la strada si impara. All'inizio sono tutti e tre spenti, e ogni casella parla sempre da sola."
+            "value" : "La striscia della frase raccoglie le caselle toccate per riprodurle insieme. Il riquadro cronologia mostra cosa è stato detto di recente, così puoi recuperare se te lo sei perso. Il cerca parole trova una parola e illumina la strada fino alla sua casella, senza dirla. All'inizio sono tutti e tre spenti, e ogni casella parla sempre da sola."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "句子条会收集被轻点的卡片，让孩子一起播放；适合孩子开始把词组合成新句子的时候。历史框会显示最近说过的话，方便你错过时补看。找词功能会查找一个词，并点亮通往它所在卡片的路，但不会说出来，这样孩子能记住路线。三项功能一开始都是关闭的，每张卡片都会单独说话。"
+            "value" : "句子条会收集被轻点的卡片，以便一起播放。历史框会显示最近说过的话，方便你错过时补看。找词功能会查找一个词，并点亮通往它所在卡片的路，但不会说出来。三项功能一开始都是关闭的，每张卡片都会单独说话。"
           }
         }
       }
@@ -27821,44 +27601,44 @@
         }
       }
     },
-    "The tile needs a phrase to say." : {
+    "The tile needs something to say." : {
       "comment" : "Error message when the tile needs a phrase to say.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "La casilla necesita una frase que decir."
+            "state" : "needs_review",
+            "value" : "La casilla necesita algo que decir."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "La case a besoin d'une phrase à dire."
+            "state" : "needs_review",
+            "value" : "La case a besoin de quelque chose à dire."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Das Feld braucht einen Satz zum Sagen."
+            "state" : "needs_review",
+            "value" : "Das Feld braucht etwas zum Sagen."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O cartão precisa de uma frase para dizer."
+            "state" : "needs_review",
+            "value" : "O cartão precisa de algo para dizer."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "La casella ha bisogno di una frase da dire."
+            "state" : "needs_review",
+            "value" : "La casella ha bisogno di qualcosa da dire."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "卡片需要一句要说的话。"
+            "state" : "needs_review",
+            "value" : "这张卡片需要有要说的内容。"
           }
         }
       }
@@ -29496,124 +29276,124 @@
         }
       }
     },
-    "To keep your child in Hum on iPad or iPhone, turn on Guided Access. Go to Settings → Accessibility → Guided Access." : {
+    "To stay in Hum on iPad or iPhone, use Settings → Accessibility → Guided Access." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para bloquear del todo un iPad o iPhone, usa Acceso guiado: Ajustes → Accesibilidad → Acceso guiado."
+            "value" : "Para quedarte en Hum en un iPad o iPhone, usa Ajustes → Accesibilidad → Acceso guiado."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Pour verrouiller complètement un iPad ou un iPhone, utilisez Accès guidé : Réglages → Accessibilité → Accès guidé."
+            "value" : "Pour rester dans Hum sur un iPad ou un iPhone, utilisez Réglages → Accessibilité → Accès guidé."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um ein iPad oder iPhone ganz zu sperren, nutze Geführter Zugriff: Einstellungen → Bedienungshilfen → Geführter Zugriff."
+            "value" : "Um auf iPad oder iPhone in Hum zu bleiben, nutze Einstellungen → Bedienungshilfen → Geführter Zugriff."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Para bloquear de vez um iPad ou iPhone, use o Acesso Guiado: Ajustes → Acessibilidade → Acesso Guiado."
+            "value" : "Para ficar no Hum no iPad ou iPhone, use Ajustes → Acessibilidade → Acesso Guiado."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Per bloccare del tutto un iPad o un iPhone, usa Accesso guidato: Impostazioni → Accessibilità → Accesso guidato."
+            "value" : "Per restare in Hum su iPad o iPhone, usa Impostazioni → Accessibilità → Accesso guidato."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "如需完全锁定 iPad 或 iPhone，请使用引导式访问：设置 → 辅助功能 → 引导式访问。"
+            "value" : "要在 iPad 或 iPhone 上停留在 Hum 中，请使用“设置”→“辅助功能”→“引导式访问”。"
           }
         }
       }
     },
-    "To keep your child inside Hum, turn on Guided Access in Settings → Accessibility → Guided Access. Then triple-click the side (or Home) button while Hum is open." : {
+    "To stay in Hum, turn on Guided Access in Settings → Accessibility → Guided Access. Then triple-click the side (or Home) button while Hum is open." : {
       "comment" : "A tip for users who haven't yet enabled Guided Access.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para que tu hijo o hija no salga de Hum, activa Acceso guiado en Ajustes → Accesibilidad → Acceso guiado. Luego pulsa tres veces el botón lateral (o de inicio) con Hum abierto."
+            "state" : "needs_review",
+            "value" : "Para no salir de Hum, activa Acceso guiado en Ajustes → Accesibilidad → Acceso guiado. Luego pulsa tres veces el botón lateral (o de inicio) con Hum abierto."
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour que votre enfant reste dans Hum, activez Accès guidé dans Réglages → Accessibilité → Accès guidé. Puis appuyez trois fois sur le bouton latéral (ou principal) quand Hum est ouvert."
+            "state" : "needs_review",
+            "value" : "Pour rester dans Hum, activez Accès guidé dans Réglages → Accessibilité → Accès guidé. Puis appuyez trois fois sur le bouton latéral (ou principal) quand Hum est ouvert."
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Damit dein Kind in Hum bleibt, schalte Geführter Zugriff ein unter Einstellungen → Bedienungshilfen → Geführter Zugriff. Drück dann bei geöffnetem Hum dreimal die Seitentaste (oder Home-Taste)."
+            "state" : "needs_review",
+            "value" : "Um in Hum zu bleiben, schalte Geführter Zugriff ein unter Einstellungen → Bedienungshilfen → Geführter Zugriff. Drück dann bei geöffnetem Hum dreimal die Seitentaste (oder Home-Taste)."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para manter sua criança dentro do Hum, ative o Acesso Guiado em Ajustes → Acessibilidade → Acesso Guiado. Depois clique três vezes no botão lateral (ou de Início) com o Hum aberto."
+            "state" : "needs_review",
+            "value" : "Para ficar no Hum, ative o Acesso Guiado em Ajustes → Acessibilidade → Acesso Guiado. Depois clique três vezes no botão lateral (ou de Início) com o Hum aberto."
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per tenere tuo figlio o tua figlia dentro Hum, attiva Accesso guidato in Impostazioni → Accessibilità → Accesso guidato. Poi premi tre volte il tasto laterale (o Home) con Hum aperto."
+            "state" : "needs_review",
+            "value" : "Per restare in Hum, attiva Accesso guidato in Impostazioni → Accessibilità → Accesso guidato. Poi premi tre volte il tasto laterale (o Home) con Hum aperto."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "要让孩子一直停留在 Hum 中，请在“设置”→“辅助功能”→“引导式访问”中打开引导式访问。然后在 Hum 打开时连按三次侧边按钮（或主屏幕按钮）。"
+            "state" : "needs_review",
+            "value" : "要停留在 Hum 中，请在“设置”→“辅助功能”→“引导式访问”中打开引导式访问。然后在 Hum 打开时连按三次侧边按钮（或主屏幕按钮）。"
           }
         }
       }
     },
-    "To open grown-up settings" : {
+    "To open edit mode" : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para abrir los ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Para abrir el modo de edición"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Pour ouvrir les réglages pour adultes"
+            "state" : "needs_review",
+            "value" : "Pour ouvrir le mode modification"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Einstellungen für Erwachsene öffnen mit"
+            "state" : "needs_review",
+            "value" : "Bearbeitungsmodus öffnen mit"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Para abrir os ajustes para adultos"
+            "state" : "needs_review",
+            "value" : "Para abrir o modo de edição"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Per aprire le impostazioni per adulti"
+            "state" : "needs_review",
+            "value" : "Per aprire la modalità modifica"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "打开家长设置的方式"
+            "state" : "needs_review",
+            "value" : "打开编辑模式的方式"
           }
         }
       }
@@ -29868,7 +29648,7 @@
       }
     },
     "Turn on Apple Intelligence in Settings to use the helper." : {
-      "comment" : "Text shown to the parent when Apple Intelligence isn't enabled.",
+      "comment" : "Text shown to the user when Apple Intelligence isn't enabled.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -30031,44 +29811,44 @@
         }
       }
     },
-    "Type or paste the phrases your child says, exactly as they say them. Each line becomes one tile with the full phrase." : {
+    "Type or paste words or phrases. Each line becomes a tile." : {
       "comment" : "A description of the Paste Phrases sheet.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe o pega las frases que dice tu hijo o hija, tal como las dice. Cada línea se convierte en una casilla, completa."
+            "value" : "Escribe o pega palabras o frases. Cada línea se convierte en una casilla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tapez ou collez les phrases que dit votre enfant, exactement comme il ou elle les dit. Chaque ligne devient une case, entière."
+            "value" : "Tapez ou collez des mots ou des phrases. Chaque ligne devient une case."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Gib die Sätze ein, die dein Kind sagt, oder füge sie ein, genau so, wie es sie sagt. Jede Zeile wird ein Feld, als Ganzes."
+            "value" : "Schreib oder füge Wörter oder Sätze ein. Jede Zeile wird ein Feld."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Digite ou cole as frases que sua criança diz, exatamente como ela diz. Cada linha vira um cartão, inteira."
+            "value" : "Digite ou cole palavras ou frases. Cada linha vira um cartão."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scrivi o incolla le frasi che dice tuo figlio o tua figlia, esattamente come le dice. Ogni riga diventa una casella, intera."
+            "value" : "Scrivi o incolla parole o frasi. Ogni riga diventa una casella."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "输入或粘贴孩子说的短语，完全按孩子的说法。每一行会成为一张完整的卡片。"
+            "value" : "输入或粘贴词语或短语。每行会成为一张卡片。"
           }
         }
       }
@@ -30155,44 +29935,44 @@
         }
       }
     },
-    "Type the full phrase, just the way your child says it, even if it's from a show or a song. Don't split it into single words." : {
+    "Type a word, a phrase or a full sentence." : {
       "comment" : "A description of the text field for the phrase of a tile.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Escribe la frase completa, tal como la dice tu hijo o hija, aunque sea de una serie o de una canción. Mantenla completa. No la dividas en palabras sueltas."
+            "value" : "Escribe una palabra, una frase o una oración completa."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tapez la phrase entière, exactement comme votre enfant la dit, même si elle vient d'un dessin animé ou d'une chanson. Gardez-la entière. Ne la coupez pas en mots séparés."
+            "value" : "Tapez un mot, une expression ou une phrase entière."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Schreib den ganzen Satz, genau so, wie dein Kind ihn sagt, auch wenn er aus einer Serie oder einem Lied ist. Lass ihn ganz. Teile ihn nicht in einzelne Wörter auf."
+            "value" : "Schreib ein Wort, einen Ausdruck oder einen ganzen Satz."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Digite a frase inteira, do jeito que sua criança diz, mesmo que seja de um desenho ou de uma música. Mantenha inteira. Não divida em palavras soltas."
+            "value" : "Digite uma palavra, uma expressão ou uma frase inteira."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Scrivi la frase intera, proprio come la dice tuo figlio o tua figlia, anche se viene da un cartone o da una canzone. Tienila intera. Non dividerla in parole singole."
+            "value" : "Scrivi una parola, un'espressione o una frase intera."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "按孩子的说法输入完整的短语，即使它来自动画片或歌曲。保持完整，不要拆成单个的词。"
+            "value" : "输入一个词、一个短语或一个完整的句子。"
           }
         }
       }
@@ -30734,44 +30514,44 @@
         }
       }
     },
-    "Voice, tiles and the grown-up lock" : {
+    "Voice, tiles and the lock" : {
       "comment" : "A description of the settings that can be configured.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz, casillas y el bloqueo para adultos"
+            "state" : "needs_review",
+            "value" : "Voz, casillas y el bloqueo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voix, cases et verrou pour adultes"
+            "state" : "needs_review",
+            "value" : "Voix, cases et verrou"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Stimme, Felder und die Erwachsenen-Sperre"
+            "state" : "needs_review",
+            "value" : "Stimme, Felder und die Sperre"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voz, cartões e bloqueio para adultos"
+            "state" : "needs_review",
+            "value" : "Voz, cartões e o bloqueio"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Voce, caselle e blocco per adulti"
+            "state" : "needs_review",
+            "value" : "Voce, caselle e il blocco"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "语音、卡片和家长锁"
+            "state" : "needs_review",
+            "value" : "语音、卡片和锁"
           }
         }
       }
@@ -31150,7 +30930,7 @@
       }
     },
     "What would you like to do?" : {
-      "comment" : "A label above the segmented control for choosing between describing a child or capturing phrases.",
+      "comment" : "A label above the segmented control for choosing between describing tiles and pasting phrases.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
@@ -31191,43 +30971,43 @@
         }
       }
     },
-    "What your child said recently" : {
+    "What was said recently" : {
       "comment" : "Help text for the History button.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Lo que dijo tu hijo o hija hace poco"
+            "state" : "needs_review",
+            "value" : "Lo que se dijo hace poco"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Ce que votre enfant a dit récemment"
+            "state" : "needs_review",
+            "value" : "Ce qui a été dit récemment"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Was dein Kind zuletzt gesagt hat"
+            "state" : "needs_review",
+            "value" : "Was zuletzt gesagt wurde"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "O que sua criança disse há pouco"
+            "state" : "needs_review",
+            "value" : "O que foi dito há pouco"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Cosa ha detto di recente tuo figlio o tua figlia"
+            "state" : "needs_review",
+            "value" : "Cosa è stato detto di recente"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "孩子最近说过的话"
+            "state" : "needs_review",
+            "value" : "最近说过的话"
           }
         }
       }
@@ -31275,7 +31055,7 @@
       }
     },
     "What's this?" : {
-      "comment" : "Child mode: VoiceOver name of the camera button, and the Settings section for it.",
+      "comment" : "Board: VoiceOver name of the camera button, and the Settings section for it.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -31315,44 +31095,44 @@
         }
       }
     },
-    "When does your child say these? (optional)" : {
+    "When are these used? (optional)" : {
       "comment" : "A label for the context of the phrases.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "¿Cuándo dice tu hijo o hija estas frases? (opcional)"
+            "state" : "needs_review",
+            "value" : "¿Cuándo se usan? (opcional)"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quand votre enfant dit-il ou elle ces phrases ? (facultatif)"
+            "state" : "needs_review",
+            "value" : "Quand sont-ils utilisés ? (facultatif)"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Wann sagt dein Kind diese Sätze? (optional)"
+            "state" : "needs_review",
+            "value" : "Wann werden sie benutzt? (optional)"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando sua criança diz estas frases? (opcional)"
+            "state" : "needs_review",
+            "value" : "Quando são usadas? (opcional)"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Quando dice queste frasi tuo figlio o tua figlia? (facoltativo)"
+            "state" : "needs_review",
+            "value" : "Quando si usano? (facoltativo)"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "孩子在什么时候说这些？（可选）"
+            "state" : "needs_review",
+            "value" : "什么时候会用到？（可选）"
           }
         }
       }
@@ -31979,7 +31759,7 @@
       }
     },
     "You tapped Cancel, so other devices can't find this one now." : {
-      "comment" : "Receiving device, after the parent cancelled.",
+      "comment" : "Receiving device, after the user cancelled.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -32020,7 +31800,7 @@
       }
     },
     "You tapped Decline, so other devices can't find this one now." : {
-      "comment" : "Receiving device, after the parent declined.",
+      "comment" : "Receiving device, after the user declined.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -32393,91 +32173,91 @@
         }
       }
     },
-    "Your child scrolls to see the rows below here" : {
+    "Scroll to see the rows below here" : {
       "comment" : "A description of the accessibility label for the scroll fold.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "es" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tu hijo o hija se desplaza para ver las filas de debajo"
+            "state" : "needs_review",
+            "value" : "Desplázate para ver las filas que siguen abajo"
           }
         },
         "fr" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Votre enfant fait défiler pour voir les lignes sous celle-ci"
+            "state" : "needs_review",
+            "value" : "Faites défiler pour voir les lignes en dessous"
           }
         },
         "de" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Dein Kind scrollt, um die Zeilen unterhalb zu sehen"
+            "state" : "needs_review",
+            "value" : "Scrolle, um die Zeilen darunter zu sehen"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Sua criança rola para ver as linhas abaixo daqui"
+            "state" : "needs_review",
+            "value" : "Role para ver as linhas abaixo daqui"
           }
         },
         "it" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "Tuo figlio o tua figlia scorre per vedere le righe sotto"
+            "state" : "needs_review",
+            "value" : "Scorri per vedere le righe qui sotto"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
-            "state" : "translated",
-            "value" : "孩子需要滚动才能看到下面的行"
+            "state" : "needs_review",
+            "value" : "滚动即可查看下面的行"
           }
         }
       }
     },
-    "Your child taps these parts of the photo. Your child sees changes when you tap Done." : {
-      "comment" : "Photo scene editor: a photo where the parent draws around things; each part is a tile.",
+    "These parts of the photo are tiles. Changes show when you tap Done." : {
+      "comment" : "Photo scene editor: a photo where the user draws around things; each part is a tile.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Kind tippt auf diese Bereiche des Fotos. Es sieht Änderungen, wenn du auf „Fertig“ tippst."
+            "value" : "Diese Bereiche des Fotos sind Felder. Änderungen erscheinen, wenn du auf „Fertig“ tippst."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tu hijo o hija toca estas zonas de la foto. Verá los cambios cuando toques OK."
+            "value" : "Estas zonas de la foto son casillas. Los cambios aparecen cuando tocas OK."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Votre enfant touche ces zones de la photo. Il voit les changements quand vous touchez OK."
+            "value" : "Ces zones de la photo sont des cases. Les changements apparaissent quand vous touchez OK."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tuo figlio o tua figlia tocca queste aree della foto. Vede le modifiche quando tocchi Fine."
+            "value" : "Queste aree della foto sono caselle. Le modifiche compaiono quando tocchi Fine."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Sua criança toca nestas áreas da foto. Ela vê as mudanças quando você toca em OK."
+            "value" : "Estas áreas da foto são cartões. As mudanças aparecem quando você toca em OK."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "孩子可以轻点照片中的这些区域。你轻点“完成”后，孩子就会看到更改。"
+            "value" : "照片中的这些区域就是卡片。轻点“完成”后会显示更改。"
           }
         }
       }
     },
     "Your picture" : {
-      "comment" : "“What's this?” camera: VoiceOver name of the picture the child just took.",
+      "comment" : "“What's this?” camera: VoiceOver name of the picture the user just took.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -33386,48 +33166,6 @@
         }
       }
     },
-    "“%@” sounds like praise or an instruction. Hum tiles are your child's own voice, so we suggest a phrase your child would say." : {
-      "comment" : "A warning that a phrase might be interpreted as a command or praise, and suggests a different phrase.",
-      "isCommentAutoGenerated" : true,
-      "localizations" : {
-        "es" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«%@» parece un elogio o una orden. Las casillas de Hum son la propia voz de tu hijo o hija, así que te sugerimos una frase que diría tu hijo o hija."
-          }
-        },
-        "fr" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "« %@ » ressemble à une félicitation ou à une consigne. Les cases de Hum sont la propre voix de votre enfant : nous vous suggérons plutôt une phrase que votre enfant dirait."
-          }
-        },
-        "de" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "„%@“ klingt nach Lob oder einer Anweisung. Hum-Felder sind die eigene Stimme deines Kindes, deshalb schlagen wir einen Satz vor, den dein Kind sagen würde."
-          }
-        },
-        "pt-BR" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@” parece um elogio ou uma ordem. Os cartões do Hum são a própria voz da sua criança, então sugerimos uma frase que sua criança diria."
-          }
-        },
-        "it" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "«%@» sembra una lode o un'istruzione. Le caselle di Hum sono la voce di tuo figlio o tua figlia, quindi ti suggeriamo una frase che direbbe lui o lei."
-          }
-        },
-        "zh-Hans" : {
-          "stringUnit" : {
-            "state" : "translated",
-            "value" : "“%@”听起来像表扬或指令。Hum 的卡片是孩子自己的声音，所以我们建议使用孩子会说的话。"
-          }
-        }
-      }
-    },
     "“%@” wants to send “%@” (%@)." : {
       "comment" : "On the receiving device: the sending device's name, the file name, and its size (like 2.1 MB).",
       "localizations" : {
@@ -33523,7 +33261,7 @@
       }
     },
     "“What's this?” camera" : {
-      "comment" : "Settings: toggle for the child's camera that guesses words.",
+      "comment" : "Settings: toggle for the camera that guesses words.",
       "localizations" : {
         "es" : {
           "stringUnit" : {
@@ -33563,42 +33301,42 @@
         }
       }
     },
-    "“Younger” makes any voice higher and a little slower. Apple doesn't include children's voices. For a real child's voice, ask an older sibling or cousin to record tiles: edit a tile, then tap “Record your voice”." : {
+    "“Younger” is higher and a little slower. For a real child's voice, use “Record your voice” in a tile." : {
       "localizations" : {
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Más joven» hace que cualquier voz suene más aguda y un poco más lenta. Apple no incluye voces infantiles; para una voz de niño de verdad, pide a un hermano mayor o a un primo que grabe las casillas (edita una casilla → Grabar tu voz)."
+            "value" : "«Más joven» es más aguda y un poco más lenta. Para una voz infantil real, usa «Grabar tu voz» en una casilla."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« Plus jeune » rend n'importe quelle voix plus aiguë et un peu plus lente. Apple ne propose pas de voix d'enfant ; pour une vraie voix d'enfant, demandez à un grand frère, une grande sœur ou un cousin d'enregistrer les cases (modifier une case → Enregistrer votre voix)."
+            "value" : "« Plus jeune » est plus aiguë et un peu plus lente. Pour une vraie voix d'enfant, utilisez « Enregistrer votre voix » dans une case."
           }
         },
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Jünger“ macht jede Stimme höher und etwas langsamer. Apple hat keine Kinderstimmen; für eine echte Kinderstimme bitte ein älteres Geschwisterkind oder einen Cousin oder eine Cousine, Felder aufzunehmen (Feld bearbeiten → Deine Stimme aufnehmen)."
+            "value" : "„Jünger“ ist höher und etwas langsamer. Für eine echte Kinderstimme nimm „Deine Stimme aufnehmen“ in einem Feld."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Mais jovem” deixa qualquer voz mais aguda e um pouco mais lenta. A Apple não inclui vozes infantis; para uma voz de criança de verdade, peça a um irmão mais velho ou a um primo para gravar os cartões (editar um cartão → Gravar sua voz)."
+            "value" : "“Mais jovem” é mais aguda e um pouco mais lenta. Para uma voz de criança de verdade, use “Gravar sua voz” em um cartão."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Più giovane» rende qualsiasi voce più acuta e un po' più lenta. Apple non include voci di bambini; per una vera voce di bambino, chiedi a un fratello o una sorella più grandi, o a un cugino, di registrare le caselle (modifica una casella → Registra la tua voce)."
+            "value" : "«Più giovane» è più acuta e un po' più lenta. Per una vera voce di bambino, usa «Registra la tua voce» in una casella."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“更年幼”会让任何语音变得更高、稍慢一些。Apple 没有儿童语音；如果想要真正的孩子声音，可以请哥哥姐姐或表兄弟姐妹来录制卡片（编辑卡片 → 录下你的声音）。"
+            "value" : "“更年幼”的声音更高、稍慢一些。想要真正的儿童声音，请在卡片中使用“录下你的声音”。"
           }
         }
       }
@@ -33770,44 +33508,44 @@
         }
       }
     },
-    "A tile with a folder corner opens its own page, like “Food” or “Outside”. Home and Back at the top bring your child out again." : {
+    "A tile with a folder corner opens its own page, like “Food” or “Outside”. Tap Home or Back at the top to return." : {
       "comment" : "Text describing how a folder-cornered tile opens a separate page, like \"Food\" or \"Outside\".",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Feld mit Ordnerecke öffnet eine eigene Seite, wie „Essen“ oder „Draußen“. Mit Start und Zurück oben kommt dein Kind wieder heraus."
+            "value" : "Ein Feld mit Ordnerecke öffnet eine eigene Seite, wie „Essen“ oder „Draußen“. Tippe oben auf Start oder Zurück, um zurückzukehren."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una casilla con esquina de carpeta abre su propia página, como «Comida» o «Afuera». Con Inicio y Atrás, arriba, tu hijo o hija vuelve a salir."
+            "value" : "Una casilla con esquina de carpeta abre su propia página, como «Comida» o «Afuera». Toca Inicio o Atrás, arriba, para volver."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Une case avec un coin de dossier ouvre sa propre page, comme « Manger » ou « Dehors ». Accueil et Retour, en haut, permettent à votre enfant d'en ressortir."
+            "value" : "Une case avec un coin de dossier ouvre sa propre page, comme « Manger » ou « Dehors ». Touchez Accueil ou Retour en haut pour revenir."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Una casella con l'angolo da cartella apre una sua pagina, come «Cibo» o «Fuori». Con Home e Indietro in alto tuo figlio o tua figlia torna fuori."
+            "value" : "Una casella con l'angolo a cartella apre una sua pagina, come «Cibo» o «Fuori». Tocca Home o Indietro in alto per tornare."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um cartão com canto de pasta abre a própria página, como “Comida” ou “Lá fora”. Com Início e Voltar, no topo, sua criança sai de novo."
+            "value" : "Um cartão com canto de pasta abre sua própria página, como “Comida” ou “Lá fora”. Toque em Início ou Voltar, no alto, para retornar."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "带文件夹角标的卡片会打开自己的一页，比如“吃的”或“外面”。孩子可以用顶部的主页和返回按钮回来。"
+            "value" : "带文件夹折角的卡片会打开自己的页面，比如“吃的”或“外面”。轻点顶部的“主页”或“返回”即可回来。"
           }
         }
       }
@@ -33897,7 +33635,7 @@
       }
     },
     "All done!" : {
-      "comment" : "Spoken when a parent tries a tile during setup.",
+      "comment" : "Spoken when the user tries a tile during setup.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -33937,44 +33675,44 @@
         }
       }
     },
-    "Extras for your child's screen" : {
+    "Extras for the board" : {
       "comment" : "A heading for the extras section of the first run.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Extras für den Bildschirm deines Kindes"
+            "value" : "Extras für die Tafel"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Extras para la pantalla de tu hijo o hija"
+            "value" : "Extras para el tablero"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Options pour l'écran de votre enfant"
+            "value" : "Options pour le tableau"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Extra per lo schermo di tuo figlio o tua figlia"
+            "value" : "Extra per la tabella"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Extras para a tela da sua criança"
+            "value" : "Extras para a prancha"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "孩子屏幕上的附加功能"
+            "value" : "沟通板的附加功能"
           }
         }
       }
@@ -34021,44 +33759,44 @@
         }
       }
     },
-    "Grown-up settings are behind the lock" : {
-      "comment" : "Text describing the location of grown-up settings.",
+    "Editing is behind the lock" : {
+      "comment" : "Text describing the location of edit mode.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Die Einstellungen für Erwachsene sind hinter dem Schloss"
+            "value" : "Das Bearbeiten ist hinter dem Schloss"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Los ajustes para adultos están tras el candado"
+            "value" : "La edición está detrás del candado"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les réglages pour adultes sont derrière le cadenas"
+            "value" : "La modification est derrière le verrou"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le impostazioni per adulti sono dietro il lucchetto"
+            "value" : "Le modifiche sono dietro il lucchetto"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os ajustes para adultos ficam atrás do cadeado"
+            "value" : "A edição fica atrás do cadeado"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "家长设置在锁后面"
+            "value" : "编辑功能在锁后面"
           }
         }
       }
@@ -34147,44 +33885,44 @@
         }
       }
     },
-    "Hum speaks as soon as a finger touches a tile. Tapping the same tile again and again is fine, because repeating is talking too." : {
+    "Hum speaks on touch. Tap the same tile as often as you like." : {
       "comment" : "Text describing how to use Hum.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hum spricht, sobald ein Finger ein Feld berührt. Dasselbe Feld immer wieder zu tippen ist in Ordnung, denn Wiederholen ist auch Sprechen."
+            "value" : "Hum spricht beim Berühren. Tippe so oft du willst auf dasselbe Feld."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hum habla en cuanto un dedo toca una casilla. Tocar la misma casilla una y otra vez está bien, porque repetir también es hablar."
+            "value" : "Hum habla al tocar. Toca la misma casilla todas las veces que quieras."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hum parle dès qu'un doigt touche une case. Toucher la même case encore et encore, c'est normal : répéter, c'est aussi parler."
+            "value" : "Hum parle dès qu'on touche. Touchez la même case autant de fois que vous voulez."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Hum parla appena un dito tocca una casella. Toccare la stessa casella più e più volte va bene, perché anche ripetere è parlare."
+            "value" : "Hum parla al tocco. Tocca la stessa casella tutte le volte che vuoi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "O Hum fala assim que um dedo toca um cartão. Tocar o mesmo cartão várias vezes não tem problema, porque repetir também é falar."
+            "value" : "O Hum fala ao toque. Toque no mesmo cartão quantas vezes quiser."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "手指一碰到卡片，Hum 就会说话。反复点同一张卡片也没关系，因为重复也是在说话。"
+            "value" : "一碰到卡片，Hum 就会说话。同一张卡片想点多少次都可以。"
           }
         }
       }
@@ -34232,7 +33970,7 @@
       }
     },
     "I want a snack, please!" : {
-      "comment" : "Spoken when a parent tries a tile during setup.",
+      "comment" : "Spoken when the user tries a tile during setup.",
       "localizations" : {
         "de" : {
           "stringUnit" : {
@@ -34314,50 +34052,50 @@
         }
       }
     },
-    "One tap, one whole phrase" : {
+    "Tap a tile to talk" : {
       "comment" : "Text describing how Hum speaks the moment a finger touches a tile.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ein Tippen, ein ganzer Satz"
+            "value" : "Tippe auf ein Feld, um zu sprechen"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un toque, una frase entera"
+            "value" : "Toca una casilla para hablar"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un toucher, une phrase entière"
+            "value" : "Touchez une case pour parler"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Un tocco, una frase intera"
+            "value" : "Tocca una casella per parlare"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Um toque, uma frase inteira"
+            "value" : "Toque em um cartão para falar"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "点一下，说一整句"
+            "value" : "轻点卡片即可说话"
           }
         }
       }
     },
     "Press and hold the lock in the top corner for 3 seconds. That's where you add tiles, swap in real photos and record voices." : {
-      "comment" : "Text describing the location of the grown-up settings.",
+      "comment" : "Text describing the location of the edit mode.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
@@ -34524,86 +34262,86 @@
         }
       }
     },
-    "Tapped tiles collect in a strip that plays them together. Turn it on once your child starts mixing phrases into new ones." : {
-      "comment" : "Text describing the sentence strip feature, which plays a sentence when a child taps multiple tiles.",
+    "Collects tapped tiles to play them together as a sentence." : {
+      "comment" : "Text describing the sentence strip feature, which plays a sentence when the user taps multiple tiles.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Getippte Felder sammeln sich in einer Leiste, die sie zusammen abspielt. Schalte sie ein, wenn dein Kind anfängt, Sätze neu zu mischen."
+            "value" : "Sammelt angetippte Felder, um sie zusammen als Satz abzuspielen."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Las casillas tocadas se juntan en una tira que las reproduce juntas. Actívala cuando tu hijo o hija empiece a mezclar frases en otras nuevas."
+            "value" : "Reúne las casillas tocadas para reproducirlas juntas como una oración."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Les cases touchées s'ajoutent à une bande qui les lit ensemble. Activez-la quand votre enfant commence à mélanger des phrases pour en faire de nouvelles."
+            "value" : "Rassemble les cases touchées pour les lire ensemble comme une phrase."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Le caselle toccate si raccolgono in una striscia che le riproduce insieme. Attivala quando tuo figlio o tua figlia inizia a mescolare frasi in frasi nuove."
+            "value" : "Raccoglie le caselle toccate per riprodurle insieme come una frase."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Os cartões tocados se juntam em uma faixa que os toca juntos. Ative quando sua criança começar a misturar frases em frases novas."
+            "value" : "Junta os cartões tocados para tocá-los juntos como uma frase."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "点过的卡片会收集到一条句子条里，可以一起播放。等孩子开始把短语组合成新句子时再打开。"
+            "value" : "收集点过的卡片，连成一个句子一起播放。"
           }
         }
       }
     },
-    "This is the fastest. Turn it off if your child often brushes tiles by accident. A tile then speaks when the finger lifts." : {
+    "Fastest. Turn off if tiles get brushed by accident." : {
       "comment" : "Text describing the \"Speak as soon as a finger touches\" option in the first run setup.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Das ist am schnellsten. Schalte es aus, wenn dein Kind oft aus Versehen Felder streift. Dann spricht ein Feld, wenn der Finger loslässt."
+            "value" : "Am schnellsten. Schalte es aus, wenn Felder aus Versehen berührt werden."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Es lo más rápido. Desactívalo si tu hijo o hija suele rozar casillas sin querer. Así, una casilla habla cuando se levanta el dedo."
+            "value" : "Lo más rápido. Desactívalo si se rozan casillas sin querer."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "C'est le plus rapide. Désactivez-le si votre enfant effleure souvent des cases par accident. Une case parle alors quand le doigt se lève."
+            "value" : "Le plus rapide. Désactivez si des cases sont effleurées par accident."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "È il modo più veloce. Disattivalo se tuo figlio o tua figlia sfiora spesso le caselle per sbaglio. Così una casella parla quando il dito si alza."
+            "value" : "Il più veloce. Disattivalo se le caselle vengono sfiorate per sbaglio."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "É o mais rápido. Desligue se sua criança costuma encostar nos cartões sem querer. Aí o cartão fala quando o dedo sai da tela."
+            "value" : "O mais rápido. Desative se os cartões forem tocados sem querer."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "这是最快的方式。如果孩子经常不小心碰到卡片，可以关掉，这样手指抬起时卡片才说话。"
+            "value" : "最快。如果常常不小心碰到卡片，请关闭。"
           }
         }
       }
@@ -34734,126 +34472,126 @@
         }
       }
     },
-    "“Younger” makes any voice a little higher and slower. Apple doesn't have children's voices. For a real child's voice, an older sibling or cousin can record tiles later." : {
+    "“Younger” is a little higher and slower. Want a real child's voice? Record one later." : {
       "comment" : "A description of the \"How it sounds\" slider.",
       "isCommentAutoGenerated" : true,
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "„Jünger“ macht jede Stimme etwas höher und langsamer. Apple hat keine Kinderstimmen. Für eine echte Kinderstimme kann später ein älteres Geschwisterkind oder ein Cousin oder eine Cousine Felder aufnehmen."
+            "value" : "„Jünger“ ist etwas höher und langsamer. Möchtest du eine echte Kinderstimme? Nimm sie später auf."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Más joven» hace que cualquier voz suene un poco más aguda y lenta. Apple no tiene voces infantiles. Para una voz de niño de verdad, un hermano mayor o un primo puede grabar las casillas más tarde."
+            "value" : "«Más joven» es un poco más aguda y lenta. ¿Quieres una voz infantil real? Grábala más adelante."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "« Plus jeune » rend n'importe quelle voix un peu plus aiguë et plus lente. Apple ne propose pas de voix d'enfant. Pour une vraie voix d'enfant, un grand frère, une grande sœur ou un cousin pourra enregistrer les cases plus tard."
+            "value" : "« Plus jeune » est un peu plus aiguë et plus lente. Vous voulez une vraie voix d'enfant ? Enregistrez-la plus tard."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "«Più giovane» rende qualsiasi voce un po' più acuta e lenta. Apple non ha voci di bambini. Per una vera voce di bambino, più avanti un fratello o una sorella più grandi, o un cugino, possono registrare le caselle."
+            "value" : "«Più giovane» è un po' più acuta e lenta. Vuoi una vera voce di bambino? Registrala più tardi."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“Mais jovem” deixa qualquer voz um pouco mais aguda e lenta. A Apple não tem vozes infantis. Para uma voz de criança de verdade, um irmão mais velho ou um primo pode gravar os cartões depois."
+            "value" : "“Mais jovem” é um pouco mais aguda e lenta. Quer uma voz de criança de verdade? Grave depois."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "“更年幼”会让任何语音稍微更高、更慢。Apple 没有儿童语音。如果想要真正的孩子声音，以后可以请哥哥姐姐或表兄弟姐妹来录制卡片。"
+            "value" : "“更年幼”的声音稍高、稍慢。想要真正的儿童声音？以后可以录制。"
           }
         }
       }
     },
-    "Some children like feeling the tap. Some don't." : {
+    "Some people like feeling the tap. Some don't." : {
       "comment" : "First-run setup, Extras step: what the vibration switch does (iPhone only).",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Manche Kinder mögen es, das Tippen zu spüren, andere nicht."
+            "value" : "Manche Menschen spüren das Tippen gern. Manche nicht."
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "A algunos niños les gusta sentir el toque y a otros no."
+            "value" : "A algunas personas les gusta sentir el toque. A otras no."
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Certains enfants aiment sentir le toucher, d'autres non."
+            "value" : "Certaines personnes aiment sentir le toucher. D'autres non."
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Ad alcuni bambini piace sentire il tocco, ad altri no."
+            "value" : "Ad alcune persone piace sentire il tocco. Ad altre no."
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Algumas crianças gostam de sentir o toque, outras não."
+            "value" : "Algumas pessoas gostam de sentir o toque. Outras não."
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "有的孩子喜欢感受到轻点，有的不喜欢。"
+            "value" : "有些人喜欢点按时的触感，有些人不喜欢。"
           }
         }
       }
     },
-    "Keep your child in Hum" : {
+    "Stay in Hum" : {
       "comment" : "First-run setup, Extras step: heading of the Guided Access note (iPhone and iPad).",
       "localizations" : {
         "de" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Dein Kind in Hum halten"
+            "value" : "In Hum bleiben"
           }
         },
         "es" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mantén a tu hijo o hija en Hum"
+            "value" : "Quedarse en Hum"
           }
         },
         "fr" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Garder votre enfant dans Hum"
+            "value" : "Rester dans Hum"
           }
         },
         "it" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Tieni tuo figlio o tua figlia in Hum"
+            "value" : "Restare in Hum"
           }
         },
         "pt-BR" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "Mantenha sua criança no Hum"
+            "value" : "Ficar no Hum"
           }
         },
         "zh-Hans" : {
           "stringUnit" : {
             "state" : "needs_review",
-            "value" : "让孩子留在 Hum 中"
+            "value" : "停留在 Hum 中"
           }
         }
       }

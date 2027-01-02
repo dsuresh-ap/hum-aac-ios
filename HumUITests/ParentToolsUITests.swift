@@ -9,18 +9,18 @@ final class ParentToolsUITests: XCTestCase {
         continueAfterFailure = false
     }
 
-    /// Scenario: the parent pastes the phrases their child says. Each line becomes one whole tile;
-    /// praise and phrases already on the board are left out, with a note.
+    /// Scenario: words and phrases are pasted. Each line becomes one tile, as written. One that is
+    /// already on a board is still offered, with a note.
     @MainActor
     func testPastePhrases() {
         let app = launchHum(["-skipFirstRun", "-startInParent"])
         el(app, "addMenu").tap()
         app.buttons["Paste phrases…"].firstMatch.tap()
-        let editor = app.textViews["Phrases, one per line"].firstMatch
+        let editor = app.textViews["Words or phrases, one per line"].firstMatch
         XCTAssertTrue(editor.waitForExistence(timeout: 3))
         editor.typeText("To infinity and beyond!\nGood job\nNo thank you\nAll aboard!")
-        let add = app.buttons["Add 2"].firstMatch
-        XCTAssertTrue(add.waitForExistence(timeout: 3), "Only the two new, non-praise phrases are offered")
+        let add = app.buttons["Add 4"].firstMatch
+        XCTAssertTrue(add.waitForExistence(timeout: 3), "Every line is offered")
         add.tap()
         XCTAssertTrue(el(app, "editTile.To infinity and beyond").waitForExistence(timeout: 3), "The whole phrase is one tile")
         XCTAssertTrue(el(app, "editTile.All aboard").exists)
@@ -57,7 +57,7 @@ final class ParentToolsUITests: XCTestCase {
         let app = launchHum()
         el(app, "firstRun.start").tap()
         for _ in 0..<3 { app.buttons["Next"].firstMatch.tap() }
-        let card = app.staticTexts["Keep your child in Hum"]
+        let card = app.staticTexts["Stay in Hum"]
         scrollTo(app, card)
         XCTAssertTrue(card.exists, "The Extras step explains Guided Access")
         app.buttons["Next"].firstMatch.tap()

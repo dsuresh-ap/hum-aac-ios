@@ -1,5 +1,9 @@
 # Coding Agent Prompt — "Hum" (free, open-source AAC for Gestalt Language Processors) — v3
 
+> **Changed since this was written (January 2027):** Hum is for any AAC user, at any age: single words,
+> phrases or sentences. The checks on praise phrases and split gestalts are gone, and the app's text says
+> "edit mode", not "grown-up settings". Where this brief says otherwise, follow [`AGENTS.md`](AGENTS.md).
+
 Copy everything below the line into your coding agent.
 
 ---

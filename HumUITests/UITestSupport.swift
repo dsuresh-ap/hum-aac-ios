@@ -21,7 +21,7 @@ extension XCTestCase {
     /// simulator. `ChildModeUITests.testThreeAndAHalfSecondHoldOpensGrownUpMode` checks the real timing.
     func openParentMode(_ app: XCUIApplication, file: StaticString = #filePath, line: UInt = #line) {
         el(app, "editGate").press(forDuration: 5)
-        XCTAssertTrue(el(app, "exitParentMode").waitForExistence(timeout: 5), "Holding the lock should open grown-up settings", file: file, line: line)
+        XCTAssertTrue(el(app, "exitParentMode").waitForExistence(timeout: 5), "Holding the lock should open edit mode", file: file, line: line)
     }
 
     /// Taps an editor toolbar button. On iPhone some of them sit in the toolbar's "More" (⋯) menu.

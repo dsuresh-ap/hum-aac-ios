@@ -42,7 +42,7 @@ struct EditBand: View {
                 // A scene's help is under the photo.
                 if board.isScene {
                     if !tight {
-                        Text("Your child taps these parts of the photo. Your child sees changes when you tap Done.")
+                        Text("These parts of the photo are tiles. Changes show when you tap Done.")
                             .font(.callout).foregroundStyle(.secondary)
                     }
                 } else if tight {
@@ -51,7 +51,7 @@ struct EditBand: View {
                             .font(.footnote).foregroundStyle(.secondary).lineLimit(1).minimumScaleFactor(0.8)
                     }
                 } else {
-                    Text("Tap a tile to change it. Tap an empty spot to add one. To move a tile, drag it. To put a tile inside a folder, drop it on the folder's Open button. Your child sees changes when you tap Done.")
+                    Text("Tap a tile to change it. Tap an empty spot to add one. To move a tile, drag it. To put a tile inside a folder, drop it on the folder's Open button. Changes show when you tap Done.")
                         .font(.callout)
                         .foregroundStyle(.secondary)
                 }

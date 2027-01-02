@@ -1,6 +1,6 @@
 # Contributing to Hum
 
-Thank you for helping! Hum is used by young children to communicate, so a few rules come before
+Thank you for helping! People use Hum to communicate, so a few rules come before
 everything else. Please read them before opening a pull request.
 
 ## Product rules (non-negotiable)
@@ -20,8 +20,8 @@ everything else. Please read them before opening a pull request.
 
 ## How to contribute
 
-- **Bugs and ideas:** open an issue. For anything about the child-facing experience, describe how it
-  affects a child who is a Gestalt Language Processor.
+- **Bugs and ideas:** open an issue. For anything about the boards people talk with, describe
+  how it affects them.
 - **Code:** fork, branch, and open a PR. Keep PRs small and focused.
   - Every source file starts with:
     ```swift
@@ -30,9 +30,9 @@ everything else. Please read them before opening a pull request.
     ```
   - Run `swift test --package-path Packages/HumConfig` and build the `Hum` scheme for macOS and iOS.
   - `Packages/HumConfig` must stay dependency-free and Linux-compatible.
-  - Plain, warm language in all parent-facing text; no jargon.
+  - Plain, warm language in all text; no jargon. Keep it generic: Hum is for any AAC user, at any age.
 - **Boards and examples:** new example configs in `examples/` must pass `hum-config validate` and follow
-  the GLP rules in [`docs/CONFIG.md`](docs/CONFIG.md).
+  the rules in [`docs/CONFIG.md`](docs/CONFIG.md).
 
 ## Code of conduct
 

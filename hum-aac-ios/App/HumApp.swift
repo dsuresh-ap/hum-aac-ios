@@ -16,7 +16,7 @@ struct HumApp: App {
     #endif
 
     init() {
-        // Emoji search words and the praise check in Hum's language (HumConfig's own lists are English).
+        // Emoji search words in Hum's language (HumConfig's own list is English).
         ContentLanguage.install()
         // UI tests start from a clean, in-memory store and fresh settings.
         let testing = UITestLaunch.isActive

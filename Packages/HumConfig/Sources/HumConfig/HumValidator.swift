@@ -3,7 +3,7 @@
 
 import Foundation
 
-/// Checks that need more than the JSON Schema: unique IDs, grid placement, links, and GLP rules.
+/// Checks that need more than the JSON Schema: unique IDs, grid placement and links.
 public enum HumValidator {
     /// Supported grid sizes (inclusive). Rows go up to 20 because a tall board scrolls down.
     public static let rowRange = 1...20
@@ -71,9 +71,6 @@ public enum HumValidator {
                 }
                 if tile.imageCredit != nil && tile.image == nil {
                     issues.append(.init(.warning, .creditWithoutPicture(tName), path: tPath + "/imageCredit"))
-                }
-                if let phrase = GLPRules.discouragedPhrase(in: tile.spokenText) ?? GLPRules.discouragedPhrase(in: tile.label) {
-                    issues.append(.init(.warning, .praisePhrase(tName, phrase: phrase), path: tPath))
                 }
             }
         }

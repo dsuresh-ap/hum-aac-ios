@@ -172,7 +172,7 @@ private struct VoiceStyleSection: View {
         } header: {
             Text("How it sounds")
         } footer: {
-            Text("“Younger” makes any voice higher and a little slower. Apple doesn't include children's voices. For a real child's voice, ask an older sibling or cousin to record tiles: edit a tile, then tap “Record your voice”.")
+            Text("“Younger” is higher and a little slower. For a real child's voice, use “Record your voice” in a tile.")
         }
     }
 }
@@ -253,7 +253,7 @@ private struct TilesSection: View {
         } header: {
             Text("Tiles")
         } footer: {
-            Text("The sentence strip collects tapped tiles so your child can play them together. Turn it on when your child starts mixing words into new sentences. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it, so your child learns the path. All three start off, and each tile always speaks on its own.")
+            Text("The sentence strip collects tapped tiles to play them together. The history box shows what was said recently, so you can catch up if you missed it. The word finder looks up a word and lights up the way to its tile without saying it. All three start off, and each tile always speaks on its own.")
         }
     }
 }
@@ -293,7 +293,7 @@ private struct WhatsThisSection: View {
         } header: {
             Text("What's this?")
         } footer: {
-            Text("Adds a camera button at the top of your child's board. Your child points the camera at something, and Hum shows up to three words for it. A word speaks only when your child taps it. Hum makes its guesses on this device, and they can be wrong. Pictures aren't kept.")
+            Text("Take a picture, and Hum offers up to three words to tap. It works on this device and can be wrong. Pictures aren't kept.")
         }
     }
 
@@ -339,16 +339,16 @@ private struct GrownUpLockSection: View {
     var body: some View {
         @Bindable var settings = model.settings
         Section {
-            Picker("To open grown-up settings", selection: $settings.editGate) {
+            Picker("To open edit mode", selection: $settings.editGate) {
                 Text("Press and hold the lock (3 seconds)").tag(DeviceSettings.EditGate.holdLock)
                 #if os(iOS)
                 Text("Two-finger triple-tap").tag(DeviceSettings.EditGate.twoFingerTripleTap)
                 #endif
             }
         } header: {
-            Text("Grown-up lock")
+            Text("Edit lock")
         } footer: {
-            Text("To keep your child in Hum on iPad or iPhone, turn on Guided Access. Go to Settings → Accessibility → Guided Access.")
+            Text("To stay in Hum on iPad or iPhone, use Settings → Accessibility → Guided Access.")
         }
     }
 }
@@ -393,7 +393,7 @@ private struct VoiceRow: View {
 /// What Hum says to show off a voice. Spoken in the device's language, so they're translated too.
 enum SpeechSamples {
     static var tryVoice: String { String(localized: "Let's go to the park!", comment: "Spoken to try out a voice or the voice settings.") }
-    static var voicePreview: String { String(localized: "Hi! Let's play!", comment: "Spoken when a parent previews one voice in the list.") }
+    static var voicePreview: String { String(localized: "Hi! Let's play!", comment: "Spoken when the user previews one voice in the list.") }
 }
 
 /// Shown while only robotic "compact" voices are installed: the one-time steps to get natural ones.

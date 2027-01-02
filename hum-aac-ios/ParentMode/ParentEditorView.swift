@@ -104,7 +104,7 @@ struct ParentEditorView: View {
             .alert("Tip: lock the app with Guided Access", isPresented: $showGuidedAccessTip) {
                 Button("Got it", role: .cancel) { model.settings.hasSeenGuidedAccessTip = true }
             } message: {
-                Text("To keep your child inside Hum, turn on Guided Access in Settings → Accessibility → Guided Access. Then triple-click the side (or Home) button while Hum is open.")
+                Text("To stay in Hum, turn on Guided Access in Settings → Accessibility → Guided Access. Then triple-click the side (or Home) button while Hum is open.")
             }
             .task {
                 #if os(iOS)
@@ -202,7 +202,7 @@ struct ParentEditorView: View {
             } label: {
                 Label("Add", systemImage: "plus")
             }
-            .help("Add a tile, a folder, or many phrases at once")
+            .help("Add a tile, a folder, or many tiles at once")
             .accessibilityIdentifier("addMenu")
 
             Menu {
@@ -244,7 +244,7 @@ struct ParentEditorView: View {
                 } label: {
                     Label("Help me set up", systemImage: "sparkles")
                 }
-                .help("Suggest tiles from what your child says")
+                .help("Get tile ideas")
                 .accessibilityIdentifier("aiHelper")
             }
 
@@ -253,7 +253,7 @@ struct ParentEditorView: View {
             } label: {
                 Label("History", systemImage: "clock.arrow.circlepath")
             }
-            .help("What your child said recently")
+            .help("What was said recently")
             .accessibilityIdentifier("history")
 
             Button {
@@ -270,7 +270,7 @@ struct ParentEditorView: View {
             } label: {
                 Label("Settings", systemImage: "gearshape")
             }
-            .help("Voice, tiles and the grown-up lock")
+            .help("Voice, tiles and the lock")
             .accessibilityIdentifier("settings")
             #endif
         }

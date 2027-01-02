@@ -22,11 +22,11 @@ hum-aac-ios/
 │  ├─ ChildMode/                 BoardGridView, TileView, HomeButton, EditGate
 │  ├─ ParentMode/                Edit grid, TileEditor sheet, BoardManager, Settings, Share & Sync, DevLatency
 │  ├─ Onboarding/                First-run flow
-│  ├─ AI/                        (M5) FoundationModels helpers, @Generable types, GLP rule checks
+│  ├─ AI/                        (M5) FoundationModels helpers, @Generable types, ProposalChecker
 │  ├─ Intents/                   (M4) App Intents + pending-change queue
 │  ├─ Resources/                 starter.hum (packed from examples/starter/), starter.<language>.hum, starter-1.0.hum.json
-│  ├─ *.xcstrings                String Catalogs (Localizable, InfoPlist, AppShortcuts, EmojiKeywords,
-│  │                             PraisePhrases); see docs/LOCALIZATION.md
+│  ├─ *.xcstrings                String Catalogs (Localizable, InfoPlist, AppShortcuts, EmojiKeywords);
+│  │                             see docs/LOCALIZATION.md
 │  └─ PrivacyInfo.xcprivacy
 ├─ HumTests/  HumUITests/
 ├─ Packages/HumConfig/           dependency-free Swift package (library + `hum-config` CLI), builds on macOS AND Linux
@@ -66,7 +66,7 @@ optional, delete rules `.cascade`/`.nullify` only, no ordered relationships.
 @Model final class Tile {
   var id: UUID = UUID()
   var label: String = ""
-  var spokenText: String = ""         // one whole gestalt
+  var spokenText: String = ""         // a word, a phrase or a sentence
   var functionRaw: String?            // protest | request | connection | comment | regulation | other
   var colorHex: String?
   var linkedBoardID: UUID?            // plain UUID, not a relationship (no cycles, survives deletes)
@@ -231,9 +231,9 @@ AVAudioEngine (kept running while Hum is used; rests after a minute without a ta
   written and compiled behind a feature flag; it only works once the entitlement is approved for the
   App ID. Until then the PCC option is hidden.
 - Only text (parent's request + labels/spokenText/function tags) is sent. Never images/audio.
-- Output → `HumConfig` DTOs → same validator → `GLPRuleCheck` (rejects/fixes praise/reward/compliance phrases,
-  split gestalts, removals, protest-tile demotion) → a checklist preview inside the helper (every tile,
-  its emoji and where it goes; Merge only — "Replace everything" makes no sense for suggestions) → parent
+- Output → `HumConfig` DTOs → `ProposalChecker` (tidies labels and emoji, keeps the user's own words as written,
+  drops repeats; changed 2027-01: no check on which words are allowed, and the prompts fit any AAC user) →
+  a checklist preview inside the helper (every tile, its emoji and where it goes; Merge only — "Replace everything" makes no sense for suggestions) → parent
   taps **Add** → the same `MergePlanner` merge as a file import, one undo step. (Changed 2026-10: the
   separate Import Preview hop with a Merge/Replace choice confused parents.) "Paste phrases" uses the
   same checklist and checks without any model.
@@ -380,7 +380,7 @@ SDK-27-only code paths via `#if compiler`/`#available` (FoundationModels PCC sym
 | M2 | Edit gate, tile add/edit/move/hide/delete with photos, boards + links, settings, voices + Personal Voice, first-run | Mac + iPad |
 | M3 | `.hum` import/export + preview + merge rules + undo, UTType/document type, recorded audio, sentence strip | all |
 | M4 | iCloud sync + resolver, OBF/OBZ, App Intents + pending queue | all |
-| M5 | Foundation Models helpers + GLP checks | all |
+| M5 | Foundation Models helpers | all |
 | M6 | Accessibility, String Catalog, README, screenshots, **design pass** (kid-friendly UI, easy parent setup) | all |
 
 Each milestone ends with: all 3 platforms build, tests pass, `docs/CHANGELOG.md` updated.
@@ -390,8 +390,7 @@ Each milestone ends with: all 3 platforms build, tests pass, `docs/CHANGELOG.md`
 Cloud agents (Claude Code on the web) run in **Linux** containers — no Xcode, so they can't build the app.
 They are a great fit for the dependency-free parts, which we deliberately keep Linux-clean:
 - HumConfig: OBF/OBZ converter, inflate/zip hardening, validator edge cases, golden-file tests.
-- `schema/`, `examples/`, `docs/CONFIG.md`, `AGENTS.md`, README/GLP background, CONTRIBUTING.
-- GLP rule-check engine (pure Swift, string rules) + its adversarial test corpus.
+- `schema/`, `examples/`, `docs/CONFIG.md`, `AGENTS.md`, README, CONTRIBUTING.
 App/UI/audio/SwiftData work stays local (this machine, Xcode MCP).
 
 ## 13. Open questions

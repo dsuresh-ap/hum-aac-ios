@@ -4,9 +4,9 @@
 import SwiftUI
 import HumConfig
 
-/// "Help me set up": the parent-only AI helper. Three steps on one page:
-/// 1. tell it about your child, 2. see the suggested tiles, 3. tick the ones you want and add them.
-/// Nothing changes until the parent taps Add.
+/// "Help me set up": the AI helper. Three steps on one page:
+/// 1. say what you need, 2. see the suggested tiles, 3. tick the ones you want and add them.
+/// Nothing changes until the user taps Add.
 struct AIHelperView: View {
     @Environment(AppModel.self) private var model
     @Environment(\.dismiss) private var dismiss
@@ -16,8 +16,8 @@ struct AIHelperView: View {
 
         var title: String {
             switch self {
-            case .describe: String(localized: "Describe your child")
-            case .capture: String(localized: "Paste their phrases")
+            case .describe: String(localized: "Describe what you need")
+            case .capture: String(localized: "Paste words or phrases")
             }
         }
     }
@@ -53,7 +53,7 @@ struct AIHelperView: View {
             #if os(iOS)
             .navigationBarTitleDisplayMode(.inline)
             #endif
-            // "Close", not "Done": Return must never close this page while the parent is typing.
+            // "Close", not "Done": Return must never close this page while the user is typing.
             .toolbar { ToolbarItem(placement: .cancellationAction) { Button("Close") { dismiss() } } }
             .alert("The helper couldn't finish", isPresented: Binding(get: { errorMessage != nil }, set: { if !$0 { errorMessage = nil } })) {
                 Button("OK", role: .cancel) {}
@@ -72,9 +72,9 @@ struct AIHelperView: View {
     private var introSection: some View {
         Section {
             VStack(alignment: .leading, spacing: 14) {
-                Label("Get tile ideas from what your child says", systemImage: "sparkles")
+                Label("Get tile ideas", systemImage: "sparkles")
                     .font(.title3.weight(.semibold))
-                Text("Tell the helper about your child, or paste phrases they say. It suggests whole-phrase tiles, and you choose which ones to add.")
+                Text("Describe what you need, or paste words or phrases. You choose which tiles to add.")
                 VStack(alignment: .leading, spacing: 8) {
                     Label("Only your words and your tiles' text are used, never photos or recordings.", systemImage: "text.bubble")
                     Label("Runs on this device by default.", systemImage: "lock")
@@ -103,13 +103,13 @@ struct AIHelperView: View {
             .labelsHidden()
             switch feature {
             case .describe:
-                TextField("For example, my child loves trains and says “all aboard!” when they want to go.", text: $describeText, axis: .vertical)
+                TextField("e.g. Tiles for a train trip, like “all aboard!” and “window seat”", text: $describeText, axis: .vertical)
                     .lineLimit(3...8)
                     .focused($focus, equals: .describe)
             case .capture:
                 ZStack(alignment: .topLeading) {
                     if phrasesText.isEmpty {
-                        Text("One phrase per line, exactly as your child says it")
+                        Text("One word or phrase per line")
                             .foregroundStyle(.tertiary)
                             .padding(.top, 8).padding(.leading, 5)
                             .allowsHitTesting(false)
@@ -119,7 +119,7 @@ struct AIHelperView: View {
                         .frame(minHeight: 110)
                         .scrollContentBackground(.hidden)
                 }
-                TextField("When does your child say these? (optional)", text: $contextText, axis: .vertical)
+                TextField("When are these used? (optional)", text: $contextText, axis: .vertical)
                     .lineLimit(1...4)
                     .focused($focus, equals: .context)
             }
@@ -148,8 +148,8 @@ struct AIHelperView: View {
             Text("1. Tell the helper")
         } footer: {
             Text(feature == .describe
-                 ? "Put the phrases your child really says in quotes, so they're kept exactly."
-                 : "Each line becomes one tile with the full phrase. Don't need suggestions? Use Add → Paste phrases instead.")
+                 ? "Put exact words in quotes to keep them as they are."
+                 : "Each line becomes a tile. Don't need suggestions? Use Add → Paste phrases instead.")
         }
     }
 

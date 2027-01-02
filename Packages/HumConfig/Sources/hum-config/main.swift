@@ -14,7 +14,7 @@ import HumConfig
 
 let usage = """
     Usage:
-      hum-config validate <file>...        Check .hum or hum.json files against the Hum format and GLP rules
+      hum-config validate <file>...        Check .hum or hum.json files against the Hum format
       hum-config pack <folder> <out.hum>   Zip a folder (hum.json + media/) into a .hum package
       hum-config unpack <file.hum> <folder> Extract a .hum package into a folder
     """

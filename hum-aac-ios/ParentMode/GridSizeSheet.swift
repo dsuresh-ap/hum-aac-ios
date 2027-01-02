@@ -71,7 +71,7 @@ struct GridSizeSheet: View {
 
     private var footer: String {
         moving > 0
-            ? String(localized: "\(moving) tiles move. The order stays the same: left to right, then top to bottom. Your child may need time to find them again.")
+            ? String(localized: "\(moving) tiles move, but the order stays the same. It may take time to find them again.")
             : String(localized: "No tiles move.")
     }
 
@@ -143,7 +143,7 @@ private struct ScreenPreview: View {
             .frame(height: shownHeight + 6, alignment: .top)
 
             if layout.scrolls {
-                Label("Faded rows are below the screen. Your child scrolls down to reach them.", systemImage: "arrow.down")
+                Label("Scroll down to reach the faded rows.", systemImage: "arrow.down")
                     .font(.footnote).foregroundStyle(.secondary)
             }
         }
@@ -175,7 +175,7 @@ private struct ScreenPreview: View {
         var text = String(localized: "\(columns) tiles across.") + " " + String(localized: "\(rows) rows.")
         if layout.scrolls, area != .zero {
             let visible = GridMetrics.visibleRows(in: area, rows: rows, columns: columns, spacing: spacing)
-            text += " " + String(localized: "\(visible) rows fit on the screen. Your child scrolls to reach the rest.")
+            text += " " + String(localized: "\(visible) rows fit on the screen. Scroll to reach the rest.")
         }
         return text
     }

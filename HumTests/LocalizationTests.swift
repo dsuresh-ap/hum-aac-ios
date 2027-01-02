@@ -43,7 +43,7 @@ struct LocalizationTests {
 
     @Test func checkerNotesAreTranslatable() {
         #expect(ProposalNote.alreadyOnBoards(phrase: "Hi!").localizedText == "“Hi!” is already on your boards.")
-        #expect(ProposalNote.keptWhole(phrase: "to infinity and beyond!").localizedText == ProposalNote.keptWhole(phrase: "to infinity and beyond!").text)
+        #expect(ProposalNote.keptAsWritten(phrase: "to infinity and beyond!").localizedText == ProposalNote.keptAsWritten(phrase: "to infinity and beyond!").text)
     }
 }
 
@@ -86,11 +86,11 @@ struct StarterLanguageTests {
 struct ContentLanguageTests {
     @Test func translatedListsAreSplitIntoWords() {
         #expect(ContentLanguage.words("zumo, jugo ,", key: "🧃") == ["zumo", "jugo"])
-        #expect(ContentLanguage.words("good job", key: "good job").isEmpty, "No translation: nothing to add")
+        #expect(ContentLanguage.words("juice", key: "juice").isEmpty, "No translation: nothing to add")
     }
 
-    /// Every emoji and praise phrase in HumConfig is in the app's catalogs, so translators see them all.
-    @Test func catalogsCoverHumConfigsLists() throws {
+    /// Every emoji in HumConfig is in the app's catalog, so translators see them all.
+    @Test func catalogCoversHumConfigsList() throws {
         func keys(_ name: String) throws -> Set<String> {
             let data = try Data(contentsOf: repoRoot.appendingPathComponent("hum-aac-ios/\(name).xcstrings"))
             let json = try #require(try JSONSerialization.jsonObject(with: data) as? [String: Any])
@@ -99,7 +99,6 @@ struct ContentLanguageTests {
         #expect(ContentLanguage.emojiKey("🧃") == "emoji_1F9C3")
         let emoji = Set(EmojiSuggester.categories.flatMap(\.entries).map { ContentLanguage.emojiKey($0.emoji) })
         #expect(emoji.subtracting(try keys("EmojiKeywords")).isEmpty, "Run the generator in docs/LOCALIZATION.md")
-        #expect(Set(GLPRules.discouragedPhrases).subtracting(try keys("PraisePhrases")).isEmpty, "Run the generator in docs/LOCALIZATION.md")
     }
 }
 
@@ -116,11 +115,11 @@ struct TranslationTests {
     @Test(arguments: languages)
     func everyLanguageShips(_ language: String) throws {
         let strings = try bundle(language)
-        for table in ["Localizable", "EmojiKeywords", "PraisePhrases", "InfoPlist"] {
+        for table in ["Localizable", "EmojiKeywords", "InfoPlist"] {
             #expect(strings.path(forResource: table, ofType: "strings") != nil, "\(language): \(table) is missing")
         }
         // A string every language translates, so it must not come back as the English key.
-        #expect(strings.localizedString(forKey: "Grown-up settings", value: nil, table: nil) != "Grown-up settings")
+        #expect(strings.localizedString(forKey: "Edit mode", value: nil, table: nil) != "Edit mode")
     }
 
     @Test func pluralsFollowEachLanguage() throws {
@@ -149,7 +148,7 @@ struct ImportProblemTextTests {
          .boardTooSmall(board), .duplicateTileID(tile), .folderNeedsLabel(board: board),
          .outsideGrid(tile, board: board, row: 9, column: 1, rows: 2, columns: 2),
          .sameSpot(tile, otherTile: "park", row: 0, column: 1, board: board), .missingLink(tile), .creditWithoutPicture(tile),
-         .praisePhrase(tile, phrase: "good job"), .missingMedia(tile: "dog", path: "media/dog.jpg"),
+         .missingMedia(tile: "dog", path: "media/dog.jpg"),
          .missingPhoto(board, path: "media/park.jpg"), .homeIsAScene(board), .noArea(tile, board: board), .areaOutsidePhoto(tile),
          .other("Something else.")]
     }

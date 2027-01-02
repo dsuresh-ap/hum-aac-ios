@@ -364,16 +364,12 @@ struct TileEditorSheet: View {
                 .help("Hear the phrase")
             }
             .id(Field.phrase)
-            if let phrase = GLPRules.discouragedPhrase(in: spokenText) {
-                Text("“\(phrase)” sounds like praise or an instruction. Hum tiles are your child's own voice, so we suggest a phrase your child would say.")
-                    .font(.footnote).foregroundStyle(.orange)
-            }
         } header: {
             Text(folderFirst ? "Say something when it opens? (optional)" : "What does this tile say?")
         } footer: {
             Text(folderFirst
                  ? "Leave empty to just open the folder."
-                 : "Type the full phrase, just the way your child says it, even if it's from a show or a song. Don't split it into single words.")
+                 : "Type a word, a phrase or a full sentence.")
         }
     }
 
@@ -424,7 +420,7 @@ struct TileEditorSheet: View {
                     .font(.footnote).foregroundStyle(.orange)
             }
         } footer: {
-            Text("Optional. Record the phrase with the same tune and rhythm your child knows. The tile plays your recording instead of the computer voice. It stays on this device.")
+            Text("Optional. Your recording plays instead of the computer voice.")
         }
     }
 
@@ -444,7 +440,7 @@ struct TileEditorSheet: View {
         } header: {
             Text("Folder")
         } footer: {
-            Text("A folder tile opens another page of tiles, like “Food” or “Outside”. Your child comes back with the Back or Home button.")
+            Text("A folder tile opens another page of tiles, like “Food” or “Outside”. Use the Back or Home button to return.")
         }
     }
 
