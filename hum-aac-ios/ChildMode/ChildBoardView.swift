@@ -20,6 +20,7 @@ struct ChildBoardView: View {
     #endif
     /// Tighter margins on iPhone so 4 columns stay close to the 88 pt minimum tile width.
     private var padding: CGFloat { sizeClass == .compact ? 8 : Theme.gridPadding }
+    private var spacing: CGFloat { sizeClass == .compact ? 8 : Theme.gridSpacing }
     @State private var showFinder = false
     @State private var showCamera = false
 
@@ -39,7 +40,7 @@ struct ChildBoardView: View {
                         // Its own identity, so one scene's pressed area never shows on the next.
                         SceneView(snapshot: snapshot, scene: scene).id(snapshot.boardID)
                     } else {
-                        BoardGrid(snapshot: snapshot, spacing: sizeClass == .compact ? 8 : Theme.gridSpacing)
+                        BoardGrid(snapshot: snapshot, spacing: spacing)
                     }
                 }
                 .padding(padding)
@@ -49,6 +50,8 @@ struct ChildBoardView: View {
             }
         }
         .background(Theme.background)
+        // The tile size slider counts with the same space between tiles.
+        .onChange(of: spacing, initial: true) { model.childBoardSpacing = spacing }
         .sheet(isPresented: $showFinder) {
             WordFinderView(purpose: .child) { model.startFinding($0) }
         }

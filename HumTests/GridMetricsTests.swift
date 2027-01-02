@@ -50,6 +50,19 @@ struct GridMetricsTests {
         #expect(GridMetrics.maxColumns(across: 50, spacing: 12) == 1)
     }
 
+    /// The tile size slider counts with the child's tighter spacing on iPhone, so a 402 pt wide screen
+    /// (386 pt for the board) offers 4 across. With the editor's 12 pt it stopped at 3.
+    @Test @MainActor func iPhoneOffersFourAcross() {
+        let model = makeModel(starter: false)
+        model.childBoardSpacing = 8
+        model.childBoardArea = CGSize(width: 386, height: 640)
+        #expect(model.fittingColumns == 4)
+        #expect(GridMetrics.tileWidth(across: 386, columns: 4, spacing: 8) >= GridMetrics.minimumTile)
+        // A narrower iPhone (375 pt wide) still stops at 3: 4 would be under 88 pt.
+        model.childBoardArea = CGSize(width: 359, height: 560)
+        #expect(model.fittingColumns == 3)
+    }
+
     // MARK: Folding iPhone, partly folded
 
     /// No tile touches the fold. The first and last tiles stay at the edges, all tiles keep one size.
