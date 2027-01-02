@@ -21,6 +21,9 @@
   tile to a folder or replacing its picture no longer clears the earlier undo steps.
 - Undo in the editor brings back a photo or recording that was replaced or removed. Before, it put back the
   words but kept the new photo, and a removed recording was lost.
+- **Fixed:** with iCloud sync, a new tile size could send tiles to the "needs a spot" tray when another
+  device got only part of the change first. Hum now waits until iCloud is quiet before it repairs spots.
+  A file exported meanwhile keeps every tile.
 - Importing the same file twice no longer leaves two boards called "Home": the imported folder keeps its name.
 - Recordings of boards that aren't showing leave memory when there are many. Saved speech files unused for
   a month are deleted.

@@ -97,7 +97,9 @@ final class AppModel {
         container = Persistence.makeContainer(iCloud: on)
         store = BoardStore(context: container.mainContext)
         observeRemoteChanges()
-        if on { SyncResolver.resolve(in: context) }
+        sync.forgetUnfinishedImport()
+        if on { SyncResolver.resolve(in: context, positions: false) }
+        schedulePositionRepair()
         editBoard(nil)
         goHome()
     }
@@ -118,7 +120,12 @@ final class AppModel {
         ) { [weak self] _ in
             MainActor.assumeIsolated {
                 self?.scheduleConflictRepair()
+                self?.schedulePositionRepair()
             }
+        }
+        sync.onImportFinished = { [weak self] in
+            guard let self, positionsNeedRepair else { return }
+            schedulePositionRepair()
         }
     }
 
@@ -136,13 +143,38 @@ final class AppModel {
         }
     }
 
-    /// Repairs now instead of later. Called before a board shows, so the child never sees two Homes or
-    /// two tiles fighting over one spot.
+    /// How long iCloud must be quiet before tiles that clash are repaired (tests make it shorter).
+    @ObservationIgnored var positionRepairDelay: Duration = .seconds(30)
+    /// Set while tiles may clash and nobody has looked yet.
+    @ObservationIgnored private var positionsNeedRepair = false
+    @ObservationIgnored private var positionRepair: Task<Void, Never>?
+
+    /// Repairs tiles that clash or sit outside the grid, once no change has arrived for
+    /// `positionRepairDelay` and no download is unfinished. Every new change starts the wait again.
+    /// Meanwhile the child's board shows one of two tiles in a spot, and the other isn't lost.
+    private func schedulePositionRepair() {
+        positionsNeedRepair = true
+        positionRepair?.cancel()
+        let (delay, start) = (positionRepairDelay, ContinuousClock.now)
+        positionRepair = Task { [weak self] in
+            try? await Task.sleep(for: delay)
+            guard !Task.isCancelled, let self else { return }
+            // Hum was in the background meanwhile: iCloud needs time to go on first.
+            guard ContinuousClock.now - start < delay + .seconds(5) else { return schedulePositionRepair() }
+            // `onImportFinished` starts this again.
+            guard !sync.importUnfinished else { return }
+            positionsNeedRepair = false
+            if !SyncResolver.resolve(in: context).isEmpty { scheduleSnapshotRefresh() }
+        }
+    }
+
+    /// Repairs now instead of later. Called before a board shows, so the child never sees two Homes.
+    /// Tiles that clash wait for `schedulePositionRepair`.
     private func repairConflictsIfWaiting() {
         guard let waiting = conflictRepair else { return }
         waiting.cancel()
         conflictRepair = nil  // a change that arrives from here on gets its own repair
-        SyncResolver.resolve(in: context)
+        SyncResolver.resolve(in: context, positions: false)
     }
 
     // MARK: Imports
@@ -276,6 +308,8 @@ final class AppModel {
         Task { await upgradeVoiceIfBetterInstalled() }
         speech.start()
         observeRemoteChanges()
+        // Hum may have closed last time before it could repair tiles that clash.
+        if iCloudActive { schedulePositionRepair() }
         observeVoiceChanges()
         if !needsFirstRun, ((try? context.fetchCount(FetchDescriptor<Board>())) ?? 0) == 0 {
             // Every board was deleted outside first run: never leave the child with nothing.

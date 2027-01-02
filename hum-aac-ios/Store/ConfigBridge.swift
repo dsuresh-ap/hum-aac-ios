@@ -21,9 +21,9 @@ enum ConfigBridge {
     static func export(boards: [Board]) -> (document: HumDocument, media: [String: Data]) {
         var media: [String: Data] = [:]
         let humBoards = boards.sorted { ($0.isHome ? 0 : 1, $0.createdAt) < ($1.isHome ? 0 : 1, $1.createdAt) }.map { board in
-            let tiles = board.placedTiles
-                .sorted { ($0.row ?? 0, $0.column ?? 0) < ($1.row ?? 0, $1.column ?? 0) }
-                .map { tile -> HumTile in
+            let (placed, rows) = exportSpots(board)
+            let tiles = placed
+                .map { tile, row, column -> HumTile in
                     var image: String?
                     var audio: String?
                     if let data = tile.imageData {
@@ -36,13 +36,13 @@ enum ConfigBridge {
                     }
                     return HumTile(
                         id: tile.id, label: tile.label, spokenText: tile.spokenText,
-                        row: tile.row ?? 0, column: tile.column ?? 0, function: tile.function,
+                        row: row, column: column, function: tile.function,
                         color: tile.colorHex, linkedBoardID: tile.linkedBoardID, hidden: tile.isHidden,
                         image: image, audio: audio, symbol: tile.symbol,
                         imageCredit: image == nil ? nil : tile.imageCredit, area: tile.area,
                         extra: decodeExtra(tile.extraJSON)).readingKnownExtras()
                 }
-            var humBoard = HumBoard(id: board.id, name: board.name, rows: board.rows, columns: board.columns,
+            var humBoard = HumBoard(id: board.id, name: board.name, rows: rows, columns: board.columns,
                                     isHome: board.isHome, hideOutlines: board.hideOutlines, tiles: tiles,
                                     extra: decodeExtra(board.extraJSON)).readingKnownExtras()
             // Set last: an older Hum may have kept the path of a photo that it didn't store.
@@ -55,6 +55,34 @@ enum ConfigBridge {
             return humBoard
         }
         return (HumDocument(boards: humBoards), media)
+    }
+
+    /// Every placed tile with a spot that a file allows, in reading order. Until iCloud's changes are repaired,
+    /// two tiles can share a spot or sit outside the grid. In the file those go to the next empty spots, so
+    /// the file always opens again. Nothing changes on the board.
+    private static func exportSpots(_ board: Board) -> (tiles: [(tile: Tile, row: Int, column: Int)], rows: Int) {
+        var placed: [(tile: Tile, row: Int, column: Int)] = []
+        var homeless: [Tile] = []
+        var taken = Set<Int>()
+        var rows = board.rows
+        let sorted = board.placedTiles.sorted { ($0.row ?? 0, $0.column ?? 0) < ($1.row ?? 0, $1.column ?? 0) }
+        for tile in sorted {
+            if let row = tile.row, let column = tile.column, (0..<rows).contains(row), (0..<board.columns).contains(column),
+               taken.insert(row * board.columns + column).inserted {
+                placed.append((tile, row, column))
+            } else {
+                homeless.append(tile)
+            }
+        }
+        guard !homeless.isEmpty else { return (placed, rows) }
+        var spots = (0..<HumValidator.rowRange.upperBound * board.columns).filter { !taken.contains($0) }.makeIterator()
+        for tile in homeless {
+            guard let spot = spots.next() else { break }
+            let row = spot / board.columns
+            rows = max(rows, row + 1)
+            placed.append((tile, row, spot % board.columns))
+        }
+        return (placed.sorted { ($0.row, $0.column) < ($1.row, $1.column) }, rows)
     }
 
     // MARK: Apply (MergePlanner.Plan → SwiftData)

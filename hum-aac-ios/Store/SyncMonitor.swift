@@ -39,6 +39,11 @@ final class SyncMonitor {
     private(set) var lastImport: EventInfo?
     /// True while an upload or download is running.
     private(set) var busy = false
+    /// True from the start of a download until one succeeds. A failed one (no internet) leaves changes that
+    /// belong together half arrived.
+    @ObservationIgnored private(set) var importUnfinished = false
+    /// Called after every download that succeeds.
+    @ObservationIgnored var onImportFinished: (() -> Void)?
 
     @ObservationIgnored private var observer: NSObjectProtocol?
     let containerID: String
@@ -71,10 +76,14 @@ final class SyncMonitor {
         }
     }
 
-    private func record(_ type: NSPersistentCloudKitContainer.EventType, end: Date?, succeeded: Bool, error: String?) {
+    /// For turning sync on or off: a download of the old store never finishes.
+    func forgetUnfinishedImport() { importUnfinished = false }
+
+    func record(_ type: NSPersistentCloudKitContainer.EventType, end: Date?, succeeded: Bool, error: String?) {
         // An event is posted when it starts (no end date) and again when it finishes.
         guard let end else {
             if type != .setup { busy = true }
+            if type == .import { importUnfinished = true }
             return
         }
         busy = false
@@ -82,7 +91,12 @@ final class SyncMonitor {
         switch type {
         case .setup: lastSetup = info
         case .export: lastExport = info
-        case .import: lastImport = info
+        case .import:
+            lastImport = info
+            if succeeded {
+                importUnfinished = false
+                onImportFinished?()
+            }
         @unknown default: break
         }
     }
