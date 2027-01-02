@@ -46,7 +46,7 @@ struct ChildBoardView: View {
                 .padding(padding)
             } else {
                 ContentUnavailableView("No board yet", systemImage: "square.grid.3x3",
-                                       description: Text("A grown-up can add one in grown-up settings."))
+                                       description: Text("Add one in edit mode."))
             }
         }
         .background(Theme.background)

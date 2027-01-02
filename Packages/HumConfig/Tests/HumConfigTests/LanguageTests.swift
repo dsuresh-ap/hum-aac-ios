@@ -18,15 +18,6 @@ struct LanguageTests {
         #expect(EmojiSuggester.search("zzqq").isEmpty, "Emoji outside the set are ignored")
     }
 
-    @Test func addedPraisePhrasesAreFlaggedAndLeftOut() {
-        GLPRules.addDiscouragedPhrases(["¡Muy bien hecho!"])
-        #expect(GLPRules.discouragedPhrase(in: "Muy bien hecho, campeón") == "muy bien hecho")
-        #expect(GLPRules.discouragedPhrase(in: "good job") == "good job")
-        let result = ProposalChecker.check([ProposedTile(label: "bien", spokenText: "Muy bien hecho")], parentPhrases: [],
-                                           existing: HumDocument(boards: []))
-        #expect(result.tiles.isEmpty)
-    }
-
     @Test func problemsKeepTheirEnglishSentence() {
         let issue = ValidationIssue(.error, .noWords(.tile("snack")))
         #expect(issue.message == "Tile 'snack' has no words to say.")

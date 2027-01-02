@@ -50,7 +50,7 @@ struct ScenePhotoSheet: View {
                 } header: {
                     Text("Photo")
                 } footer: {
-                    Text(isNew ? "Use a photo of a place your child knows, like the playground or your kitchen. Next, you draw around the things your child can tap."
+                    Text(isNew ? "Use a photo of a familiar place. Next, draw around the things to tap."
                          : "The parts keep their places. Check that they still fit the new photo.")
                 }
                 if isNew {

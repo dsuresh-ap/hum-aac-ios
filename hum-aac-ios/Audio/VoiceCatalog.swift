@@ -113,7 +113,7 @@ enum VoiceStyle: String, CaseIterable, Sendable {
         case .natural: String(localized: "Natural", comment: "A voice style.")
         case .younger: String(localized: "Younger", comment: "A voice style: higher and a little slower.")
         case .calm: String(localized: "Calm", comment: "A voice style.")
-        case .custom: String(localized: "Custom", comment: "A voice style: the parent's own speed and pitch.")
+        case .custom: String(localized: "Custom", comment: "A voice style: the user's own speed and pitch.")
         }
     }
 

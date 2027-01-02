@@ -2,6 +2,15 @@
 
 ## Unreleased
 
+- **For any AAC user:** Hum's text no longer assumes a child, a parent or whole phrases. "Grown-up settings"
+  is now "Edit mode", and many longer texts are shorter. The privacy policy, support page and App Store text
+  match. Hum still collects nothing.
+- **Any words you like:** Hum no longer warns about praise or instructions in the tile editor or in files, and
+  no longer leaves them out of Shortcuts, pasted phrases and AI suggestions. Pasted words that are already on
+  a board are offered too, with a note.
+- **AI helper for everyone:** it suggests single words, phrases or sentences, whichever you ask for, and
+  makes no guess about age or how someone uses language. Words in quotes, short ones included, stay as you
+  wrote them.
 - **Photo scenes:** a folder can show one photo instead of a grid. The child taps the slide or the swing in
   the photo, and it speaks like a tile. The whole photo always shows, the parts have an outline and a label
   (a scene can hide them), and where two parts overlap, the smaller one gets the tap. In

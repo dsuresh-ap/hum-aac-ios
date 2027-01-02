@@ -25,7 +25,7 @@ final class HumUITests: XCTestCase {
     @MainActor
     private func openParentMode(_ app: XCUIApplication) {
         element(app, "editGate").press(forDuration: 5)  // room for a slow simulator; the 3 s timing has its own test
-        XCTAssertTrue(element(app, "exitParentMode").waitForExistence(timeout: 5), "Holding the lock should open grown-up settings")
+        XCTAssertTrue(element(app, "exitParentMode").waitForExistence(timeout: 5), "Holding the lock should open edit mode")
     }
 
     @MainActor

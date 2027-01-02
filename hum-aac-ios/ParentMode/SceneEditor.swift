@@ -157,7 +157,7 @@ struct SceneEditor: View {
             }
             .frame(minHeight: 56)  // three lines of help on an iPhone, so the photo doesn't move when one is selected
             if let area = selected?.area, SceneEditing.isHardToTap(area, photo: photo, in: model.boardArea) {
-                Label("This part is small on your child's screen. Make it bigger, so it's easy to tap.", systemImage: "hand.tap")
+                Label("This part is small on the screen. Make it bigger, so it's easy to tap.", systemImage: "hand.tap")
                     .font(.footnote).foregroundStyle(.orange)
                     .fixedSize(horizontal: false, vertical: true)
                     .accessibilityIdentifier("scenePartTooSmall")
@@ -189,8 +189,8 @@ struct SceneEditor: View {
     private func tray(_ outside: [Tile]) -> some View {
         VStack(alignment: .leading, spacing: 8) {
             Text(parts.contains { !$0.isHidden }
-                 ? "Not in the photo, so your child doesn't see them. Tap one to put it in the photo."
-                 : "Nothing in the photo to tap yet, so your child sees these as a grid. Tap one to put it in the photo.")
+                 ? "These don't show on the board. Tap one to add it to the photo."
+                 : "These show as a grid. Tap one to add it to the photo.")
                 .font(.callout.weight(.semibold))
                 .fixedSize(horizontal: false, vertical: true)
             ScrollView(.horizontal) {

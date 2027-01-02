@@ -16,14 +16,14 @@ struct HistoryView: View {
         NavigationStack {
             List {
                 Section {
-                    Toggle("Show the history box on the child's screen", isOn: $settings.showHistory)
+                    Toggle("Show the history box on the board", isOn: $settings.showHistory)
                 } footer: {
                     Text("A small row above the tiles shows what was said last, so you can catch up if you missed it. Tapping a phrase there says it again.")
                 }
 
                 if model.history.entries.isEmpty {
                     Section {
-                        Text("Nothing yet. What your child says will appear here.")
+                        Text("Nothing yet. What's said will appear here.")
                             .foregroundStyle(.secondary)
                     }
                 }

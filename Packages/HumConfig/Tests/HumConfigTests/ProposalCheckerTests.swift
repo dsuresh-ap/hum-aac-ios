@@ -84,37 +84,57 @@ struct ProposalCheckerTests {
         #expect(document.boards.map(\.id) == [food.id])
     }
 
-    @Test func praiseAndComplianceAreRemoved() {
-        let result = ProposalChecker.check([
-            .init(label: "yay", spokenText: "Good job!"),
-            .init(label: "hands", spokenText: "Quiet hands please"),
-            .init(label: "train", spokenText: "All aboard!"),
-        ], parentPhrases: [], existing: existing())
-        #expect(result.tiles.map(\.spokenText) == ["All aboard!"])
-        #expect(result.notes.count == 2)
+    /// Hum doesn't judge what a tile says, and single words are as welcome as sentences.
+    @Test func anyWordsAreAllowed() {
+        let words = ["Good job!", "Quiet hands please", "more", "I would like to sit by the window, please."]
+        let result = ProposalChecker.check(words.map { .init(label: "", spokenText: $0) }, userPhrases: [], existing: existing())
+        #expect(result.tiles.map(\.spokenText) == words)
+        #expect(result.notes.isEmpty)
     }
 
-    @Test func splitGestaltIsRejoined() {
+    /// The model split what the user wrote: the user's own words win.
+    @Test func splitUserPhraseIsPutBack() {
         let result = ProposalChecker.check([
             .init(label: "let's get", spokenText: "Let's get"),
             .init(label: "out", spokenText: "out of here!"),
-        ], parentPhrases: ["Let's get out of here!"], existing: existing())
+        ], userPhrases: ["Let's get out of here!"], existing: existing())
         #expect(result.tiles.map(\.spokenText) == ["Let's get out of here!"])
+        #expect(result.notes == [.keptAsWritten(phrase: "Let's get out of here!")])
     }
 
-    @Test func duplicatesOfExistingTilesAreDropped() {
-        let result = ProposalChecker.check([.init(label: "no", spokenText: "no thank you!")], parentPhrases: [], existing: existing())
+    /// A word that is part of a longer phrase is its own tile when the user asked for it, or when the phrase is there too.
+    @Test func singleWordsNextToPhrasesStay() {
+        let listed = ProposalChecker.check([.init(label: "", spokenText: "want"), .init(label: "", spokenText: "want more")],
+                                           userPhrases: ["want", "want more"], existing: existing())
+        #expect(listed.tiles.map(\.spokenText) == ["want", "want more"])
+        let extra = ProposalChecker.check([.init(label: "", spokenText: "want more"), .init(label: "", spokenText: "more")],
+                                          userPhrases: ["want more"], existing: existing())
+        #expect(extra.tiles.map(\.spokenText) == ["want more", "more"])
+        #expect(extra.notes.isEmpty)
+    }
+
+    @Test func modelRepeatsOfExistingTilesAreDropped() {
+        let result = ProposalChecker.check([.init(label: "no", spokenText: "no thank you!")], userPhrases: [], existing: existing())
         #expect(result.tiles.isEmpty)
+        #expect(result.notes == [.alreadyOnBoards(phrase: "no thank you!")])
+    }
+
+    /// The user can put the same words on several boards. Hum only mentions it.
+    @Test func userPhrasesAlreadyOnABoardAreStillOffered() {
+        let lines = ProposalChecker.tiles(fromLines: "No thank you\n👍\n❤️\nNo thank you")
+        let result = ProposalChecker.check(lines, userPhrases: lines.map(\.spokenText), existing: existing())
+        #expect(result.tiles.map(\.spokenText) == ["No thank you", "👍", "❤️"])
+        #expect(result.notes == [.alreadyOnBoards(phrase: "No thank you")])
     }
 
     @Test func longLabelsAreShortened() {
-        let result = ProposalChecker.check([.init(label: "", spokenText: "To infinity and beyond, let's go fast!")], parentPhrases: [], existing: existing())
+        let result = ProposalChecker.check([.init(label: "", spokenText: "To infinity and beyond, let's go fast!")], userPhrases: [], existing: existing())
         #expect(result.tiles.first?.label == "To infinity and beyond")
     }
 
     /// Parents decide where protest tiles go: nothing is copied to Home.
     @Test func protestOnSubBoardStaysThere() {
-        let result = ProposalChecker.check([.init(label: "stop", spokenText: "Stop the train!", function: .protest, boardName: "Trains")], parentPhrases: [], existing: existing())
+        let result = ProposalChecker.check([.init(label: "stop", spokenText: "Stop the train!", function: .protest, boardName: "Trains")], userPhrases: [], existing: existing())
         #expect(result.tiles.map(\.boardName) == ["Trains"])
     }
 
@@ -124,7 +144,7 @@ struct ProposalCheckerTests {
             .init(label: "a", spokenText: "All aboard!"),
             .init(label: "b", spokenText: "Choo choo!"),
             .init(label: "c", spokenText: "The end!"),
-        ], parentPhrases: [], existing: base)
+        ], userPhrases: [], existing: base)
         let doc = ProposalChecker.document(from: checked.tiles, targetBoardID: homeID, existing: base)
         #expect(HumValidator.semanticIssues(in: doc).filter { $0.severity == .error }.isEmpty)
         let plan = MergePlanner.plan(existing: base, incoming: doc, mode: .merge)
@@ -136,22 +156,22 @@ struct ProposalCheckerTests {
     }
 
     @Test func newBoardNameCreatesSubBoard() {
-        let checked = ProposalChecker.check([.init(label: "all aboard", spokenText: "All aboard!", boardName: "Trains")], parentPhrases: [], existing: existing())
+        let checked = ProposalChecker.check([.init(label: "all aboard", spokenText: "All aboard!", boardName: "Trains")], userPhrases: [], existing: existing())
         let doc = ProposalChecker.document(from: checked.tiles, targetBoardID: nil, existing: existing())
         // The new folder, and Home (the board being edited) with a tile that opens it.
         #expect(doc.boards.map(\.name) == ["Home", "Trains"])
         #expect(doc.boards[0].tiles.map(\.linkedBoardID) == [doc.boards[1].id])
     }
 
-    /// A phrase that is already on the boards is noted each time; one suggested twice is dropped quietly.
+    /// A phrase that is already on the boards is noted once; one suggested twice is dropped quietly.
     @Test func onlyPhrasesAlreadyOnTheBoardsAreNoted() {
         let result = ProposalChecker.check([
             .init(label: "no", spokenText: "no thank you!"),
             .init(label: "train", spokenText: "All aboard!"),
             .init(label: "train", spokenText: "all aboard"),
             .init(label: "no", spokenText: "No thank you"),
-        ], parentPhrases: [], existing: existing())
+        ], userPhrases: [], existing: existing())
         #expect(result.tiles.map(\.spokenText) == ["All aboard!"])
-        #expect(result.notes == [.alreadyOnBoards(phrase: "no thank you!"), .alreadyOnBoards(phrase: "No thank you")])
+        #expect(result.notes == [.alreadyOnBoards(phrase: "no thank you!")])
     }
 }

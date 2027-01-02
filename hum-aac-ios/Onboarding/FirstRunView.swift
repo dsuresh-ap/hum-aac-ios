@@ -67,7 +67,7 @@ struct FirstRunView: View {
                 Text("Welcome to Hum")
                     .font(.system(size: roomy ? 60 : 44, weight: .semibold, design: .serif))
                     .minimumScaleFactor(0.7)
-                Text("A voice for your child in whole phrases, the way they learn language.")
+                Text("A voice for anyone who uses AAC.")
                     .font(roomy ? .title2 : .title3).multilineTextAlignment(.center).foregroundStyle(.secondary)
                     .frame(maxWidth: roomy ? 560 : 440)
                     .fixedSize(horizontal: false, vertical: true)
@@ -87,10 +87,10 @@ struct FirstRunView: View {
             // Real keys the parent can press: they sink and speak, like on the child's board.
             HStack(spacing: 14) {
                 TryKey(symbol: "🍎", label: String(localized: "I want a snack"), function: .request, size: roomy ? 150 : 112) {
-                    say(String(localized: "I want a snack, please!", comment: "Spoken when a parent tries a tile during setup."))
+                    say(String(localized: "I want a snack, please!", comment: "Spoken when the user tries a tile during setup."))
                 }
                 TryKey(symbol: "✋", label: String(localized: "All done"), function: .protest, size: roomy ? 150 : 112) {
-                    say(String(localized: "All done!", comment: "Spoken when a parent tries a tile during setup."))
+                    say(String(localized: "All done!", comment: "Spoken when the user tries a tile during setup."))
                 }
             }
             .frame(maxWidth: .infinity)
@@ -99,13 +99,13 @@ struct FirstRunView: View {
 
             VStack(alignment: .leading, spacing: 18) {
                 HowRow(glyph: "speaker.wave.2.fill",
-                       title: "One tap, one whole phrase",
-                       detail: "Hum speaks as soon as a finger touches a tile. Tapping the same tile again and again is fine, because repeating is talking too.")
+                       title: "Tap a tile to talk",
+                       detail: "Hum speaks on touch. Tap the same tile as often as you like.")
                 HowRow(glyph: "folder.fill",
                        title: "Folders hold more tiles",
-                       detail: "A tile with a folder corner opens its own page, like “Food” or “Outside”. Home and Back at the top bring your child out again.")
+                       detail: "A tile with a folder corner opens its own page, like “Food” or “Outside”. Tap Home or Back at the top to return.")
                 HowRow(glyph: "lock.fill",
-                       title: "Grown-up settings are behind the lock",
+                       title: "Editing is behind the lock",
                        detail: "Press and hold the lock in the top corner for 3 seconds. That's where you add tiles, swap in real photos and record voices.")
             }
             .padding(.top, 4)
@@ -194,7 +194,7 @@ struct FirstRunView: View {
             }
             .pickerStyle(.segmented)
             .labelsHidden()
-            Text("“Younger” makes any voice a little higher and slower. Apple doesn't have children's voices. For a real child's voice, an older sibling or cousin can record tiles later.")
+            Text("“Younger” is a little higher and slower. Want a real child's voice? Record one later.")
                 .font(.footnote).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
         }
@@ -251,7 +251,7 @@ struct FirstRunView: View {
     private var extras: some View {
         @Bindable var settings = model.settings
         return stepPage(back: .grid, next: .start) {
-            stepTitle("Extras for your child's screen")
+            stepTitle("Extras for the board")
             Text("Most are off, so the screen stays calm. You can change any of them later in Settings.")
                 .foregroundStyle(.secondary)
             VStack(spacing: 10) {
@@ -259,7 +259,7 @@ struct FirstRunView: View {
                                           set: { settings.activation = $0 ? .touchDown : .touchUp }),
                             glyph: "hand.point.up.left.fill",
                             title: "Speak as soon as a finger touches",
-                            detail: "This is the fastest. Turn it off if your child often brushes tiles by accident. A tile then speaks when the finger lifts.")
+                            detail: "Fastest. Turn off if tiles get brushed by accident.")
                     .accessibilityIdentifier("firstRun.touchDown")
                 ExtraToggle(isOn: $settings.showHistory, glyph: "clock.arrow.circlepath",
                             title: "History box",
@@ -270,12 +270,12 @@ struct FirstRunView: View {
                             detail: "Adds a magnifier at the top. Look up a word, and Hum lights up the way to its tile without saying it.")
                 ExtraToggle(isOn: $settings.sentenceStrip, glyph: "text.line.first.and.arrowtriangle.forward",
                             title: "Sentence strip",
-                            detail: "Tapped tiles collect in a strip that plays them together. Turn it on once your child starts mixing phrases into new ones.")
+                            detail: "Collects tapped tiles to play them together as a sentence.")
                 #if os(iOS)
                 if UIDevice.current.userInterfaceIdiom == .phone {
                     ExtraToggle(isOn: $settings.haptics, glyph: "iphone.radiowaves.left.and.right",
                                 title: "Light vibration on tap",
-                                detail: "Some children like feeling the tap. Some don't.")
+                                detail: "Some people like feeling the tap. Some don't.")
                 }
                 #endif
             }
@@ -289,7 +289,7 @@ struct FirstRunView: View {
     /// Guided Access keeps the child inside Hum. Explained here, so the editor doesn't repeat it later.
     private var guidedAccessCard: some View {
         VStack(alignment: .leading, spacing: 6) {
-            Label("Keep your child in Hum", systemImage: "lock.iphone").font(.headline)
+            Label("Stay in Hum", systemImage: "lock.iphone").font(.headline)
             Text("Turn on Guided Access in Settings → Accessibility → Guided Access. Then, with Hum open, triple-click the side (or Home) button to start it.")
                 .font(.callout).foregroundStyle(.secondary)
                 .fixedSize(horizontal: false, vertical: true)
@@ -329,14 +329,14 @@ struct FirstRunView: View {
             growHomeToChosenSize()
         }
         .accessibilityIdentifier("firstRun.starter")
-        choice("Empty board", String(localized: "A blank \(rows) × \(columns) board to fill with your child's own phrases."), "square.dashed") {
+        choice("Empty board", String(localized: "A blank \(rows) × \(columns) board for your own words and phrases."), "square.dashed") {
             useChosenSizeForNewFolders()
             model.finishFirstRun(.empty(rows: rows, columns: columns))
         }
         .accessibilityIdentifier("firstRun.empty")
         // Setup finishes only once the import does: cancelling comes back here, and the file's own
         // Home becomes Home because nothing was made before it (BUGS.md, HUM-004).
-        choice("Import boards", String(localized: "A Hum file from another device, or boards someone made for your child."), "square.and.arrow.down") {
+        choice("Import boards", String(localized: "A Hum file from another device, or boards someone made for you."), "square.and.arrow.down") {
             useChosenSizeForNewFolders()
             onImport()
         }
@@ -363,9 +363,9 @@ struct FirstRunView: View {
     /// and the card says so, rather than squeezing the starter's tiles away (BUGS.md, HUM-003).
     private var starterDetail: String {
         guard rows < 3 || columns < 4, rows * columns < 12 else {
-            return String(localized: "12 whole phrases like “Let's go!”, “All done” and “Too loud”, and folders for going out, bath time and bedtime. Every tile has a picture; swap in your own photos any time.")
+            return String(localized: "12 ready-made tiles, plus folders for going out, bath time and bedtime.")
         }
-        return String(localized: "A 3 × 4 board with 12 whole phrases, like “Let's go!”, “All done” and “Too loud”, and folders for going out, bath time and bedtime. Every tile has a picture; swap in your own photos any time. New folders use the size you picked: \(rows) × \(columns).")
+        return String(localized: "A 3 × 4 board with 12 tiles, plus folders for going out, bath time and bedtime. New folders are \(rows) × \(columns).")
     }
 
     private func useChosenSizeForNewFolders() {

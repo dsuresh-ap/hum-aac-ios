@@ -94,7 +94,7 @@ struct BoardQuery: EntityStringQuery {
 
 struct SayPhraseIntent: AppIntent {
     static let title: LocalizedStringResource = "Say a Phrase"
-    static let description = IntentDescription("Opens Hum and says one tile's phrase in the child's Hum voice.")
+    static let description = IntentDescription("Opens Hum and says one tile's phrase in your Hum voice.")
     static let openAppWhenRun = true
 
     @Parameter(title: "Tile")

@@ -120,7 +120,7 @@ struct CarBoardTests {
     @Test func theStarterPhrasesPassTheChecks() throws {
         let model = makeModel()
         let made = CarBoard.makeStarterBoards(in: model)
-        // Only these boards' tiles: no praise or compliance phrases, every tile placed and speaking.
+        // Only these boards' tiles: every tile placed and speaking.
         let doc = ConfigBridge.export(boards: made).document
         let issues = HumValidator.semanticIssues(in: doc).filter { $0.path.contains("/tiles") }
         #expect(issues.isEmpty, "\(issues)")
@@ -170,7 +170,7 @@ struct AboutMeCardTests {
         #expect(card.shownLines.count == AboutMeCard.maximumLines)
     }
 
-    @Test func suggestionsHaveNoComplianceOrPraise() {
+    @Test func suggestionsMakeAValidBoard() {
         let doc = HumDocument(boards: [HumBoard(id: UUID(), name: "Card", rows: 1, columns: AboutMeCard.suggestions.count, isHome: true,
                                                 tiles: AboutMeCard.suggestions.enumerated().map { i, line in
                                                     HumTile(id: UUID(), label: "\(i)", spokenText: line, row: 0, column: i)

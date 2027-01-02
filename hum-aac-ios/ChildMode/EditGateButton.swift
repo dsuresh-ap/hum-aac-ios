@@ -35,9 +35,9 @@ struct EditGateButton: View {
                 .onChanged { value in if holdTask == nil { beginHold(touchedAt: value.time) } }
                 .onEnded { _ in cancelHold() }
         )
-        .accessibilityLabel("Grown-up settings")
+        .accessibilityLabel("Edit mode")
         .accessibilityHint("Press and hold for 3 seconds")
-        .accessibilityAction(named: "Open grown-up settings") { onUnlock() }
+        .accessibilityAction(named: "Open edit mode") { onUnlock() }
         .accessibilityIdentifier("editGate")
     }
 

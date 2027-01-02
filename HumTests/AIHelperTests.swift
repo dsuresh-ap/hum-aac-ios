@@ -6,7 +6,7 @@ import Testing
 import HumConfig
 @testable import Hum
 
-/// The AI helper pipeline with a fake model: prompt → model output → GLP checks → tiles on the board.
+/// The AI helper pipeline with a fake model: prompt → model output → checks → tiles on the board.
 /// The real model is only used by `liveOnDeviceModel`, which runs when HUM_LIVE_AI=1
 /// (`TEST_RUNNER_HUM_LIVE_AI=1 xcodebuild test …`) on a device with Apple Intelligence.
 @MainActor
@@ -37,14 +37,15 @@ struct AIHelperTests {
         snack.imageData = Data(repeating: 7, count: 64)
         snack.audioData = Data(repeating: 9, count: 64)
         let prompt = AIHelper.prompts(for: .describe("She loves “all aboard!”"), existing: existing(model))
-        #expect(prompt.parentPhrases == ["all aboard!"])
+        #expect(prompt.userPhrases == ["all aboard!"])
         #expect(prompt.full.contains("She loves “all aboard!”"))
         #expect(prompt.full.contains(snack.spokenText))
         #expect(!prompt.full.contains("media/"))
         #expect(prompt.short.contains("Some tiles already on the boards"))
     }
 
-    @Test func praiseIsDroppedAndSplitGestaltsAreRejoined() async throws {
+    /// Any words are fine, and what the user wrote comes back as they wrote it.
+    @Test func wordsAreNotJudgedAndUserPhrasesStayExact() async throws {
         let model = makeModel()
         let fake = FakeModel([.success([
             .init(label: "good job", spokenText: "Good job!"),
@@ -53,8 +54,27 @@ struct AIHelperTests {
         ])])
         let proposal = try await AIHelper.propose(.capture(phrases: ["To infinity and beyond!"], context: ""),
                                                   mode: .onDevice, existing: existing(model), generator: fake.generator)
-        #expect(proposal.tiles.map(\.spokenText) == ["To infinity and beyond!"])
-        #expect(proposal.notes.contains { $0.contains("Good job!") })
+        #expect(proposal.tiles.map(\.spokenText) == ["Good job!", "To infinity and beyond!"])
+        #expect(proposal.notes == ["Kept “To infinity and beyond!” as you wrote it."])
+    }
+
+    @Test(arguments: [
+        ("Words like 'go', \"more\" and “all aboard!”", ["go", "more", "all aboard!"]),
+        ("She'd say \"let's go\" or 'don't stop' at the dogs' park", ["let's go", "don't stop"]),
+        ("He doesn't like it, and it's loud", []),
+    ])
+    func quotedWordsAreFound(text: String, expected: [String]) {
+        #expect(AIHelper.quotedPhrases(in: text) == expected)
+    }
+
+    /// The helper is for any AAC user: no assumed age, diagnosis or way of using language.
+    @Test func instructionsAreGeneric() {
+        let prompts = [AIHelper.Task.describe("trains"), .capture(phrases: ["more"], context: "")].map {
+            AIHelper.prompts(for: $0, existing: HumDocument(boards: [])).full
+        }
+        for text in [AIHelper.instructions] + prompts {
+            for word in ["child", "parent", "gestalt", "autis", "praise"] { #expect(!text.lowercased().contains(word), "\(word)") }
+        }
     }
 
     @Test func tilesAlreadyOnTheBoardAreNotSuggestedAgain() async throws {
@@ -152,10 +172,9 @@ struct AIHelperTests {
             mode: .onDevice, existing: existing(model))
         #expect(!proposal.tiles.isEmpty)
         for tile in proposal.tiles {
-            #expect(GLPRules.discouragedPhrase(in: tile.spokenText) == nil)
             #expect(!tile.label.isEmpty && tile.label.split(separator: " ").count <= ProposalChecker.maxLabelWords)
         }
-        // Gestalts the parent gave come back whole, never as fragments.
+        // Phrases the user gave come back as written, never in pieces.
         #expect(!proposal.tiles.contains { $0.spokenText.lowercased() == "to infinity" })
     }
 }

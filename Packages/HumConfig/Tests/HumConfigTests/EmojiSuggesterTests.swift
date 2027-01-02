@@ -62,7 +62,7 @@ struct EmojiSuggesterTests {
             .init(label: "apple", spokenText: "Let's have apple!"),
             .init(label: "x", spokenText: "Something odd", symbol: "not an emoji"),
             .init(label: "kept", spokenText: "Mine", symbol: "🦄"),
-        ], parentPhrases: [], existing: doc)
+        ], userPhrases: [], existing: doc)
         #expect(result.tiles.map(\.symbol) == ["🍎", nil, "🦄"])
         let built = ProposalChecker.document(from: result.tiles, targetBoardID: nil, existing: doc)
         #expect(built.boards.first?.tiles.first?.symbol == "🍎")

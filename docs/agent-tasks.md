@@ -8,12 +8,12 @@ passing and a PR against `main`.
 Common preamble for every task (paste it first):
 
 > You are working in https://github.com/dsuresh-ap/hum-aac-ios, a free, open-source AAC app for
-> Gestalt Language Processors. Read `Hum-agent-prompt.md` (product spec), `AGENTS.md`, `docs/PLAN.md`
+> anyone, at any age. Read `Hum-agent-prompt.md` (product spec), `AGENTS.md`, `docs/PLAN.md`
 > and `docs/CONFIG.md` first. Hard rules: no dependencies (Foundation only), the package must build
 > and test on Linux (`swift test --package-path Packages/HumConfig`), every new source file starts
 > with `// Copyright 2026 The Hum Authors` / `// SPDX-License-Identifier: Apache-2.0`, plain comments
 > for first-time contributors, Swift 6 language mode, Swift Testing (`import Testing`). Never move
-> existing tiles (motor-plan stability), never split a gestalt, never add praise/reward phrases.
+> existing tiles (motor-plan stability), and keep the user's words exactly as written.
 > Work on a new branch and open a PR to `main` with a short summary. Do not modify files under
 > `hum-aac-ios/` (the app); only `Packages/HumConfig`, `schema/`, `examples/`, `docs/`.
 

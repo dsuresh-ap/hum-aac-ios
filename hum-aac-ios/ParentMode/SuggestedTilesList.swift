@@ -51,10 +51,10 @@ struct PastePhrasesSheet: View {
         model.editingBoardID.flatMap(model.fetchBoard)?.name ?? String(localized: "Home")
     }
 
-    /// The same checks as AI output: no praise phrases, no duplicates, short labels, an emoji each.
+    /// Short labels and an emoji each. Every line is offered as written, even if a board already has it.
     private var checked: ProposalCheckResult {
-        // No parent phrases: each line is already whole, and "All done" must not merge into "All done now".
-        ProposalChecker.check(ProposalChecker.tiles(fromLines: text), parentPhrases: [],
+        let lines = ProposalChecker.tiles(fromLines: text)
+        return ProposalChecker.check(lines, userPhrases: lines.map(\.spokenText),
                                      existing: ConfigBridge.export(boards: model.store.boards()).document)
     }
 
@@ -67,12 +67,12 @@ struct PastePhrasesSheet: View {
                         .focused($editing)
                         .frame(minHeight: 120)
                         .font(.body)
-                        .accessibilityLabel("Phrases, one per line")
+                        .accessibilityLabel("Words or phrases, one per line")
                         .onChange(of: text) { selected = Set(checked.tiles.indices) }
                 } header: {
-                    Text("One phrase per line")
+                    Text("One word or phrase per line")
                 } footer: {
-                    Text("Type or paste the phrases your child says, exactly as they say them. Each line becomes one tile with the full phrase.")
+                    Text("Type or paste words or phrases. Each line becomes a tile.")
                 }
 
                 if !result.tiles.isEmpty || !result.notes.isEmpty {

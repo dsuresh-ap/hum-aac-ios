@@ -16,7 +16,7 @@ final class FirstRunUITests: XCTestCase {
         app.buttons["Next"].firstMatch.tap()  // voice
         if let grid { app.buttons[grid].firstMatch.tap() }
         app.buttons["Next"].firstMatch.tap()  // grid size
-        XCTAssertTrue(app.staticTexts["Extras for your child's screen"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Extras for the board"].waitForExistence(timeout: 3))
         app.buttons["Next"].firstMatch.tap()  // extras
         XCTAssertTrue(app.staticTexts["How do you want to start?"].waitForExistence(timeout: 3))
     }
@@ -27,7 +27,7 @@ final class FirstRunUITests: XCTestCase {
     func testEmptyBoardHasTheChosenSize() {
         let app = launchHum()
         goToStartChoice(app, grid: "2 × 2")
-        XCTAssertTrue(app.staticTexts["A blank 2 × 2 board to fill with your child's own phrases."].exists,
+        XCTAssertTrue(app.staticTexts["A blank 2 × 2 board for your own words and phrases."].exists,
                       "The empty-board choice should repeat the size picked a step earlier")
         el(app, "firstRun.empty").tap()
         XCTAssertTrue(el(app, "editGate").waitForExistence(timeout: 5), "Setup should end on the child's screen")
@@ -46,7 +46,7 @@ final class FirstRunUITests: XCTestCase {
         let app = launchHum()
         goToStartChoice(app, grid: "3 × 4")
         app.buttons["Back"].firstMatch.tap()
-        XCTAssertTrue(app.staticTexts["Extras for your child's screen"].waitForExistence(timeout: 3))
+        XCTAssertTrue(app.staticTexts["Extras for the board"].waitForExistence(timeout: 3))
         app.buttons["Back"].firstMatch.tap()
         XCTAssertTrue(app.staticTexts["How many tiles on a screen?"].waitForExistence(timeout: 3))
         XCTAssertTrue(app.buttons["3 × 4"].firstMatch.isSelected, "The picked size should still be selected")
@@ -148,7 +148,7 @@ final class FirstRunUITests: XCTestCase {
         XCTAssertTrue(snack.exists, "A tile to try")
         snack.tap()
         XCTAssertTrue(app.staticTexts["Folders hold more tiles"].exists)
-        XCTAssertTrue(app.staticTexts["Grown-up settings are behind the lock"].exists)
+        XCTAssertTrue(app.staticTexts["Editing is behind the lock"].exists)
         shot(app, "how hum works")
     }
 

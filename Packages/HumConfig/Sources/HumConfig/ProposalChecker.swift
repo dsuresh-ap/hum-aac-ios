@@ -8,9 +8,9 @@ public struct ProposedTile: Sendable, Equatable {
     public var label: String
     public var spokenText: String
     public var function: TileFunction?
-    /// A sub-board name the model suggests (nil = the board the parent is editing).
+    /// A sub-board name the model suggests (nil = the board being edited).
     public var boardName: String?
-    /// Placeholder emoji until the parent adds a photo. Filled in from the words when nil.
+    /// Placeholder emoji until the user adds a photo. Filled in from the words when nil.
     public var symbol: String?
 
     public init(label: String, spokenText: String, function: TileFunction? = nil, boardName: String? = nil, symbol: String? = nil) {
@@ -24,77 +24,76 @@ public struct ProposedTile: Sendable, Equatable {
 
 public struct ProposalCheckResult: Sendable, Equatable {
     public var tiles: [ProposedTile]
-    /// Notes for the parent about what the checks changed.
+    /// Notes for the user about what the checks changed.
     public var notes: [ProposalNote]
 }
 
-/// What the checks changed, for the parent. The app shows these in its own language; `text` is the
+/// What the checks changed, for the user. The app shows these in its own language; `text` is the
 /// English version (for the command-line tool and tests).
 public enum ProposalNote: Sendable, Hashable {
-    /// A tile was left out because `word` is praise or an instruction.
-    case leftOutPraise(phrase: String, word: String)
-    /// A fragment of a parent's phrase was put back together.
-    case keptWhole(phrase: String)
+    /// The model split words the user wrote, so the user's own version is used.
+    case keptAsWritten(phrase: String)
     /// The phrase is already on the boards.
     case alreadyOnBoards(phrase: String)
 
     public var text: String {
         switch self {
-        case .leftOutPraise(let phrase, let word):
-            return "Left out “\(phrase)” because “\(word)” is praise or an instruction, not the child's voice."
-        case .keptWhole(let phrase): return "Kept “\(phrase)” whole instead of splitting it."
+        case .keptAsWritten(let phrase): return "Kept “\(phrase)” as you wrote it."
         case .alreadyOnBoards(let phrase): return "“\(phrase)” is already on your boards."
         }
     }
 }
 
-/// Code-level GLP rules for AI output. The model is told these rules too, but **code checks win**:
-/// whatever the model returns passes through here, then the normal import preview, then the parent's Apply.
+/// Tidies suggested tiles: AI output and pasted lines both pass through here, then the user picks what to
+/// add. Words, phrases and sentences are all fine, and nothing is left out because of what it says.
 public enum ProposalChecker {
     public static let maxLabelWords = 4
 
-    public static func check(_ proposal: [ProposedTile], parentPhrases: [String], existing: HumDocument) -> ProposalCheckResult {
+    /// `userPhrases` is what the user wrote themselves (pasted lines, or words in quotes). Those are kept
+    /// exactly, and are offered even when a board already has them.
+    public static func check(_ proposal: [ProposedTile], userPhrases: [String], existing: HumDocument) -> ProposalCheckResult {
         var notes: [ProposalNote] = []
         var tiles: [ProposedTile] = []
-        let phrases = parentPhrases.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let phrases = userPhrases.map { $0.trimmingCharacters(in: .whitespacesAndNewlines) }.filter { !$0.isEmpty }
+        let written = Set(phrases.map(PhraseMatching.normalize))
+        let suggested = Set(proposal.map { PhraseMatching.normalize($0.spokenText) })
+        // Phrases the user wrote that the model didn't give back. A piece of one is a split, not a new idea.
+        let missing = phrases.filter { !suggested.contains(PhraseMatching.normalize($0)) }
 
         for var tile in proposal {
             tile.spokenText = String(tile.spokenText.trimmingCharacters(in: .whitespacesAndNewlines).prefix(500))
             tile.label = String(tile.label.trimmingCharacters(in: .whitespacesAndNewlines).prefix(60))
             if tile.spokenText.isEmpty { continue }
 
-            // 1. No praise, reward or compliance phrases.
-            if let bad = GLPRules.discouragedPhrase(in: tile.spokenText) ?? GLPRules.discouragedPhrase(in: tile.label) {
-                notes.append(.leftOutPraise(phrase: tile.spokenText, word: bad))
-                continue
-            }
-            // 2. A fragment of a parent's gestalt becomes the whole gestalt again.
-            if let whole = phrases.first(where: { GLPRules.isFragment(tile.spokenText, of: $0) }) {
-                notes.append(.keptWhole(phrase: whole))
+            // 1. The user's own words stay as they wrote them.
+            if !written.contains(PhraseMatching.normalize(tile.spokenText)),
+               let whole = missing.first(where: { PhraseMatching.isPiece(tile.spokenText, of: $0) }) {
+                if !notes.contains(.keptAsWritten(phrase: whole)) { notes.append(.keptAsWritten(phrase: whole)) }
                 tile.spokenText = whole
+                tile.label = shortLabel(for: whole)
             }
-            // 3. Short labels.
+            // 2. Short labels.
             if tile.label.isEmpty || tile.label.split(separator: " ").count > maxLabelWords {
                 tile.label = shortLabel(for: tile.spokenText)
             }
-            // 4. One real emoji as the placeholder picture, or a guess from the words.
+            // 3. One real emoji as the placeholder picture, or a guess from the words.
             if let symbol = tile.symbol, !EmojiSuggester.isSingleEmoji(symbol) { tile.symbol = nil }
             if tile.symbol == nil { tile.symbol = EmojiSuggester.suggestion(label: tile.label, spokenText: tile.spokenText) }
             tiles.append(tile)
         }
 
-        // 5. No duplicates, within the proposal or with tiles that already exist.
-        let onBoards = Set(existing.boards.flatMap { $0.tiles.map { GLPRules.normalize($0.spokenText) } })
-        var seen = onBoards
+        // 4. No repeats. The model's own ideas are left out when a board already has them; what the user
+        // wrote is still offered (the same words can be useful on several boards), with a note.
+        let onBoards = Set(existing.boards.flatMap { $0.tiles.map { PhraseMatching.normalize($0.spokenText) } })
+        var seen: Set<String> = []
         var unique: [ProposedTile] = []
         for tile in tiles {
-            let key = GLPRules.normalize(tile.spokenText)
-            if seen.insert(key).inserted {
-                unique.append(tile)
-            } else if onBoards.contains(key) {
-                // Silent for repaired splits (they collapse into one), noted for real duplicates of existing tiles.
-                notes.append(.alreadyOnBoards(phrase: tile.spokenText))
-            }
+            let key = PhraseMatching.normalize(tile.spokenText)
+            // Only symbols or emoji ("👍"): nothing to compare, so compare the text itself.
+            guard seen.insert(key.isEmpty ? tile.spokenText : key).inserted else { continue }
+            let isOnBoards = !key.isEmpty && onBoards.contains(key)
+            if isOnBoards { notes.append(.alreadyOnBoards(phrase: tile.spokenText)) }
+            if !isOnBoards || written.contains(key) { unique.append(tile) }
         }
 
         return ProposalCheckResult(tiles: unique, notes: notes)
@@ -103,7 +102,7 @@ public enum ProposalChecker {
     /// Builds a document holding only the new tiles, placed in free spots, for the normal import preview.
     /// Tiles go on the board being edited. A tile can go elsewhere only when the model named a folder:
     /// - a folder that a tile on the board being edited already opens;
-    /// - a new folder, which gets a folder tile on the board being edited, so the child can reach it.
+    /// - a new folder, which gets a folder tile on the board being edited, so it can be reached.
     /// Any other board name is ignored. Existing tiles are never included, so nothing can move or be removed.
     public static func document(from tiles: [ProposedTile], targetBoardID: UUID?, existing: HumDocument) -> HumDocument {
         var boards: [UUID: HumBoard] = [:]
@@ -128,7 +127,7 @@ public enum ProposalChecker {
             if !name.isEmpty, let fallback, !sameName(fallback.name) {
                 if let match = existing.boards.first(where: { sameName($0.name) }) {
                     if reachable.contains(match.id) { return copy(of: match) }
-                    return copy(of: fallback)  // a board the child can't reach from here: stay on this one
+                    return copy(of: fallback)  // a board that can't be reached from here: stay on this one
                 }
                 if let made = newFolders[name.lowercased()], let board = boards[made] { return board }
                 let folder = HumBoard(name: name, rows: 3, columns: 4)
@@ -169,7 +168,7 @@ public enum ProposalChecker {
         return HumDocument(boards: order.compactMap { boards[$0] })
     }
 
-    /// "Paste phrases" without AI: one line is one whole gestalt, never split. Blank lines are skipped.
+    /// "Paste phrases" without AI: each line becomes one tile, exactly as written. Blank lines are skipped.
     public static func tiles(fromLines text: String) -> [ProposedTile] {
         text.split(whereSeparator: \.isNewline)
             .map { $0.trimmingCharacters(in: .whitespaces) }

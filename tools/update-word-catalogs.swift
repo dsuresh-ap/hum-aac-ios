@@ -1,12 +1,11 @@
 // Copyright 2026 The Hum Authors
 // SPDX-License-Identifier: Apache-2.0
 //
-// Copies HumConfig's English word lists into the app's String Catalogs, so translators can translate them:
+// Copies HumConfig's English word list into the app's String Catalog, so translators can translate it:
 //   swift tools/update-word-catalogs.swift
 // - EmojiKeywords.xcstrings: one string per emoji in EmojiSuggester (its search words).
-// - PraisePhrases.xcstrings: one string per phrase in GLPRules.discouragedPhrases.
-// Run it after changing either list. Translations already in the catalogs are kept; strings for emoji or
-// phrases that are gone are removed. A unit test (ContentLanguageTests) fails when the catalogs are behind.
+// Run it after changing the list. Translations already in the catalog are kept; strings for emoji that are
+// gone are removed. A unit test (ContentLanguageTests) fails when the catalog is behind.
 
 import Foundation
 
@@ -59,12 +58,5 @@ let emojiByKey = Dictionary(matches(#"e\("([^"]+)", "[^"]+"\)"#, in: try read("E
                             uniquingKeysWith: { a, _ in a })
 let emoji = matches(#"e\("([^"]+)", "([^"]+)"\)"#, in: try read("EmojiSuggester.swift")).map { (key: emojiKey($0[0]), value: $0[1]) }
 try update("EmojiKeywords", emoji) { key in
-    "Search words for the \(emojiByKey[key] ?? key) emoji in the tile picker, separated by commas. Use everyday words a parent would type, including words children use. Don't translate word for word if another word fits better."
-}
-
-let rules = try read("GLPRules.swift")
-let list = rules[rules.range(of: "discouragedPhrases: [String] = [")!.upperBound...]
-let phrases = matches(#""([^"]+)""#, in: String(list[..<list.range(of: "\n    ]")!.lowerBound])).map { (key: $0[0], value: $0[0]) }
-try update("PraisePhrases", phrases) { _ in
-    "A praise, reward or compliance phrase Hum warns about (tiles are the child's own voice, not a way to manage the child). Give the usual ways adults say it in your language, separated by commas. Lowercase, no punctuation."
+    "Search words for the \(emojiByKey[key] ?? key) emoji in the tile picker, separated by commas. Use everyday words people would type, including words children use. Don't translate word for word if another word fits better."
 }

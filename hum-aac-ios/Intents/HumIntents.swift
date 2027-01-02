@@ -12,9 +12,9 @@ import HumConfig
 
 struct AddTileIntent: AppIntent {
     static let title: LocalizedStringResource = "Add a Tile to Hum"
-    static let description = IntentDescription("Prepares a new tile with a whole phrase. A grown-up confirms it the next time they open Hum's grown-up settings.")
+    static let description = IntentDescription("Prepares a new tile. You confirm it in Hum.")
 
-    @Parameter(title: "What the tile says", description: "One whole phrase, just as the child says it.")
+    @Parameter(title: "What the tile says", description: "A word, a phrase or a full sentence.")
     var phrase: String
 
     @Parameter(title: "Label", description: "Short words shown on the tile. Leave empty to use the phrase.")
@@ -32,19 +32,16 @@ struct AddTileIntent: AppIntent {
 
     func perform() async throws -> some IntentResult & ProvidesDialog {
         let text = phrase.trimmingCharacters(in: .whitespacesAndNewlines)
-        guard !text.isEmpty else { throw IntentError.message("The tile needs a phrase to say.") }
-        if GLPRules.discouragedPhrase(in: text) != nil {
-            throw IntentError.message("Hum tiles are your child's own voice, so Hum doesn't add phrases that praise or give instructions.")
-        }
+        guard !text.isEmpty else { throw IntentError.message("The tile needs something to say.") }
         let document = try await MainActor.run { try IntentSupport.documentAddingTile(text: text, label: label, boardName: boardName) }
         try PendingChanges.enqueue(try document.encodedJSON(), name: String(localized: "From Shortcuts: add “\(text)”") + ".json")
-        return .result(dialog: "Ready. A grown-up will see “\(text)” the next time they open Hum's grown-up settings.")
+        return .result(dialog: "Ready. Open edit mode in Hum to add “\(text)”.")
     }
 }
 
 struct ImportHumConfigIntent: AppIntent {
     static let title: LocalizedStringResource = "Import Hum Boards"
-    static let description = IntentDescription("Gets a Hum file ready to import. A grown-up sees a preview in Hum. Then they choose to add it to their boards or replace everything.")
+    static let description = IntentDescription("Prepares a Hum file to import. You see a preview and confirm it in Hum.")
 
     // Type identifiers (not UTTypes) so this works on iOS 17 / macOS 14.
     @Parameter(title: "Hum file", supportedTypeIdentifiers: ["com.dhananjaysuresh.hum-aac.hum", "public.json", "public.zip-archive"])
@@ -56,7 +53,7 @@ struct ImportHumConfigIntent: AppIntent {
             throw IntentError.message("This Hum file has a problem: \(error.localizedMessage)")
         }
         try PendingChanges.enqueue(file.data, name: String(localized: "From Shortcuts: \(file.filename)"))
-        return .result(dialog: "Ready. A grown-up will see a preview the next time they open Hum's grown-up settings.")
+        return .result(dialog: "Ready. Open edit mode in Hum to see the preview.")
     }
 }
 

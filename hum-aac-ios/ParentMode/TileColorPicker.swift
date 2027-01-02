@@ -21,7 +21,7 @@ struct TileColorPicker: View {
             option("Saying no / stop", .protest)
             option("Body & feelings", .regulation)
             option("Hello, bye, together", .connection)
-            option("Sharing what they notice", .comment)
+            option("Sharing a comment", .comment)
             option("Something else", .other)
             Divider()
             Label("My own color", systemImage: "paintpalette").tag(Choice.custom)

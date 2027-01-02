@@ -64,7 +64,6 @@ struct ExampleTests {
             let image = try #require(tile.image, "\(tile.label) has a picture")
             #expect(FileManager.default.fileExists(atPath: repoRoot.appendingPathComponent("examples/starter/\(image)").path))
             #expect(tile.imageCredit?.hasPrefix("ARASAAC") == true)
-            #expect(GLPRules.discouragedPhrase(in: tile.spokenText) == nil)
         }
     }
 
@@ -211,11 +210,12 @@ struct ValidationTests {
         #expect(issues.contains { $0.severity == .error && $0.message.contains("same ID") })
     }
 
-    @Test func praisePhraseIsWarned() throws {
+    /// Hum checks the file, not the words: any phrase is fine.
+    @Test func anyPhraseIsFine() throws {
         let loaded = try HumConfigLoader.load(doc(tile: """
             {"id": "22222222-2222-2222-2222-222222222222", "label": "yay", "spokenText": "Good job!", "row": 0, "column": 0}
             """))
-        #expect(loaded.warnings.contains { $0.message.contains("good job") })
+        #expect(loaded.warnings.isEmpty)
     }
 
     @Test func unknownFieldsAreKept() throws {
@@ -339,20 +339,17 @@ struct ZipTests {
     }
 }
 
-@Suite("GLP rules")
-struct GLPRuleTests {
-    @Test func detectsPraiseAndCompliance() {
-        #expect(GLPRules.discouragedPhrase(in: "GOOD JOB!!") == "good job")
-        #expect(GLPRules.discouragedPhrase(in: "Quiet hands, please") == "quiet hands")
-        #expect(GLPRules.discouragedPhrase(in: "Let's have a snack") == nil)
-        // Whole words only: "tokens" in another word shouldn't match "token" by accident… but "token" alone does.
-        #expect(GLPRules.discouragedPhrase(in: "I want the train tokenizer") == nil)
+@Suite("Phrase matching")
+struct PhraseMatchingTests {
+    @Test func normalizeIsForgiving() {
+        #expect(PhraseMatching.normalize("Let’s GO!!") == "let's go")
+        #expect(PhraseMatching.normalize("👍").isEmpty)
     }
 
-    @Test func detectsSplitGestalts() {
-        #expect(GLPRules.isFragment("get out", of: "Let's get out of here!"))
-        #expect(GLPRules.isFragment("Let's", of: "Let's get out of here!"))
-        #expect(!GLPRules.isFragment("Let's get out of here!", of: "let's get out of here"))
-        #expect(!GLPRules.isFragment("all aboard", of: "Let's get out of here!"))
+    @Test func findsPiecesOfAPhrase() {
+        #expect(PhraseMatching.isPiece("get out", of: "Let's get out of here!"))
+        #expect(PhraseMatching.isPiece("Let's", of: "Let's get out of here!"))
+        #expect(!PhraseMatching.isPiece("Let's get out of here!", of: "let's get out of here"))
+        #expect(!PhraseMatching.isPiece("all aboard", of: "Let's get out of here!"))
     }
 }

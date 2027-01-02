@@ -9,22 +9,13 @@ then import it into Hum.
 - The formal definition is the JSON Schema at [`schema/hum.schema.json`](../schema/hum.schema.json).
 - Agents: also read [`AGENTS.md`](../AGENTS.md).
 
-## Why the rules matter (GLP in one minute)
-
-Many autistic children are **Gestalt Language Processors (GLPs)**. They learn language in whole
-chunks, often from songs, shows or things adults say ("let's get out of here!", "to infinity and
-beyond!"). A whole chunk can carry a whole meaning: "let's get out of here!" may mean "I want to
-leave". In the Natural Language Acquisition framework, children use whole gestalts first, then mix
-parts of them, then single words, then their own grammar.
-
-So in Hum:
+## Three rules
 
 | Rule | Why |
 |---|---|
-| **One tile = one whole gestalt** | Splitting a gestalt into words removes its meaning for a Stage 1–2 GLP. |
-| **Positions never change on their own** | Children find tiles by where they are (motor planning), not by reading. |
-| **Protest tiles are as big as request tiles** | "No" and "stop" are real communication. The parent decides which boards they go on. |
-| **No praise or reward phrases** | Hum is the child's voice, not a behavior tool. |
+| **A tile says what the user wants it to say** | A single word, a phrase or a full sentence are all fine. Keep the user's words exactly: a phrase can mean more than its separate words. |
+| **Positions never change on their own** | People find tiles by where they are (motor planning), not only by reading. |
+| **Protest tiles are as big as request tiles** | "No" and "stop" are real communication. The user decides which boards they go on. |
 
 ## The format
 
@@ -44,7 +35,7 @@ So in Hum:
         {
           "id": "0c1e…",              // UUID, stable forever
           "label": "more",            // short text on the tile (optional; defaults to spokenText)
-          "spokenText": "Let's do it again!",   // what it says: one whole gestalt
+          "spokenText": "Let's do it again!",   // what it says: a word, phrase or sentence
           "row": 0, "column": 0,      // counting from 0; one tile per spot
           "function": "request",      // protest | request | connection | comment | regulation | other
           "color": "#CFE6CC",         // optional; otherwise from function (white without one)
@@ -52,7 +43,7 @@ So in Hum:
                                       // (a folder may have "spokenText": "" to just open silently)
           "hidden": false,            // optional: hidden tiles keep their (empty) spot
           "image": "media/more.jpg",  // optional, inside a .hum (JPEG, PNG, HEIC or SVG; resized on import)
-          "audio": "media/more.m4a",  // optional parent recording (keeps real intonation)
+          "audio": "media/more.m4a",  // optional recording (keeps real intonation)
           "symbol": "🔁",              // optional emoji placeholder
           "imageCredit": "Mulberry Symbols by Steve Lee …",  // optional: credit and licence of the picture
           "area": { "shape": "oval", "x": 0.1, "y": 0.2, "width": 0.3, "height": 0.25 }  // on a photo scene
@@ -69,27 +60,27 @@ So in Hum:
 }
 ```
 
-`imageCredit` is filled in by Hum when a parent picks a symbol from ARASAAC or Mulberry: their
+`imageCredit` is filled in by Hum when you pick a symbol from ARASAAC or Mulberry: their
 licences ask for the credit to travel with the picture. Keep it when you copy the tile or its
 picture. If any tile has one, an exported `.hum` also has a `CREDITS.txt` at the top that lists each
 credit once. Hum makes that file again on every export and ignores it on import.
 
 ### Photo scenes
 
-A board with a `photo` is a photo scene: the whole photo is the board, and the child taps things in it.
+A board with a `photo` is a photo scene: the whole photo is the board, and the user taps things in it.
 Each thing is a normal tile with an `area`.
 
 - `x`, `y`, `width` and `height` are fractions of the photo, from its top left corner. `x` 0.5 is the
   middle; `width` 0.25 is a quarter of the photo's width. `x` + `width` and `y` + `height` are at most 1.
 - `shape` is `box` (the default) or `oval`, which fills the box. The four numbers are always the box around
   the area, so a shape that Hum doesn't know works as a box.
-- An area is a place the child learns, like a spot on the grid. Don't change one unless the parent asked.
+- An area is a place people learn, like a spot on the grid. Don't change one unless the user asked.
 - Every tile still needs its own `row` and `column`. Hum versions without scenes show the tiles as a grid.
 - Home is always a grid. A `photo` on the Home board is kept, but it doesn't show.
 - Use a JPEG, PNG or HEIC photo. Hum makes it at most 2048 pixels on its long side.
 
 Unknown fields are allowed and **kept**: Hum writes them back out on export. iCloud sync and AI are
-intentionally not in the file; only a parent can switch those on, inside the app.
+intentionally not in the file; they can only be switched on inside the app.
 
 ## Importing: what happens to the boards already in Hum
 
@@ -98,7 +89,7 @@ will move."*
 
 - **Merge** (default): tiles and boards are matched by `id`. Matching tiles get the new words, label,
   color and media, but **keep their spot**. New tiles go to the spot the file asks for if it's free;
-  otherwise they wait in a "needs a spot" tray for the parent. Nothing is deleted, and grids only grow.
+  otherwise they wait in a "needs a spot" tray. Nothing is deleted, and grids only grow.
   A photo scene that is already in Hum keeps its photo, and its tiles keep their areas.
 - **Replace everything**: the file becomes the whole setup. Hum makes a backup first and asks to confirm.
 

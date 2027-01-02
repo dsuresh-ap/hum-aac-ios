@@ -38,7 +38,7 @@ CloudKit schema before the release that has scenes.
 Common preamble (paste it first):
 
 > You are working in https://github.com/dsuresh-ap/hum-aac-ios, a free, open-source AAC app for
-> Gestalt Language Processors. Read `CLAUDE.md`, `AGENTS.md`, `docs/PLAN.md` and this file first.
+> anyone, at any age. Read `CLAUDE.md`, `AGENTS.md`, `docs/PLAN.md` and this file first.
 > Build and test with the Xcode MCP as `CLAUDE.md` describes: build for testing, run tests on an
 > **iOS 27 simulator** (never on "My Mac"), then switch the destination back to "My Mac". Also run
 > `swift test --package-path Packages/HumConfig`. Hard rules: no dependencies, no new network use, every

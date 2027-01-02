@@ -209,7 +209,7 @@ struct SetupSharingView: View {
         Section {
             Button("Help me set up", systemImage: "sparkles") { showAI = true }
         } footer: {
-            Text("Describe what your child needs, or paste phrases they say. Hum suggests tiles for you to preview. This stays off until you turn it on.")
+            Text("Describe what you need, or paste words or phrases, to get tile ideas. Off until you turn it on.")
         }
     }
 

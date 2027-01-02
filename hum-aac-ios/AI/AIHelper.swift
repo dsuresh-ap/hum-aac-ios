@@ -7,10 +7,10 @@ import HumConfig
 import FoundationModels
 #endif
 
-/// The parent-only AI helper (off by default). It only ever makes a *proposal*:
-/// model output → `ProposalChecker` (code-level GLP rules) → the normal import preview → parent taps Apply.
+/// The AI helper in edit mode (off by default). It only ever makes a *proposal*:
+/// model output → `ProposalChecker` (tidies the tiles) → a list to choose from → the user taps Add.
 ///
-/// Only text is sent: the parent's request plus the labels, phrases and function tags of the boards.
+/// Only text is sent: the user's request plus the labels, phrases and function tags of the boards.
 /// Photos and recordings are never sent. On-device mode keeps everything on the device; Private Cloud
 /// Compute sends the text to Apple's PCC, which doesn't store it.
 enum AIHelper {
@@ -18,24 +18,24 @@ enum AIHelper {
 
     enum Availability: Equatable {
         case available
-        /// Plain-language reason, shown to the parent. The rest of Hum works normally.
+        /// Plain-language reason, shown to the user. The rest of Hum works normally.
         case unavailable(String)
     }
 
     enum Task: Sendable {
-        /// "My child loves trains and says 'all aboard!' when she wants to go."
+        /// "Tiles for a train trip, like 'all aboard!' and 'window seat'."
         case describe(String)
-        /// Phrases the child says, plus where/when they say them.
+        /// Words or phrases to use exactly, plus where or when they are used.
         case capture(phrases: [String], context: String)
     }
 
     struct Proposal {
         var tiles: [ProposedTile]
         var notes: [String]
-        var parentPhrases: [String]
+        var userPhrases: [String]
     }
 
-    /// Private Cloud Compute daily allowance, for the parent-facing status line.
+    /// Private Cloud Compute daily allowance, for the status line.
     struct QuotaInfo: Equatable {
         enum Level: Equatable { case fine, approaching, reached }
         var level: Level
@@ -43,16 +43,18 @@ enum AIHelper {
         var canShowOptions: Bool
     }
 
+    /// For any AAC user: every age, and words, phrases or sentences. What someone wants to say is theirs to
+    /// choose, so there are no rules here about which words are allowed.
     static let instructions = """
-        You help a parent set up Hum, an AAC app for an autistic child who is a Gestalt Language \
-        Processor (GLP). GLP children communicate with whole memorized phrases ("gestalts"), often from \
-        shows, songs or things adults say. Rules you must follow:
-        1. One tile = one whole gestalt. Never split a phrase into several tiles or into single words. \
-        Keep the child's exact wording, including scripts like "to infinity and beyond!".
-        2. spokenText is the whole phrase. label is 1 to 4 short words shown on the tile.
-        3. Never suggest praise, rewards or compliance phrases (no "good job", "quiet hands", "look at me").
-        4. Protest and regulation phrases ("no thank you", "stop!", "I need a break") are important \
-        communication, not problems.
+        You help set up Hum, an AAC (augmentative and alternative communication) app. People of any age \
+        tap tiles, and each tile speaks. A tile can say a single word, a phrase or a full sentence. \
+        Rules you must follow:
+        1. Match what the user asks for. If they want single words, suggest single words; if they want \
+        phrases or sentences, suggest those. Don't assume the user's age or how they use language.
+        2. Words the user puts in quotes or lists one per line are exact. Use each one as its own tile, \
+        word for word. Never split, shorten or correct them.
+        3. Write tiles as the person speaking would say them, for example "I need a break" or "more".
+        4. spokenText is everything the tile says. label is 1 to 4 short words shown on the tile.
         5. function is one of: protest, request, connection, comment, regulation, other.
         6. Only suggest new tiles. Never suggest removing or moving tiles.
         7. Suggest at most 12 tiles. Use boardName only when a new sub-board clearly helps (e.g. "Trains").
@@ -102,33 +104,33 @@ enum AIHelper {
     /// Runs one prompt. Tests pass a fake; the app uses Foundation Models.
     typealias Generator = @MainActor (_ prompt: String, _ mode: Mode) async throws -> Generation
 
-    /// The prompt for a task: the parent's request plus the existing tiles (so the model doesn't repeat
+    /// The prompt for a task: the user's request plus the existing tiles (so the model doesn't repeat
     /// them). `short` lists fewer tiles, for when the full prompt is too long for the on-device model.
-    static func prompts(for task: Task, existing: HumDocument) -> (parentPhrases: [String], full: String, short: String) {
-        let parentPhrases: [String]
+    static func prompts(for task: Task, existing: HumDocument) -> (userPhrases: [String], full: String, short: String) {
+        let userPhrases: [String]
         let request: String
         switch task {
         case .describe(let text):
-            parentPhrases = quotedPhrases(in: text)
-            request = "The parent says: \(text)\nSuggest whole-gestalt tiles for this child."
+            userPhrases = quotedPhrases(in: text)
+            request = "The user asks: \(text)\nSuggest tiles for this."
         case .capture(let phrases, let context):
-            parentPhrases = phrases
+            userPhrases = phrases
             request = """
-                The child says these phrases (each is one whole gestalt; keep each one whole and exact):
+                Make one tile for each of these, word for word:
                 \(phrases.map { "- \($0)" }.joined(separator: "\n"))
-                Context from the parent: \(context.isEmpty ? "none" : context)
-                Make one tile per phrase with a short label and a function tag.
+                When they are used: \(context.isEmpty ? "not given" : context)
+                Give each tile a short label and a function tag.
                 """
         }
-        return (parentPhrases,
+        return (userPhrases,
                 request + "\n\nTiles already on the boards (don't repeat them):\n" + boardsSummary(existing),
                 request + "\n\nSome tiles already on the boards (don't repeat them):\n" + boardsSummary(existing, limit: 30))
     }
 
-    /// Asks the model, then applies the code-level GLP checks.
+    /// Asks the model, then tidies what it returned.
     @MainActor
     static func propose(_ task: Task, mode: Mode, existing: HumDocument, generator: Generator? = nil) async throws -> Proposal {
-        let (parentPhrases, prompt, shortPrompt) = prompts(for: task, existing: existing)
+        let (userPhrases, prompt, shortPrompt) = prompts(for: task, existing: existing)
         let generate = generator ?? foundationModelsGenerator
         let result: Generation
         do {
@@ -137,12 +139,12 @@ enum AIHelper {
             // Big setups can overflow the on-device model's context: retry with fewer existing tiles.
             result = try await generate(shortPrompt, mode)
         }
-        let checked = ProposalChecker.check(result.tiles, parentPhrases: parentPhrases, existing: existing)
+        let checked = ProposalChecker.check(result.tiles, userPhrases: userPhrases, existing: existing)
         var notes = checked.notes.map(\.localizedText)
         if result.usedOnDeviceFallback {
             notes.insert(String(localized: "Private Cloud Compute couldn't be reached. Hum made these suggestions on this device instead."), at: 0)
         }
-        return Proposal(tiles: checked.tiles, notes: notes, parentPhrases: parentPhrases)
+        return Proposal(tiles: checked.tiles, notes: notes, userPhrases: userPhrases)
     }
 
     /// The real model (Foundation Models), or `unavailable` on systems without it.
@@ -171,14 +173,17 @@ enum AIHelper {
         return lines.joined(separator: "\n")
     }
 
-    /// Phrases the parent put in quotes ("all aboard!") are gestalts that must stay whole.
+    /// Words the user put in quotes ("all aboard!", 'go') are kept exactly. An apostrophe inside a word
+    /// (let's, don't) is not a quote.
     static func quotedPhrases(in text: String) -> [String] {
-        let pattern = #"[\"“”‘’']([^\"“”‘’']{2,200})[\"“”‘’']"#
-        guard let regex = try? NSRegularExpression(pattern: pattern) else { return [] }
+        let double = #"["“”„«»]([^"“”„«»]{1,200})["“”«»]"#
+        let single = #"(?<![\p{L}\p{N}])['‘]((?:[^'‘’"“”]|['’](?=\p{L})){1,200})['’](?![\p{L}\p{N}])"#
+        guard let regex = try? NSRegularExpression(pattern: double + "|" + single) else { return [] }
         let range = NSRange(text.startIndex..., in: text)
         return regex.matches(in: text, range: range).compactMap { match in
-            Range(match.range(at: 1), in: text).map { String(text[$0]).trimmingCharacters(in: .whitespaces) }
-        }.filter { $0.contains(" ") || $0.count > 3 }
+            (Range(match.range(at: 1), in: text) ?? Range(match.range(at: 2), in: text))
+                .map { String(text[$0]).trimmingCharacters(in: .whitespaces) }
+        }.filter { !$0.isEmpty }
     }
 
     enum AIError: LocalizedError, Equatable {
@@ -197,7 +202,7 @@ enum AIHelper {
             case .unavailable: return String(localized: "The AI helper isn't available on this device right now.")
             case .stillDownloading: return String(localized: "Apple Intelligence is still downloading on this device. Try again a little later.")
             case .contextTooLong: return String(localized: "That's too much for the helper at once. Try a shorter description or fewer phrases.")
-            case .cantHelpWithThat: return String(localized: "The helper couldn't make suggestions for that. Try describing what your child says or loves in a different way.")
+            case .cantHelpWithThat: return String(localized: "The helper couldn't make suggestions for that. Try describing what you need in a different way.")
             case .unsupportedLanguage: return String(localized: "The helper doesn't support this language yet.")
             case .busy: return String(localized: "The helper is busy. Try again in a moment.")
             case .quotaReached(let date):
@@ -247,13 +252,13 @@ enum AIHelper {
 struct AITileSuggestion {
     @Guide(description: "1 to 4 short words shown on the tile")
     var label: String
-    @Guide(description: "The whole phrase the tile says, exactly as the child says it. One whole gestalt, never split.")
+    @Guide(description: "Everything the tile says: a word, a phrase or a sentence. Exactly as written when the user gave the words.")
     var spokenText: String
-    @Guide(description: "What the phrase is for", .anyOf(["protest", "request", "connection", "comment", "regulation", "other"]))
+    @Guide(description: "What the words are for", .anyOf(["protest", "request", "connection", "comment", "regulation", "other"]))
     var function: String
     @Guide(description: "Optional sub-board name like Trains or Food. Empty for the current board.")
     var boardName: String?
-    @Guide(description: "One emoji that pictures the phrase, like 🚂 for a train phrase")
+    @Guide(description: "One emoji that pictures the words, like 🚂 for a train")
     var emoji: String?
 
     var proposedTile: ProposedTile {
@@ -273,7 +278,7 @@ struct AITileProposal {
 
 extension AIHelper {
     /// Runs the request. Private Cloud Compute falls back to the on-device model when the network or the
-    /// service is unavailable; a used-up daily quota is reported to the parent instead.
+    /// service is unavailable; a used-up daily quota is reported to the user instead.
     @available(iOS 26.0, macOS 26.0, *)
     @MainActor
     static func generate(prompt: String, mode: Mode) async throws -> (tiles: [AITileSuggestion], usedOnDeviceFallback: Bool) {
@@ -291,7 +296,7 @@ extension AIHelper {
                     guard case .available = availability(mode: .onDevice) else { throw AIError.cloudUnreachable }
                     return (try await onDevice(prompt), true)
                 @unknown default:
-                    // Any new cloud failure: still try on-device rather than leaving the parent stuck.
+                    // Any new cloud failure: still try on-device rather than leaving the user stuck.
                     guard case .available = availability(mode: .onDevice) else { throw AIError.other }
                     return (try await onDevice(prompt), true)
                 }
