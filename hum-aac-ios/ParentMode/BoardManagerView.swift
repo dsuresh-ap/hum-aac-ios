@@ -203,20 +203,16 @@ private struct BoardDetailView: View {
     }
 }
 
-/// A tile size slider: how many tiles go across, from what fits on this screen. Bigger tiles means fewer
-/// across. That number is saved as the board's columns, so tiles never reflow when the screen turns or the
-/// window changes. Rows come from the tiles: a board that's taller than the screen scrolls down.
+/// A tile size slider: how many tiles go across. Every device offers the same 1 to 8, because a board has
+/// one number of columns on all of them. Bigger tiles means fewer across. Tiles never reflow when the screen
+/// turns or the window changes. Rows come from the tiles: a board that's taller than the screen scrolls down.
 struct GridSizePicker: View {
     @Binding var columns: Int
     /// The fewest columns allowed (a board's tiles need at least this many within the maximum rows).
     var minColumns = 1
     @Environment(AppModel.self) private var model
 
-    /// The most columns the slider offers: as many as fit at a usable size on this screen.
-    /// A board that already has more keeps its number.
-    private var maxColumns: Int {
-        max(model.fittingColumns, columns, minColumns + 1, 2)
-    }
+    private let maxColumns = HumValidator.columnRange.upperBound
 
     /// Bigger tiles to the right: the slider runs over column counts, reversed.
     private var size: Binding<Double> {
@@ -224,21 +220,38 @@ struct GridSizePicker: View {
                 set: { columns = maxColumns + 1 - Int($0.rounded()) })
     }
 
+    private var isSmall: Bool { model.tilesAreSmall(across: columns) }
+
+    private var accessibilityValue: String {
+        let across = String(localized: "\(columns) tiles across")
+        return isSmall ? across + ", " + String(localized: "Small on this screen") : across
+    }
+
     var body: some View {
         VStack(alignment: .leading, spacing: 4) {
             Text("Tile size")
-            Slider(value: size, in: 1...Double(maxColumns + 1 - minColumns), step: 1) {
-                Text("Tile size")
-            } minimumValueLabel: {
-                Image(systemName: "square.grid.4x3.fill").font(.caption).accessibilityLabel("Smaller")
-            } maximumValueLabel: {
-                Image(systemName: "square.grid.2x2.fill").font(.title3).accessibilityLabel("Bigger")
+            // A nearly full board can need all 8 columns. Then there's nothing to slide.
+            if minColumns < maxColumns {
+                Slider(value: size, in: 1...Double(maxColumns + 1 - minColumns), step: 1) {
+                    Text("Tile size")
+                } minimumValueLabel: {
+                    Image(systemName: "square.grid.4x3.fill").font(.caption).accessibilityLabel("Smaller")
+                } maximumValueLabel: {
+                    Image(systemName: "square.grid.2x2.fill").font(.title3).accessibilityLabel("Bigger")
+                }
+                .accessibilityValue(accessibilityValue)
+                .accessibilityIdentifier("tileSize")
             }
-            .accessibilityValue("\(columns) tiles across")
-            .accessibilityIdentifier("tileSize")
-            Text("\(columns) tiles across")
-                .font(.footnote)
-                .foregroundStyle(.secondary)
+            // On one line, so the slider doesn't move while the parent drags it.
+            HStack(alignment: .firstTextBaseline) {
+                Text("\(columns) tiles across")
+                Spacer()
+                if isSmall {
+                    Text("Small on this screen").accessibilityIdentifier("smallTiles")
+                }
+            }
+            .font(.footnote)
+            .foregroundStyle(.secondary)
         }
     }
 }

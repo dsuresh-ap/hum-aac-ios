@@ -247,6 +247,24 @@ final class EditorUITests: XCTestCase {
                        "Nothing goes to the tray")
     }
 
+    /// Scenario: every device offers 8 across, and the slider still does after a parent tries bigger tiles.
+    /// An upright iPhone says the tiles are small there.
+    @MainActor
+    func testEveryDeviceOffersEightAcross() {
+        let app = launchHum(["-skipFirstRun", "-startInParent"])
+        el(app, "gridSize").tap()
+        let slider = el(app, "tileSize")
+        XCTAssertTrue(slider.waitForExistence(timeout: 3))
+        for _ in 0..<2 {
+            slider.adjust(toNormalizedSliderPosition: 1)
+            XCTAssertTrue(app.staticTexts["1 tile across"].waitForExistence(timeout: 2))
+            XCTAssertFalse(el(app, "smallTiles").exists)
+            slider.adjust(toNormalizedSliderPosition: 0)
+            XCTAssertTrue(app.staticTexts["8 tiles across"].waitForExistence(timeout: 2))
+            if !isPad { XCTAssertTrue(el(app, "smallTiles").exists) }
+        }
+    }
+
     /// Scenario: no "smaller than 88 points" jargon (HUM-005).
     @MainActor
     func testNoTechnicalSizeWarning() {

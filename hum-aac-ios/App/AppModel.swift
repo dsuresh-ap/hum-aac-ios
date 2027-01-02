@@ -79,6 +79,9 @@ final class AppModel {
     var boardSpacing: CGFloat { childBoardArea != .zero ? childBoardSpacing : Theme.gridSpacing }
     /// The most columns that fit on the child's board at a usable tile size.
     var fittingColumns: Int { GridMetrics.maxColumns(across: boardArea.width, spacing: boardSpacing) }
+    /// True when this many tiles across are narrower than `GridMetrics.minimumTile` on this screen. The tile
+    /// size slider says so, but still allows it: the same board may be for a bigger device.
+    func tilesAreSmall(across columns: Int) -> Bool { columns > fittingColumns }
 
     /// True until a parent finishes first-run setup.
     var needsFirstRun: Bool

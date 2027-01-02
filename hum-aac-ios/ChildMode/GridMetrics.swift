@@ -9,7 +9,8 @@ import CoreGraphics
 /// When they don't, the board scrolls down instead of squashing tiles. Every tile keeps its row and column.
 /// On a folding iPhone held partly folded, the grid opens a gap where the screen folds, so no tile sits on it.
 enum GridMetrics {
-    /// The smallest a tile gets, in either direction (the spec's minimum hit target).
+    /// The smallest comfortable tile (the spec's minimum hit target). Tiles never get shorter than this on a
+    /// board that can scroll. They can get narrower, when a parent picks more across than fit this screen.
     static let minimumTile: CGFloat = 88
     /// Tiles can be wider than tall, down to this height ÷ width. Flatter than this, the board scrolls.
     static let flattest: CGFloat = 0.4
